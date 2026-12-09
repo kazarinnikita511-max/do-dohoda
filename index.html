@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>До дохода — спокойный ориентир трат</title>
+  <meta name="description" content="Простой финансовый помощник для людей с нерегулярным доходом. Помогает понять, сколько можно спокойно тратить в день и в неделю до следующего поступления." />
+  <meta name="theme-color" content="#1D5A47" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="До дохода" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Onest:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF9F6;
+      --border: #E7E4DC;
+      --border-strong: #D6D1C6;
+
+      --text-primary: #1C211F;
+      --text-secondary: #565F5B;
+      --text-muted: #767E7A;
+
+      --accent: #1D5A47;
+      --accent-hover: #164738;
+      --accent-soft: #EBF3F0;
+      --accent-border: #C4DDD4;
+
+      --reserve: #4B6B7C;
+      --reserve-soft: #EDF3F6;
+
+      --bills: #7A7267;
+      --bills-soft: #F2F0EB;
+
+      --warn: #B85832;
+      --warn-soft: #FBF1EC;
+      --warn-border: #E9C6B7;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 1px 2px rgba(28, 33, 31, 0.04), 0 8px 24px rgba(28, 33, 31, 0.045);
+      --shadow-hero: 0 2px 6px rgba(29, 90, 71, 0.06), 0 14px 32px rgba(28, 33, 31, 0.06);
+
+      --font-display: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 220ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(29, 90, 71, 0.075), transparent 70%);
+      background-repeat: no-repeat;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: env(safe-area-inset-bottom, 24px);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #F6F5F0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(29, 90, 71, 0.22);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 120ms var(--ease), box-shadow var(--dur) var(--ease);
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #C2BCB0;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-soft:hover {
+      background: #E0ECE7;
+      border-color: #B0D2C6;
+    }
+
+    .btn-ghost-danger {
+      background: transparent;
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .btn-ghost-danger:hover {
+      background: var(--warn-soft);
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .result-col {
+      order: -1;
+    }
+
+    .inputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .container {
+        padding: 28px 24px 64px;
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+        gap: 24px;
+      }
+
+      .result-col {
+        order: 0;
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-hero {
+      box-shadow: var(--shadow-hero);
+      border-color: #DFDCD2;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .card-desc {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .field-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-primary);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+
+    input[type="text"]:hover,
+    input[type="number"]:hover,
+    input[type="date"]:hover {
+      border-color: var(--border-strong);
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 90, 71, 0.12);
+    }
+
+    .input-lg {
+      font-family: var(--font-display) !important;
+      font-size: 24px !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.02em;
+      padding-right: 42px !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-currency {
+      padding-right: 36px !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .currency-suffix {
+      position: absolute;
+      right: 14px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+    }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      appearance: none;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-top: 14px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(28, 33, 31, 0.08);
+    }
+
+    /* Bills list */
+    .bill-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .bill-form {
+        grid-template-columns: 1.3fr 1fr auto;
+      }
+    }
+
+    .bills-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      animation: fadeSlide 220ms var(--ease);
+    }
+
+    .bill-name {
+      font-size: 14.5px;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .bill-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .bill-amount {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 160ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .bills-summary {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .bills-summary strong {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    /* Slider */
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .slider-pct {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--reserve);
+      letter-spacing: -0.02em;
+    }
+
+    .slider-rub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2DFD7;
+      appearance: none;
+      cursor: pointer;
+      accent-color: var(--reserve);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--reserve);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(75, 107, 124, 0.35);
+      cursor: pointer;
+    }
+
+    /* Result Panel */
+    .period-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .period-pill.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .period-pill.buffer {
+      background: var(--reserve-soft);
+      color: var(--reserve);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 440px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .metric-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .metric-box.secondary {
+      background: var(--surface-soft);
+      border-color: var(--border);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--accent);
+    }
+
+    .metric-box.secondary .metric-value {
+      color: var(--text-primary);
+    }
+
+    .metric-note {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .soft-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Distribution Bar */
+    .dist-wrap {
+      margin-bottom: 18px;
+    }
+
+    .dist-bar {
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .dist-seg {
+      height: 100%;
+      transition: width 360ms var(--ease);
+    }
+
+    .dist-seg.bills { background: var(--bills); }
+    .dist-seg.reserve { background: var(--reserve); }
+    .dist-seg.free { background: var(--accent); }
+
+    .dist-legend {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Assumption / Buffer Box */
+    .buffer-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--reserve-soft);
+      border: 1px solid #D3E0E7;
+      margin-bottom: 16px;
+    }
+
+    .buffer-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: #2E4754;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .buffer-text {
+      font-size: 13px;
+      color: #425B69;
+      margin: 0 0 10px;
+    }
+
+    .buffer-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .buffer-chip {
+      appearance: none;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #C0D3DD;
+      background: #FFFFFF;
+      color: #2E4754;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .buffer-chip.active {
+      background: var(--reserve);
+      border-color: var(--reserve);
+      color: #FFFFFF;
+    }
+
+    /* Deficit state */
+    .deficit-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      margin-bottom: 16px;
+    }
+
+    .deficit-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #8F3F20;
+      letter-spacing: -0.015em;
+    }
+
+    .deficit-amount {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--warn);
+      margin: 6px 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .deficit-text {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #6E3A25;
+    }
+
+    .deficit-tips {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #6E3A25;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+
+    .empty-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .empty-desc {
+      margin: 0 auto 18px;
+      max-width: 340px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Accordion */
+    .accordion {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .accordion-chevron {
+      transition: transform var(--dur) var(--ease);
+      color: var(--text-muted);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms var(--ease);
+    }
+
+    .accordion-panel.open {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .formula-steps {
+      list-style: none;
+      padding: 8px 0 6px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .formula-steps li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .formula-steps li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .formula-steps strong {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .assumptions-note {
+      margin: 10px 0 4px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 33, 31, 0.42);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(28, 33, 31, 0.18);
+      animation: fadeSlide 220ms var(--ease);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="4"></rect>
+            <line x1="7" y1="9" x2="13" y2="9"></line>
+            <line x1="7" y1="13" x2="17" y2="13"></line>
+            <line x1="7" y1="17" x2="15" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">До дохода</h1>
+          <p class="brand-sub">Спокойный ориентир трат до следующего поступления</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-soft" id="btnExample">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Попробовать на примере
+        </button>
+        <button type="button" class="btn" id="btnPrivacy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          Приватность
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Left Column: Inputs -->
+      <section class="inputs-col" aria-label="Данные для расчёта">
+        <!-- Step 1 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="step-badge">1</div>
+            <div>
+              <h2 class="card-title">Сколько денег доступно сейчас</h2>
+              <p class="card-desc">Только то, что уже на руках или на счетах — без учёта будущих оплат</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="balanceInput">Доступная сумма</label>
+            <div class="input-wrap">
+              <input type="number" id="balanceInput" class="input-lg" inputmode="numeric" min="0" step="100" placeholder="0" />
+              <span class="currency-suffix" aria-hidden="true">₽</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="step-badge">2</div>
+            <div>
+              <h2 class="card-title">Следующий ожидаемый доход</h2>
+              <p class="card-desc">Дата нужна, чтобы разделить свободные деньги по дням</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="nextDateInput">Когда ожидаете поступление</label>
+              <input type="date" id="nextDateInput" />
+            </div>
+            <div class="field">
+              <label for="expectedIncomeInput">Ожидаемая сумма (необязательно)</label>
+              <div class="input-wrap">
+                <input type="number" id="expectedIncomeInput" class="input-currency" inputmode="numeric" min="0" step="500" placeholder="Например, 45 000" />
+                <span class="currency-suffix" aria-hidden="true">₽</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chips" aria-label="Быстрый выбор даты">
+            <button type="button" class="chip" data-days="7">+7 дней</button>
+            <button type="button" class="chip" data-days="14">+14 дней</button>
+            <button type="button" class="chip" data-days="30">+30 дней</button>
+            <button type="button" class="chip" data-days="eom">Конец месяца</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Уверенность в доходе">
+            <button type="button" class="seg-btn" id="btnUncertain" aria-pressed="true">Может задержаться</button>
+            <button type="button" class="seg-btn" id="btnGuaranteed" aria-pressed="false">Доход гарантирован</button>
+          </div>
+          <p class="hint">Ожидаемую сумму мы не тратим заранее — она служит только ориентиром для вашего планирования.</p>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="step-badge">3</div>
+            <div>
+              <h2 class="card-title">Обязательные платежи до этой даты</h2>
+              <p class="card-desc">Аренда, налоги, коммуналка, связь и всё, что точно нужно оплатить</p>
+            </div>
+          </div>
+
+          <div class="chips" id="billTags" aria-label="Быстрые категории платежей">
+            <button type="button" class="chip" data-tag="Аренда">Аренда</button>
+            <button type="button" class="chip" data-tag="ЖКХ">ЖКХ</button>
+            <button type="button" class="chip" data-tag="Налог НПД">Налог НПД</button>
+            <button type="button" class="chip" data-tag="Связь и интернет">Связь и интернет</button>
+            <button type="button" class="chip" data-tag="Подписки">Подписки</button>
+            <button type="button" class="chip" data-tag="Обязательный платёж">Платёж по долгу</button>
+          </div>
+
+          <form class="bill-form" id="billForm">
+            <input type="text" id="billNameInput" placeholder="Название платежа" aria-label="Название платежа" maxlength="50" />
+            <div class="input-wrap">
+              <input type="number" id="billAmountInput" class="input-currency" inputmode="numeric" min="1" step="100" placeholder="Сумма" aria-label="Сумма платежа" />
+              <span class="currency-suffix" aria-hidden="true">₽</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Добавить</button>
+          </form>
+
+          <ul class="bills-list" id="billsList"></ul>
+
+          <div class="bills-summary" id="billsSummary">
+            <span>Всего обязательных платежей</span>
+            <strong class="tabular" id="billsTotalVal">0 ₽</strong>
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="step-badge">4</div>
+            <div>
+              <h2 class="card-title">Доля остатка в резерв</h2>
+              <p class="card-desc">Сколько процентов от суммы после обязательных платежей отложить «про запас»</p>
+            </div>
+          </div>
+
+          <div class="slider-header">
+            <span class="slider-pct tabular" id="reservePctLabel">15%</span>
+            <span class="slider-rub tabular" id="reserveRubPreview">0 ₽ в резерв</span>
+          </div>
+
+          <input type="range" id="reserveSlider" min="0" max="50" step="5" value="15" aria-label="Доля остатка в резерв в процентах" />
+
+          <div class="chips" id="reserveChips">
+            <button type="button" class="chip" data-pct="0">0%</button>
+            <button type="button" class="chip" data-pct="10">10%</button>
+            <button type="button" class="chip active" data-pct="15">15%</button>
+            <button type="button" class="chip" data-pct="20">20%</button>
+            <button type="button" class="chip" data-pct="30">30%</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Column: Sticky Result -->
+      <aside class="result-col" aria-live="polite">
+        <div class="card card-hero">
+          <!-- Empty State -->
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </div>
+            <h2 class="empty-title">Введите текущий остаток</h2>
+            <p class="empty-desc">Мы разделим свободные деньги на дни до следующего поступления и покажем спокойный ориентир на день и неделю.</p>
+            <button type="button" class="btn btn-primary" id="btnEmptyExample">Заполнить примером</button>
+          </div>
+
+          <!-- Active Calculation State -->
+          <div id="resultContent" class="hidden">
+            <div id="periodPill" class="period-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span id="periodText">На 14 дней</span>
+            </div>
+
+            <!-- Deficit State -->
+            <div id="deficitBlock" class="deficit-box hidden">
+              <h2 class="deficit-title">Обязательные платежи превышают остаток</h2>
+              <div class="deficit-amount tabular" id="deficitAmount">−0 ₽</div>
+              <p class="deficit-text" id="deficitDesc">Сейчас доступных денег не хватает, чтобы закрыть все запланированные обязательные платежи до этой даты. Это повод спокойно пересмотреть план, а не винить себя.</p>
+              <ul class="deficit-tips">
+                <li>Проверьте, какие платежи реально выпадают после даты следующего поступления — их можно убрать из текущего периода.</li>
+                <li>Посмотрите, можно ли разбить крупный платёж на части или договориться о переносе срока.</li>
+                <li>На этот период резерв автоматически установлен в 0 ₽, чтобы не создавать лишнего давления.</li>
+              </ul>
+            </div>
+
+            <!-- Normal Hero Metrics -->
+            <div id="normalBlock">
+              <div class="hero-grid">
+                <div class="metric-box">
+                  <div class="metric-label">Ориентир на день</div>
+                  <div class="metric-value tabular" id="dailyVal">0 ₽</div>
+                  <div class="metric-note" id="dailyNote">Свободные деньги ÷ дни</div>
+                </div>
+                <div class="metric-box secondary">
+                  <div class="metric-label">Ориентир на неделю</div>
+                  <div class="metric-value tabular" id="weeklyVal">0 ₽</div>
+                  <div class="metric-note" id="weeklyNote">На 7 дней вперёд</div>
+                </div>
+              </div>
+
+              <p class="soft-note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;color:var(--accent);" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>Это мягкий ориентир, а не строгий запрет. Если в один день потратили больше, в другой можно просто немного сбавить темп.</span>
+              </p>
+
+              <!-- Distribution Bar -->
+              <div class="dist-wrap">
+                <div class="dist-bar" role="img" aria-label="Распределение текущего остатка">
+                  <div class="dist-seg bills" id="barBills" style="width: 0%"></div>
+                  <div class="dist-seg reserve" id="barReserve" style="width: 0%"></div>
+                  <div class="dist-seg free" id="barFree" style="width: 0%"></div>
+                </div>
+
+                <div class="dist-legend">
+                  <div class="legend-row">
+                    <span class="legend-left"><span class="dot" style="background:var(--bills)"></span>Обязательные платежи</span>
+                    <span class="legend-val tabular" id="legBills">0 ₽</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="legend-left"><span class="dot" style="background:var(--reserve)"></span>В резерв</span>
+                    <span class="legend-val tabular" id="legReserve">0 ₽</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="legend-left"><span class="dot" style="background:var(--accent)"></span>Свободно на период</span>
+                    <span class="legend-val tabular" id="legFree">0 ₽</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Uncertainty / Conservative Mode -->
+            <div id="bufferBox" class="buffer-box">
+              <p class="buffer-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Допущение: доход может задержаться
+              </p>
+              <p class="buffer-text">Попробуйте режим без опоры на будущий доход — он добавит запас дней, чтобы чувствовать себя спокойнее при задержке оплаты.</p>
+              <div class="buffer-chips" id="bufferChips">
+                <button type="button" class="buffer-chip active" data-mode="0">До выбранной даты</button>
+                <button type="button" class="buffer-chip" data-mode="plus7">+7 дней запаса</button>
+                <button type="button" class="buffer-chip" data-mode="plus14">+14 дней запаса</button>
+                <button type="button" class="buffer-chip" data-mode="fixed30">На 30 дней</button>
+              </div>
+            </div>
+
+            <!-- Accordion: Transparency -->
+            <div class="accordion">
+              <button type="button" class="accordion-trigger" id="accTrigger" aria-expanded="false" aria-controls="accPanel">
+                <span>Как мы это посчитали</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel" id="accPanel">
+                <div class="accordion-inner">
+                  <ul class="formula-steps" id="formulaSteps"></ul>
+                  <div class="assumptions-note">
+                    <strong>Допущения:</strong> расчёт опирается только на уже доступные деньги и не тратит будущий доход заранее. Инструмент носит информационный характер, не является финансовой или налоговой рекомендацией и не гарантирует финансовую безопасность.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Данные сохраняются только в браузере вашего устройства (localStorage).</span>
+      <span>Без регистрации и подключения банков.</span>
+    </footer>
+  </div>
+
+  <!-- Privacy Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle">Ваши данные остаются у вас</h2>
+        <button type="button" class="icon-btn" id="btnCloseModal" aria-label="Закрыть окно">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;"><strong>«До дохода»</strong> не просит регистрацию, логины банков, данные карт или персональные сведения.</p>
+        <p style="margin:0;">Все введённые суммы, даты и список платежей сохраняются исключительно локально в памяти вашего браузера (<code>localStorage</code>) — чтобы при следующем открытии не пришлось вводить всё заново.</p>
+        <p style="margin:0;">Никакие цифры не отправляются на сервер. Вы можете стереть их в любой момент кнопкой ниже.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost-danger" id="btnClearData">Очистить все данные</button>
+        <button type="button" class="btn btn-primary" id="btnModalOk">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'do_dohoda_state_v2';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function formatDateISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(baseDate, days) {
+        const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+        d.setDate(d.getDate() + days);
+        return d;
+      }
+
+      function getDefaultDate() {
+        return formatDateISO(addDays(new Date(), 14));
+      }
+
+      const defaultState = {
+        balance: '',
+        nextDate: getDefaultDate(),
+        expectedIncome: '',
+        guaranteed: false,
+        reservePct: 15,
+        bufferMode: '0',
+        bills: []
+      };
+
+      let state = loadState();
+      const animatedValues = { daily: 0, weekly: 0 };
+      const rafHandles = { daily: null, weekly: null };
+
+      // Elements
+      const els = {
+        balanceInput: document.getElementById('balanceInput'),
+        nextDateInput: document.getElementById('nextDateInput'),
+        expectedIncomeInput: document.getElementById('expectedIncomeInput'),
+        btnUncertain: document.getElementById('btnUncertain'),
+        btnGuaranteed: document.getElementById('btnGuaranteed'),
+        billForm: document.getElementById('billForm'),
+        billNameInput: document.getElementById('billNameInput'),
+        billAmountInput: document.getElementById('billAmountInput'),
+        billsList: document.getElementById('billsList'),
+        billsTotalVal: document.getElementById('billsTotalVal'),
+        reserveSlider: document.getElementById('reserveSlider'),
+        reservePctLabel: document.getElementById('reservePctLabel'),
+        reserveRubPreview: document.getElementById('reserveRubPreview'),
+        reserveChips: document.getElementById('reserveChips'),
+
+        emptyState: document.getElementById('emptyState'),
+        resultContent: document.getElementById('resultContent'),
+        periodPill: document.getElementById('periodPill'),
+        periodText: document.getElementById('periodText'),
+        deficitBlock: document.getElementById('deficitBlock'),
+        deficitAmount: document.getElementById('deficitAmount'),
+        normalBlock: document.getElementById('normalBlock'),
+        dailyVal: document.getElementById('dailyVal'),
+        weeklyVal: document.getElementById('weeklyVal'),
+        dailyNote: document.getElementById('dailyNote'),
+        weeklyNote: document.getElementById('weeklyNote'),
+
+        barBills: document.getElementById('barBills'),
+        barReserve: document.getElementById('barReserve'),
+        barFree: document.getElementById('barFree'),
+        legBills: document.getElementById('legBills'),
+        legReserve: document.getElementById('legReserve'),
+        legFree: document.getElementById('legFree'),
+
+        bufferBox: document.getElementById('bufferBox'),
+        bufferChips: document.getElementById('bufferChips'),
+        accTrigger: document.getElementById('accTrigger'),
+        accPanel: document.getElementById('accPanel'),
+        formulaSteps: document.getElementById('formulaSteps'),
+
+        btnExample: document.getElementById('btnExample'),
+        btnEmptyExample: document.getElementById('btnEmptyExample'),
+        btnPrivacy: document.getElementById('btnPrivacy'),
+        privacyModal: document.getElementById('privacyModal'),
+        btnCloseModal: document.getElementById('btnCloseModal'),
+        btnModalOk: document.getElementById('btnModalOk'),
+        btnClearData: document.getElementById('btnClearData')
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState, bills: [] };
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            bills: Array.isArray(parsed.bills) ? parsed.bills : []
+          };
+        } catch {
+          return { ...defaultState, bills: [] };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignore storage quota / private mode errors
+        }
+      }
+
+      function formatRub(num) {
+        const rounded = Math.round(num);
+        return rounded.toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function pluralDays(n) {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return `${n} день`;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} дня`;
+        return `${n} дней`;
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3) return '';
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+      }
+
+      function animateNumber(key, el, target) {
+        target = Math.max(0, Math.round(target));
+        if (prefersReducedMotion) {
+          animatedValues[key] = target;
+          el.textContent = formatRub(target);
+          return;
+        }
+        if (rafHandles[key]) cancelAnimationFrame(rafHandles[key]);
+        const startVal = animatedValues[key];
+        if (startVal === target) {
+          el.textContent = formatRub(target);
+          return;
+        }
+        const duration = 280;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = Math.round(startVal + (target - startVal) * eased);
+          animatedValues[key] = current;
+          el.textContent = formatRub(current);
+          if (t < 1) {
+            rafHandles[key] = requestAnimationFrame(step);
+          } else {
+            animatedValues[key] = target;
+            el.textContent = formatRub(target);
+            rafHandles[key] = null;
+          }
+        }
+        rafHandles[key] = requestAnimationFrame(step);
+      }
+
+      function getBaseDays() {
+        const today = new Date();
+        const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        if (!state.nextDate) return { days: 14, isPastOrToday: false };
+        const [y, m, d] = state.nextDate.split('-').map(Number);
+        const target = new Date(y, m - 1, d);
+        const diff = Math.round((target - todayStart) / 86400000);
+        if (diff <= 0) return { days: 1, isPastOrToday: true };
+        return { days: diff, isPastOrToday: false };
+      }
+
+      function renderInputs() {
+        els.balanceInput.value = state.balance;
+        els.nextDateInput.value = state.nextDate;
+        els.expectedIncomeInput.value = state.expectedIncome;
+
+        els.btnUncertain.classList.toggle('active', !state.guaranteed);
+        els.btnUncertain.setAttribute('aria-pressed', String(!state.guaranteed));
+        els.btnGuaranteed.classList.toggle('active', state.guaranteed);
+        els.btnGuaranteed.setAttribute('aria-pressed', String(state.guaranteed));
+
+        els.reserveSlider.value = state.reservePct;
+        els.reservePctLabel.textContent = `${state.reservePct}%`;
+        els.reserveChips.querySelectorAll('.chip').forEach((c) => {
+          c.classList.toggle('active', Number(c.dataset.pct) === Number(state.reservePct));
+        });
+
+        els.bufferChips.querySelectorAll('.buffer-chip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.mode === state.bufferMode);
+        });
+
+        renderBillsList();
+      }
+
+      function renderBillsList() {
+        els.billsList.innerHTML = '';
+        let total = 0;
+        state.bills.forEach((bill) => {
+          total += Number(bill.amount) || 0;
+          const li = document.createElement('li');
+          li.className = 'bill-item';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'bill-name';
+          nameSpan.textContent = bill.name;
+
+          const right = document.createElement('div');
+          right.className = 'bill-right';
+
+          const amtSpan = document.createElement('span');
+          amtSpan.className = 'bill-amount tabular';
+          amtSpan.textContent = formatRub(bill.amount);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-btn';
+          delBtn.setAttribute('aria-label', `Удалить платёж ${bill.name}`);
+          delBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+          delBtn.addEventListener('click', () => {
+            state.bills = state.bills.filter((b) => b.id !== bill.id);
+            saveState();
+            renderBillsList();
+            calculateAndRender();
+          });
+
+          right.append(amtSpan, delBtn);
+          li.append(nameSpan, right);
+          els.billsList.appendChild(li);
+        });
+
+        els.billsTotalVal.textContent = formatRub(total);
+      }
+
+      function calculateAndRender() {
+        const balance = Math.max(0, Number(state.balance) || 0);
+        const billsTotal = state.bills.reduce((acc, b) => acc + (Number(b.amount) || 0), 0);
+        const afterBills = balance - billsTotal;
+
+        const reservePct = Number(state.reservePct) || 0;
+        const reserveRub = afterBills > 0 ? Math.round((afterBills * reservePct) / 100) : 0;
+        els.reserveRubPreview.textContent = `${formatRub(reserveRub)} в резерв`;
+
+        if (!balance && billsTotal === 0) {
+          els.emptyState.classList.remove('hidden');
+          els.resultContent.classList.add('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.resultContent.classList.remove('hidden');
+
+        // Days calculation with conservative buffer mode
+        const { days: baseDays, isPastOrToday } = getBaseDays();
+        let effectiveDays = baseDays;
+        let bufferLabel = '';
+
+        if (!state.guaranteed) {
+          if (state.bufferMode === 'plus7') {
+            effectiveDays = baseDays + 7;
+            bufferLabel = 'с запасом +7 дн.';
+          } else if (state.bufferMode === 'plus14') {
+            effectiveDays = baseDays + 14;
+            bufferLabel = 'с запасом +14 дн.';
+          } else if (state.bufferMode === 'fixed30') {
+            effectiveDays = 30;
+            bufferLabel = 'режим на 30 дней';
+          }
+        }
+
+        els.bufferBox.classList.toggle('hidden', state.guaranteed);
+
+        // Deficit check
+        if (afterBills < 0) {
+          const shortage = Math.abs(afterBills);
+          els.periodPill.className = 'period-pill warn';
+          els.periodText.textContent = `Напряжённый период • ${pluralDays(effectiveDays)}`;
+          els.deficitBlock.classList.remove('hidden');
+          els.normalBlock.classList.add('hidden');
+          els.deficitAmount.textContent = `Не хватает ${formatRub(shortage)}`;
+
+          renderFormula([
+            ['Доступно сейчас', formatRub(balance)],
+            ['Обязательные платежи', `− ${formatRub(billsTotal)}`],
+            ['Разница (нехватка)', `− ${formatRub(shortage)}`]
+          ]);
+          return;
+        }
+
+        // Normal state
+        els.deficitBlock.classList.add('hidden');
+        els.normalBlock.classList.remove('hidden');
+
+        if (bufferLabel) {
+          els.periodPill.className = 'period-pill buffer';
+          els.periodText.textContent = `На ${pluralDays(effectiveDays)} (${bufferLabel})`;
+        } else {
+          els.periodPill.className = 'period-pill';
+          const dateNice = formatShortDate(state.nextDate);
+          els.periodText.textContent = isPastOrToday
+            ? 'Дата сегодня или в прошлом — считаем на 1 день'
+            : `На ${pluralDays(effectiveDays)}${dateNice ? ' • до ' + dateNice : ''}`;
+        }
+
+        const freeTotal = Math.max(0, afterBills - reserveRub);
+        const daily = effectiveDays > 0 ? freeTotal / effectiveDays : 0;
+        const weekMultiplier = Math.min(7, effectiveDays);
+        const weekly = daily * weekMultiplier;
+
+        animateNumber('daily', els.dailyVal, daily);
+        animateNumber('weekly', els.weeklyVal, weekly);
+
+        els.dailyNote.textContent = `${formatRub(freeTotal)} ÷ ${pluralDays(effectiveDays)}`;
+        els.weeklyNote.textContent = effectiveDays < 7
+          ? `На оставшиеся ${pluralDays(effectiveDays)}`
+          : 'На 7 дней вперёд';
+
+        // Distribution bar
+        const denom = balance > 0 ? balance : 1;
+        const pBills = (billsTotal / denom) * 100;
+        const pReserve = (reserveRub / denom) * 100;
+        const pFree = Math.max(0, 100 - pBills - pReserve);
+
+        els.barBills.style.width = `${pBills.toFixed(1)}%`;
+        els.barReserve.style.width = `${pReserve.toFixed(1)}%`;
+        els.barFree.style.width = `${pFree.toFixed(1)}%`;
+
+        els.legBills.textContent = `${formatRub(billsTotal)} (${Math.round(pBills)}%)`;
+        els.legReserve.textContent = `${formatRub(reserveRub)} (${Math.round(pReserve)}%)`;
+        els.legFree.textContent = `${formatRub(freeTotal)} (${Math.round(pFree)}%)`;
+
+        const steps = [
+          ['Доступно сейчас', formatRub(balance)],
+          ['Минус обязательные платежи', `− ${formatRub(billsTotal)}`],
+          ['Остаток после платежей', formatRub(afterBills)],
+          [`В резерв (${reservePct}% от остатка)`, `− ${formatRub(reserveRub)}`],
+          ['Свободно на период', formatRub(freeTotal)],
+          [`Ориентир на день (÷ ${effectiveDays})`, formatRub(daily)],
+          [`Ориентир на неделю (× ${weekMultiplier})`, formatRub(weekly)]
+        ];
+        renderFormula(steps);
+      }
+
+      function renderFormula(rows) {
+        els.formulaSteps.innerHTML = '';
+        rows.forEach(([label, val]) => {
+          const li = document.createElement('li');
+          const s = document.createElement('span');
+          s.textContent = label;
+          const b = document.createElement('strong');
+          b.className = 'tabular';
+          b.textContent = val;
+          li.append(s, b);
+          els.formulaSteps.appendChild(li);
+        });
+      }
+
+      function loadExample() {
+        state = {
+          balance: 68000,
+          nextDate: formatDateISO(addDays(new Date(), 16)),
+          expectedIncome: 55000,
+          guaranteed: false,
+          reservePct: 15,
+          bufferMode: '0',
+          bills: [
+            { id: 'ex1', name: 'Аренда', amount: 24000 },
+            { id: 'ex2', name: 'ЖКХ и интернет', amount: 4200 },
+            { id: 'ex3', name: 'Налог НПД', amount: 3100 }
+          ]
+        };
+        saveState();
+        renderInputs();
+        calculateAndRender();
+      }
+
+      // Event Listeners
+      els.balanceInput.addEventListener('input', (e) => {
+        state.balance = e.target.value;
+        saveState();
+        calculateAndRender();
+      });
+
+      els.nextDateInput.addEventListener('change', (e) => {
+        state.nextDate = e.target.value;
+        saveState();
+        calculateAndRender();
+      });
+
+      els.expectedIncomeInput.addEventListener('input', (e) => {
+        state.expectedIncome = e.target.value;
+        saveState();
+      });
+
+      document.querySelectorAll('[data-days]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.days;
+          const now = new Date();
+          let target;
+          if (val === 'eom') {
+            target = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+            if (target <= now) target = new Date(now.getFullYear(), now.getMonth() + 2, 0);
+          } else {
+            target = addDays(now, Number(val));
+          }
+          state.nextDate = formatDateISO(target);
+          els.nextDateInput.value = state.nextDate;
+          saveState();
+          calculateAndRender();
+        });
+      });
+
+      els.btnUncertain.addEventListener('click', () => {
+        state.guaranteed = false;
+        saveState();
+        renderInputs();
+        calculateAndRender();
+      });
+
+      els.btnGuaranteed.addEventListener('click', () => {
+        state.guaranteed = true;
+        state.bufferMode = '0';
+        saveState();
+        renderInputs();
+        calculateAndRender();
+      });
+
+      document.querySelectorAll('[data-tag]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          els.billNameInput.value = chip.dataset.tag;
+          els.billAmountInput.focus();
+        });
+      });
+
+      els.billForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = els.billNameInput.value.trim() || 'Обязательный платёж';
+        const amount = Number(els.billAmountInput.value);
+        if (!amount || amount <= 0) {
+          els.billAmountInput.focus();
+          return;
+        }
+        state.bills.push({
+          id: String(Date.now()) + Math.random().toString(16).slice(2),
+          name,
+          amount: Math.round(amount)
+        });
+        els.billNameInput.value = '';
+        els.billAmountInput.value = '';
+        saveState();
+        renderBillsList();
+        calculateAndRender();
+      });
+
+      els.reserveSlider.addEventListener('input', (e) => {
+        state.reservePct = Number(e.target.value);
+        saveState();
+        renderInputs();
+        calculateAndRender();
+      });
+
+      els.reserveChips.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.reservePct = Number(chip.dataset.pct);
+          saveState();
+          renderInputs();
+          calculateAndRender();
+        });
+      });
+
+      els.bufferChips.querySelectorAll('.buffer-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.bufferMode = chip.dataset.mode;
+          saveState();
+          renderInputs();
+          calculateAndRender();
+        });
+      });
+
+      els.accTrigger.addEventListener('click', () => {
+        const isOpen = els.accPanel.classList.toggle('open');
+        els.accTrigger.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      els.btnExample.addEventListener('click', loadExample);
+      els.btnEmptyExample.addEventListener('click', loadExample);
+
+      // Privacy Modal
+      function openModal() {
+        els.privacyModal.classList.add('open');
+        els.btnModalOk.focus();
+      }
+      function closeModal() {
+        els.privacyModal.classList.remove('open');
+        els.btnPrivacy.focus();
+      }
+
+      els.btnPrivacy.addEventListener('click', openModal);
+      els.btnCloseModal.addEventListener('click', closeModal);
+      els.btnModalOk.addEventListener('click', closeModal);
+      els.privacyModal.addEventListener('click', (e) => {
+        if (e.target === els.privacyModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.privacyModal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      els.btnClearData.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { ...defaultState, nextDate: getDefaultDate(), bills: [] };
+        renderInputs();
+        calculateAndRender();
+        closeModal();
+      });
+
+      // Init
+      renderInputs();
+      calculateAndRender();
+
+      // Register Service Worker when hosted over HTTP(S)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
