@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0C12" />
   <title>До дохода — спокойный ориентир расходов</title>
-  <!-- Подключение Tailwind CSS -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Подключение шрифта Inter с поддержкой кириллицы -->
+  <!-- Шрифт Inter с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,7 +17,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
           },
           colors: {
             bg: '#0D0C12',
@@ -34,10 +35,10 @@
   </script>
 
   <style>
-    /* Глубокий тёмный фон с мягким верхним фиолетовым свечением */
+    /* Глубокий графитовый фон с мягким верхним фиолетовым свечением */
     body {
       background-color: #0D0C12;
-      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(123, 77, 255, 0.14), transparent 70%);
+      background-image: radial-gradient(ellipse 85% 42% at 50% -8%, rgba(123, 77, 255, 0.16), transparent 72%);
       background-attachment: fixed;
       color: #FFFFFF;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -48,24 +49,23 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Тонкие полупрозрачные границы карточек */
     .glass-card {
       background-color: #171620;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .glass-card-elevated {
       background-color: #1D1C28;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    /* Чёткий видимый фокус для управления с клавиатуры */
+    /* Видимый фокус для клавиатуры */
     *:focus-visible {
       outline: 2px solid #C4F82A;
       outline-offset: 2px;
     }
 
-    /* Убираем стандартные стрелки у числовых инпутов для чистого вида */
+    /* Убираем стандартные стрелки у числовых полей */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -75,20 +75,24 @@
       -moz-appearance: textfield;
     }
 
-    /* Кастомный ползунок доли в резерв в неоново-лаймовом стиле */
+    /* Тёмный календарь и время */
+    input[type="date"],
+    input[type="time"] {
+      color-scheme: dark;
+    }
+
+    /* Кастомный ползунок резерва */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       background: transparent;
       cursor: pointer;
     }
-
     input[type="range"]::-webkit-slider-runnable-track {
       height: 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
     }
-
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -99,20 +103,16 @@
       border: 3px solid #0D0C12;
       box-shadow: 0 0 12px rgba(196, 248, 42, 0.45);
       margin-top: -8px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
     }
-
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.08);
-      box-shadow: 0 0 16px rgba(196, 248, 42, 0.65);
     }
-
     input[type="range"]::-moz-range-track {
       height: 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
     }
-
     input[type="range"]::-moz-range-thumb {
       width: 22px;
       height: 22px;
@@ -120,28 +120,33 @@
       background: #C4F82A;
       border: 3px solid #0D0C12;
       box-shadow: 0 0 12px rgba(196, 248, 42, 0.45);
-      transition: transform 0.15s ease;
     }
 
-    /* Кастомный select для тёмной темы */
     select option {
       background-color: #171620;
       color: #FFFFFF;
     }
 
-    /* Матовая нижняя панель навигации на мобильных */
-    .mobile-nav-blur {
-      background-color: rgba(13, 12, 18, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    /* Матовая нижняя навигация */
+    .bottom-nav-blur {
+      background-color: rgba(13, 12, 18, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Уважение системной настройки уменьшения движения */
+    /* Скрытие скроллбара для горизонтальных фильтров */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Учёт системной настройки уменьшения движения */
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -150,11 +155,11 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 lg:pb-10">
+<body class="min-h-screen flex flex-col pb-24">
 
-  <!-- Верхняя панель -->
+  <!-- ==================== ВЕРХНЯЯ ПАНЕЛЬ ==================== -->
   <header class="sticky top-0 z-30 bg-[#0D0C12]/80 backdrop-blur-md border-b border-white/[0.06]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+    <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-2xl bg-purpleAccent/20 border border-purpleAccent/30 text-limeAccent flex items-center justify-center shrink-0" aria-hidden="true">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -162,1214 +167,1936 @@
           </svg>
         </div>
         <div class="truncate">
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">До дохода</h1>
-          <p class="text-xs text-mutedText truncate">Спокойный ориентир трат без учёта чеков</p>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">До дохода</h1>
+          <p class="text-[11px] text-mutedText truncate">Личный ориентир трат</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Круглая кнопка-индикатор локального хранения -->
+        <!-- Кнопка скрытия баланса -->
         <button
           type="button"
-          id="privacyInfoBtn"
-          aria-expanded="false"
-          aria-controls="privacyPopover"
-          title="Данные хранятся локально на устройстве"
+          id="toggleMaskBtn"
+          aria-pressed="false"
+          aria-label="Скрыть или показать суммы"
+          title="Скрыть суммы"
+          class="w-10 h-10 rounded-full glass-card-elevated hover:border-white/20 flex items-center justify-center text-mutedText hover:text-white transition-colors"
+        >
+          <svg id="eyeOpenIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <svg id="eyeClosedIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+          </svg>
+        </button>
+
+        <!-- Кнопка колокольчика (Центр уведомлений) -->
+        <button
+          type="button"
+          id="openNotifDrawerBtn"
+          aria-label="Открыть центр уведомлений"
           class="relative w-10 h-10 rounded-full glass-card-elevated hover:border-purpleAccent/50 flex items-center justify-center text-white transition-colors"
         >
-          <svg class="w-4 h-4 text-purpleAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
           </svg>
-          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-limeAccent" aria-hidden="true"></span>
-          <span class="sr-only">Данные на устройстве</span>
+          <span id="notifBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-limeAccent text-[#0D0C12] text-[10px] font-extrabold flex items-center justify-center tabular-nums">
+            0
+          </span>
         </button>
-
-        <button
-          type="button"
-          id="resetPlanBtn"
-          class="px-3.5 py-2 rounded-full glass-card-elevated hover:bg-white/10 text-xs font-medium text-mutedText hover:text-white transition-colors"
-        >
-          Сбросить
-        </button>
-      </div>
-    </div>
-
-    <!-- Выпадающее пояснение о приватности -->
-    <div id="privacyPopover" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pb-3">
-      <div class="rounded-2xl bg-[#1D1C28] border border-purpleAccent/30 px-4 py-3 text-xs text-mutedText flex items-center justify-between gap-3">
-        <p>
-          <strong class="text-white">Данные на устройстве:</strong> текущий план и сохранённые срезы хранятся только в локальном хранилище вашего браузера. Регистрация, карты и пароли не требуются.
-        </p>
-        <button type="button" id="closePrivacyBtn" class="text-limeAccent font-medium shrink-0 px-2 py-1 rounded-lg hover:bg-white/5">Понятно</button>
       </div>
     </div>
   </header>
 
-  <!-- Системное предупреждение при недоступности localStorage -->
-  <div id="storageAlert" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4" role="alert">
-    <div class="rounded-2xl bg-coralWarn/10 border border-coralWarn/30 px-4 py-3 text-xs sm:text-sm text-white flex items-start gap-3">
-      <svg class="w-5 h-5 text-coralWarn shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+  <!-- Баннер ошибки localStorage -->
+  <div id="storageAlert" class="hidden max-w-2xl w-full mx-auto px-4 pt-3" role="alert">
+    <div class="rounded-2xl bg-coralWarn/10 border border-coralWarn/35 px-4 py-3 text-xs text-white flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-coralWarn shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
       <div>
-        <p class="font-semibold text-coralWarn">Локальное хранилище браузера недоступно</p>
-        <p class="text-mutedText mt-0.5">Калькулятор и статистика продолжают работать в этой вкладке, но после закрытия страницы данные не сохранятся.</p>
+        <span class="font-semibold text-coralWarn">Локальное хранилище недоступно:</span>
+        <span class="text-mutedText">приложение работает в текущей вкладке, но изменения не сохранятся после закрытия браузера.</span>
       </div>
     </div>
   </div>
 
-  <!-- Основной контейнер: 2 колонки на десктопе, переключение вкладок на мобильном -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Глобальный тост-уведомление -->
+  <div id="globalToast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md" role="status" aria-live="polite">
+    <div class="rounded-2xl bg-[#1D1C28] border border-limeAccent/40 shadow-2xl px-4 py-3 text-xs sm:text-sm text-white flex items-center justify-between gap-3">
+      <span id="globalToastText" class="font-medium">Готово</span>
+      <button type="button" id="closeGlobalToastBtn" class="text-mutedText hover:text-white px-1">✕</button>
+    </div>
+  </div>
 
-      <!-- ==================== КОЛОНКА 1: ПЛАН (КАЛЬКУЛЯТОР) ==================== -->
-      <section id="tabPlanSection" aria-labelledby="plan-heading" class="lg:col-span-6 space-y-5">
-        <h2 id="plan-heading" class="sr-only">Расчёт ориентира расходов</h2>
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-5">
 
-        <!-- HERO-БЛОК: Главный ориентир на день, неделю и резерв -->
-        <div class="glass-card rounded-[24px] p-5 sm:p-6 relative overflow-hidden">
-          <!-- Декоративное мягкое свечение внутри карточки -->
-          <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-purpleAccent/15 blur-3xl" aria-hidden="true"></div>
+    <!-- ==================== ВКЛАДКА 1: ГЛАВНАЯ ==================== -->
+    <section id="tab-home" class="tab-panel space-y-4" aria-label="Главная">
+      <!-- Hero-карточка -->
+      <div class="glass-card rounded-[24px] p-5 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-14 -right-14 w-44 h-44 rounded-full bg-purpleAccent/20 blur-3xl" aria-hidden="true"></div>
 
-          <div class="relative z-10">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs sm:text-sm font-medium text-mutedText">Ориентир расходов на день</span>
-                <!-- Кнопка скрытия/показа сумм (иконка глаза) -->
-                <button
-                  type="button"
-                  id="toggleMaskBtn"
-                  aria-pressed="false"
-                  aria-label="Скрыть или показать суммы"
-                  class="w-7 h-7 rounded-full hover:bg-white/10 text-mutedText hover:text-white flex items-center justify-center transition-colors"
-                >
-                  <svg id="eyeOpenIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                  <svg id="eyeClosedIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                  </svg>
-                </button>
-              </div>
-              <span id="horizonBadge" class="px-2.5 py-1 rounded-full bg-white/[0.06] text-[11px] font-medium text-mutedText tabular-nums">
-                14 дней
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-mutedText">Ориентир на день</span>
+            <div class="flex items-center gap-1.5">
+              <span id="heroDaysBadge" class="px-2.5 py-1 rounded-full bg-white/[0.06] text-[11px] font-semibold text-white tabular-nums">14 дней</span>
+              <span id="heroDelayBadge" class="hidden px-2 py-1 rounded-full bg-purpleAccent/20 text-[11px] font-semibold text-purpleAccent tabular-nums">+3 дн.</span>
+            </div>
+          </div>
+
+          <div id="heroDailyLimit" class="text-4xl sm:text-[42px] font-extrabold tracking-tight text-white tabular-nums mt-2 leading-none" aria-live="polite">
+            0 ₽
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-1.5">
+              <span id="heroWeeklyLimit" class="text-limeAccent font-bold tabular-nums">0 ₽</span>
+              <span id="heroWeeklyLabel" class="text-mutedText">на неделю</span>
+            </div>
+            <span class="text-white/20" aria-hidden="true">•</span>
+            <div class="flex items-center gap-1.5">
+              <span id="heroPlannedReserve" class="text-purpleAccent font-bold tabular-nums">0 ₽</span>
+              <span class="text-mutedText">в резерв по плану</span>
+            </div>
+          </div>
+
+          <!-- 4 быстрые кнопки действий -->
+          <div class="grid grid-cols-4 gap-2.5 mt-5">
+            <button type="button" data-open-modal="income" class="quick-action-btn glass-card-elevated hover:border-limeAccent/40 rounded-2xl py-3 px-1.5 flex flex-col items-center gap-1.5 transition-colors">
+              <span class="w-9 h-9 rounded-xl bg-limeAccent text-[#0D0C12] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
               </span>
-            </div>
+              <span class="text-[11px] font-semibold text-white">+ Доход</span>
+            </button>
 
-            <!-- Крупная цифра дневного ориентира -->
-            <div id="dailyLimitDisplay" class="text-4xl sm:text-[42px] font-bold tracking-tight text-white tabular-nums mt-2 leading-none" aria-live="polite">
-              0 ₽
-            </div>
+            <button type="button" data-open-modal="expense" class="quick-action-btn glass-card-elevated hover:border-purpleAccent/40 rounded-2xl py-3 px-1.5 flex flex-col items-center gap-1.5 transition-colors">
+              <span class="w-9 h-9 rounded-xl bg-purpleAccent text-white flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15" /></svg>
+              </span>
+              <span class="text-[11px] font-semibold text-white">− Расход</span>
+            </button>
 
-            <!-- Строка с недельным ориентиром и резервом -->
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 text-sm">
-              <div class="flex items-center gap-1.5">
-                <span class="text-limeAccent font-semibold tabular-nums" id="weeklyLimitDisplay">0 ₽</span>
-                <span class="text-mutedText text-xs" id="weeklyLabel">на неделю</span>
-              </div>
-              <span class="text-white/20" aria-hidden="true">•</span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-purpleAccent font-semibold tabular-nums" id="reserveAmountDisplay">0 ₽</span>
-                <span class="text-mutedText text-xs">в резерв</span>
-              </div>
-            </div>
+            <button type="button" data-open-modal="reconcile" class="quick-action-btn glass-card-elevated hover:border-white/20 rounded-2xl py-3 px-1.5 flex flex-col items-center gap-1.5 transition-colors">
+              <span class="w-9 h-9 rounded-xl bg-white/10 text-limeAccent flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </span>
+              <span class="text-[11px] font-semibold text-white">Сверить</span>
+            </button>
 
-            <!-- 3 компактные тёмные карточки-метрики в ряд (разбор расчёта) -->
-            <div class="grid grid-cols-3 gap-2.5 mt-5">
-              <div class="glass-card-elevated rounded-2xl p-3">
-                <div class="text-[11px] text-mutedText truncate">Доступно сейчас</div>
-                <div id="metricAvailable" class="text-sm sm:text-base font-semibold text-white tabular-nums mt-1 truncate">0 ₽</div>
-              </div>
-              <div class="glass-card-elevated rounded-2xl p-3">
-                <div class="text-[11px] text-mutedText truncate">Обязательные</div>
-                <div id="metricMandatory" class="text-sm sm:text-base font-semibold text-white tabular-nums mt-1 truncate">0 ₽</div>
-              </div>
-              <div class="glass-card-elevated rounded-2xl p-3">
-                <div class="text-[11px] text-mutedText truncate">Остаток</div>
-                <div id="metricAfterMandatory" class="text-sm sm:text-base font-semibold text-limeAccent tabular-nums mt-1 truncate">0 ₽</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Предупреждение о дефиците на обязательные платежи -->
-        <div id="deficitBanner" class="hidden rounded-[20px] bg-coralWarn/10 border border-coralWarn/35 p-4 flex items-start gap-3" role="alert">
-          <div class="w-8 h-8 rounded-xl bg-coralWarn/20 text-coralWarn flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </div>
-          <div class="text-xs sm:text-sm leading-relaxed">
-            <p class="font-semibold text-coralWarn">
-              Не хватает <span id="deficitAmount" class="tabular-nums">0 ₽</span> на обязательные платежи
-            </p>
-            <p class="text-mutedText mt-0.5">
-              Доступная сумма сейчас меньше обязательных платежей. Ориентир на повседневные траты и резерв временно обнулён.
-            </p>
-          </div>
-        </div>
-
-        <!-- Карточка ввода параметров -->
-        <div class="glass-card rounded-[24px] p-5 sm:p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold text-white">Параметры периода</h3>
-            <span class="text-xs text-mutedText">Мягкий ориентир, не запрет</span>
-          </div>
-
-          <!-- Поля сумм: Доступно сейчас и Обязательные платежи -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="availableNow" class="block text-xs font-medium text-mutedText mb-1.5">
-                Доступная сумма сейчас
-              </label>
-              <div class="relative">
-                <input
-                  type="number"
-                  id="availableNow"
-                  inputmode="numeric"
-                  min="0"
-                  step="100"
-                  class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-9 text-base font-semibold text-white tabular-nums focus:border-limeAccent transition-colors"
-                  placeholder="0"
-                />
-                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-mutedText text-sm font-medium select-none" aria-hidden="true">₽</span>
-              </div>
-            </div>
-
-            <div>
-              <label for="mandatoryPayments" class="block text-xs font-medium text-mutedText mb-1.5">
-                Обязательные платежи
-              </label>
-              <div class="relative">
-                <input
-                  type="number"
-                  id="mandatoryPayments"
-                  inputmode="numeric"
-                  min="0"
-                  step="100"
-                  class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-9 text-base font-semibold text-white tabular-nums focus:border-limeAccent transition-colors"
-                  placeholder="0"
-                />
-                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-mutedText text-sm font-medium select-none" aria-hidden="true">₽</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Дни до поступления + быстрые чипы -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="daysUntilIncome" class="text-xs font-medium text-mutedText">
-                Дней до следующего дохода
-              </label>
-              <div class="flex items-center gap-1.5" role="group" aria-label="Быстрый выбор количества дней">
-                <button type="button" data-days="7" class="days-preset px-2.5 py-1 rounded-full text-xs font-medium bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">7 дн.</button>
-                <button type="button" data-days="14" class="days-preset px-2.5 py-1 rounded-full text-xs font-medium bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">14 дн.</button>
-                <button type="button" data-days="30" class="days-preset px-2.5 py-1 rounded-full text-xs font-medium bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">30 дн.</button>
-              </div>
-            </div>
-            <div class="relative">
-              <input
-                type="number"
-                id="daysUntilIncome"
-                inputmode="numeric"
-                min="1"
-                max="365"
-                step="1"
-                class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-14 text-base font-semibold text-white tabular-nums focus:border-limeAccent transition-colors"
-                placeholder="14"
-              />
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-mutedText text-xs select-none" aria-hidden="true">дней</span>
-            </div>
-          </div>
-
-          <!-- Запас на случай задержки дохода (пилюли-переключатели) -->
-          <fieldset>
-            <legend class="text-xs font-medium text-mutedText mb-2">
-              Запас на случай задержки дохода
-            </legend>
-            <div class="grid grid-cols-3 gap-2">
-              <label class="cursor-pointer">
-                <input type="radio" name="delayBuffer" value="0" class="sr-only peer" />
-                <div class="text-center py-2.5 px-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">
-                  В срок
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="delayBuffer" value="3" class="sr-only peer" />
-                <div class="text-center py-2.5 px-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">
-                  +3 дня
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="delayBuffer" value="7" class="sr-only peer" />
-                <div class="text-center py-2.5 px-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">
-                  +7 дней
-                </div>
-              </label>
-            </div>
-          </fieldset>
-
-          <!-- Доля остатка в резерв (0-90%) -->
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label for="reservePercentRange" class="text-xs font-medium text-mutedText">
-                Отложить в резерв из остатка
-              </label>
-              <div class="flex items-center gap-1">
-                <input
-                  type="number"
-                  id="reservePercentInput"
-                  aria-label="Процент в резерв"
-                  min="0"
-                  max="90"
-                  step="1"
-                  class="w-14 rounded-xl bg-[#1D1C28] border border-white/[0.08] px-2 py-1 text-right text-sm font-semibold text-limeAccent tabular-nums focus:border-limeAccent"
-                />
-                <span class="text-xs font-medium text-mutedText">%</span>
-              </div>
-            </div>
-
-            <input
-              type="range"
-              id="reservePercentRange"
-              min="0"
-              max="90"
-              step="1"
-              class="w-full"
-            />
-
-            <div class="grid grid-cols-4 gap-2" role="group" aria-label="Быстрые пресеты доли резерва">
-              <button type="button" data-reserve="0" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">0%</button>
-              <button type="button" data-reserve="10" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">10%</button>
-              <button type="button" data-reserve="20" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">20%</button>
-              <button type="button" data-reserve="30" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">30%</button>
-            </div>
-          </div>
-
-          <!-- Следующий ожидаемый доход -->
-          <div class="pt-4 border-t border-white/[0.07]">
-            <label for="expectedIncome" class="block text-xs font-medium text-mutedText mb-1.5">
-              Следующий ожидаемый доход
-            </label>
-            <div class="relative">
-              <input
-                type="number"
-                id="expectedIncome"
-                inputmode="numeric"
-                min="0"
-                step="500"
-                class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-9 text-base font-semibold text-white tabular-nums focus:border-purpleAccent transition-colors"
-                placeholder="0"
-              />
-              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-mutedText text-sm font-medium select-none" aria-hidden="true">₽</span>
-            </div>
-            <p id="futureIncomeNote" class="text-xs text-mutedText mt-2 leading-relaxed">
-              Будущий доход не включён в текущий лимит до фактического поступления денег.
-            </p>
-          </div>
-        </div>
-
-        <!-- Пояснение формулы простым языком -->
-        <div class="glass-card rounded-[22px] p-4 sm:p-5 space-y-2">
-          <div class="flex items-center gap-2 text-xs font-semibold text-white">
-            <span class="w-2 h-2 rounded-full bg-purpleAccent" aria-hidden="true"></span>
-            <span>Как считается ориентир</span>
-          </div>
-          <p id="formulaExplanation" class="text-xs text-mutedText leading-relaxed tabular-nums">
-            Берём доступную сумму, вычитаем обязательные платежи и долю в резерв, а остаток делим на число дней до дохода.
-          </p>
-        </div>
-      </section>
-
-      <!-- ==================== КОЛОНКА 2: СТАТИСТИКА ПЛАНОВ ==================== -->
-      <section id="tabStatsSection" aria-labelledby="stats-heading" class="hidden lg:block lg:col-span-6 space-y-5">
-        <div class="glass-card rounded-[24px] p-5 sm:p-6 space-y-5">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h2 id="stats-heading" class="text-lg font-bold text-white">Статистика планов</h2>
-              <p class="text-xs text-mutedText mt-0.5">
-                Отражает сохранённые планы, а не фактические расходы
-              </p>
-            </div>
-            <div id="statsYearWrapper" class="hidden">
-              <label for="statsYearFilter" class="sr-only">Выбор года статистики</label>
-              <select
-                id="statsYearFilter"
-                class="rounded-full bg-[#1D1C28] border border-white/[0.1] px-3.5 py-1.5 text-xs font-semibold text-white tabular-nums focus:border-limeAccent"
-              ></select>
-            </div>
-          </div>
-
-          <!-- Выбор месяца/года и полноширинная лаймовая кнопка сохранения -->
-          <div class="glass-card-elevated rounded-2xl p-3.5 space-y-3">
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="sliceMonthSelect" class="block text-[11px] text-mutedText mb-1">Месяц среза</label>
-                <select
-                  id="sliceMonthSelect"
-                  class="w-full rounded-xl bg-[#171620] border border-white/[0.08] px-3 py-2 text-xs sm:text-sm font-medium text-white focus:border-limeAccent"
-                ></select>
-              </div>
-              <div>
-                <label for="sliceYearSelect" class="block text-[11px] text-mutedText mb-1">Год</label>
-                <select
-                  id="sliceYearSelect"
-                  class="w-full rounded-xl bg-[#171620] border border-white/[0.08] px-3 py-2 text-xs sm:text-sm font-medium text-white tabular-nums focus:border-limeAccent"
-                ></select>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              id="saveSliceBtn"
-              class="w-full py-3.5 px-4 rounded-2xl bg-limeAccent hover:bg-limeHover active:scale-[0.99] text-[#0D0C12] font-bold text-sm transition-all shadow-[0_0_24px_rgba(196,248,42,0.18)]"
-            >
-              Сохранить срез месяца
+            <button type="button" data-open-modal="reserve" class="quick-action-btn glass-card-elevated hover:border-purpleAccent/40 rounded-2xl py-3 px-1.5 flex flex-col items-center gap-1.5 transition-colors">
+              <span class="w-9 h-9 rounded-xl bg-purpleAccent/20 border border-purpleAccent/40 text-purpleAccent flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+              </span>
+              <span class="text-[11px] font-semibold text-white">В резерв</span>
             </button>
           </div>
+        </div>
+      </div>
 
-          <!-- Уведомление о сохранении / обновлении среза -->
-          <div id="sliceToast" class="hidden rounded-2xl bg-limeAccent/10 border border-limeAccent/30 px-4 py-3 text-xs text-limeAccent flex items-center justify-between gap-2" role="status" aria-live="polite">
-            <span id="sliceToastText" class="font-medium">Срез сохранён</span>
-            <button type="button" id="closeToastBtn" class="text-white/70 hover:text-white px-1.5 py-0.5 rounded">✕</button>
+      <!-- Предупреждение о дефиците -->
+      <div id="deficitBanner" class="hidden rounded-[20px] bg-coralWarn/10 border border-coralWarn/35 p-4 flex items-start gap-3" role="alert">
+        <div class="w-8 h-8 rounded-xl bg-coralWarn/20 text-coralWarn flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div class="text-xs leading-relaxed">
+          <p class="font-semibold text-coralWarn">Не хватает <span id="deficitAmount" class="tabular-nums">0 ₽</span> на оставшиеся обязательные платежи</p>
+          <p class="text-mutedText mt-0.5">Ориентир на повседневные траты и резерв временно обнулён, пока баланс не покроет обязательства.</p>
+        </div>
+      </div>
+
+      <!-- Счета и наличные -->
+      <div class="glass-card rounded-[24px] p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">Счета и наличные</h2>
+            <p class="text-[11px] text-mutedText">Сумма автоматически идёт в «Доступно сейчас»</p>
           </div>
-
-          <!-- Пустое состояние (когда срезов ещё нет) -->
-          <div id="emptyStatsState" class="py-10 px-4 text-center space-y-3">
-            <div class="w-14 h-14 rounded-2xl bg-purpleAccent/15 border border-purpleAccent/25 text-purpleAccent flex items-center justify-center mx-auto" aria-hidden="true">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-              </svg>
-            </div>
-            <h3 class="text-base font-semibold text-white">Сохранённых срезов пока нет</h3>
-            <p class="text-xs sm:text-sm text-mutedText max-w-sm mx-auto leading-relaxed">
-              Сохраните первый срез месяца — здесь появится неоновый график дневного ориентира и годовая сводка по вашим планам.
-            </p>
-          </div>
-
-          <!-- Заполненное состояние статистики -->
-          <div id="populatedStatsState" class="hidden space-y-5">
-            <!-- 3 годовые метрики в ряд -->
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="glass-card-elevated rounded-2xl p-3">
-                <div class="text-[11px] text-mutedText truncate">Сохранено мес.</div>
-                <div id="statMonthsCount" class="text-base sm:text-lg font-bold text-white tabular-nums mt-1">0</div>
-              </div>
-              <div class="glass-card-elevated rounded-2xl p-3">
-                <div class="text-[11px] text-mutedText truncate">Средн. лимит/день</div>
-                <div id="statAvgDaily" class="text-base sm:text-lg font-bold text-limeAccent tabular-nums mt-1 truncate">0 ₽</div>
-              </div>
-              <div class="glass-card-elevated rounded-2xl p-3">
-                <div class="text-[11px] text-mutedText truncate">Резерв за год</div>
-                <div id="statTotalReserve" class="text-base sm:text-lg font-bold text-white tabular-nums mt-1 truncate">0 ₽</div>
-              </div>
-            </div>
-
-            <!-- Неоново-лаймовый SVG-график -->
-            <div class="glass-card-elevated rounded-2xl p-4 relative">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-white">Дневной ориентир по месяцам</span>
-                <span id="chartActiveBadge" class="px-2.5 py-0.5 rounded-full bg-limeAccent text-[#0D0C12] text-[11px] font-bold tabular-nums">
-                  0 ₽
-                </span>
-              </div>
-
-              <div id="chartWrapper" class="relative w-full h-48 select-none">
-                <!-- SVG рендерится динамически -->
-              </div>
-
-              <!-- Всплывающая подсказка по точке графика -->
-              <div id="chartTooltip" class="hidden mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs text-mutedText">
-                <span id="tooltipMonth" class="font-medium text-white">Месяц</span>
-                <div class="flex items-center gap-3 tabular-nums">
-                  <span>Платежи: <strong id="tooltipMandatory" class="text-white">0 ₽</strong></span>
-                  <span>Резерв: <strong id="tooltipReserve" class="text-purpleAccent">0 ₽</strong></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Список сохранённых месяцев в стиле Watchlist -->
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm font-semibold text-white">Сохранённые месяцы</h3>
-                <span class="text-[11px] text-mutedText">Дневной лимит</span>
-              </div>
-              <div id="slicesWatchlist" class="space-y-2.5">
-                <!-- Строки рендерятся через JS -->
-              </div>
-            </div>
+          <div class="text-right">
+            <div id="walletsTotalDisplay" class="text-base font-bold text-limeAccent tabular-nums">0 ₽</div>
+            <button type="button" data-open-modal="wallets" class="text-[11px] text-purpleAccent hover:underline font-medium">Изменить</button>
           </div>
         </div>
-      </section>
+        <div id="walletsGrid" class="grid grid-cols-3 gap-2">
+          <!-- Рендерится JS -->
+        </div>
+      </div>
 
-    </div>
+      <!-- Ближайшие обязательные платежи (превью до 3) -->
+      <div class="glass-card rounded-[24px] p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Ближайшие платежи</h2>
+          <button type="button" data-switch-tab="payments" class="text-xs font-semibold text-limeAccent hover:underline">Все платежи →</button>
+        </div>
+        <div id="homeUpcomingPayments" class="space-y-2">
+          <!-- Рендерится JS -->
+        </div>
+      </div>
+
+      <!-- Параметры периода -->
+      <div class="glass-card rounded-[24px] p-5 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Параметры периода</h2>
+          <span class="text-[11px] text-mutedText">Мягкий ориентир, не запрет</span>
+        </div>
+
+        <!-- Дата следующего дохода -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="nextIncomeDate" class="text-xs font-medium text-mutedText">Дата следующего дохода</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-add-days="7" class="date-preset px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white transition-colors">+7 дн.</button>
+              <button type="button" data-add-days="14" class="date-preset px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white transition-colors">+14 дн.</button>
+              <button type="button" data-add-days="30" class="date-preset px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white transition-colors">+30 дн.</button>
+            </div>
+          </div>
+          <input
+            type="date"
+            id="nextIncomeDate"
+            class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 text-sm font-semibold text-white tabular-nums focus:border-limeAccent"
+          />
+        </div>
+
+        <!-- Запас на случай задержки -->
+        <fieldset>
+          <legend class="text-xs font-medium text-mutedText mb-2">Запас на случай задержки дохода</legend>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="delayBuffer" value="0" class="sr-only peer" />
+              <div class="text-center py-2.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">В срок</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="delayBuffer" value="3" class="sr-only peer" />
+              <div class="text-center py-2.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">+3 дня</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="delayBuffer" value="7" class="sr-only peer" />
+              <div class="text-center py-2.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">+7 дней</div>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Доля в резерв -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="reservePercentRange" class="text-xs font-medium text-mutedText">Отложить в резерв из остатка</label>
+            <span id="reservePercentLabel" class="text-sm font-bold text-limeAccent tabular-nums">15%</span>
+          </div>
+          <input type="range" id="reservePercentRange" min="0" max="90" step="1" class="w-full" />
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-reserve="0" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white">0%</button>
+            <button type="button" data-reserve="10" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white">10%</button>
+            <button type="button" data-reserve="15" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white">15%</button>
+            <button type="button" data-reserve="20" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white">20%</button>
+            <button type="button" data-reserve="30" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.06] text-mutedText hover:text-white">30%</button>
+          </div>
+        </div>
+
+        <!-- Следующий ожидаемый доход -->
+        <div class="pt-3 border-t border-white/[0.06]">
+          <label for="expectedIncomeInput" class="block text-xs font-medium text-mutedText mb-1.5">Ожидаемый следующий доход (для ориентира)</label>
+          <div class="relative">
+            <input
+              type="number"
+              id="expectedIncomeInput"
+              inputmode="numeric"
+              min="0"
+              step="500"
+              class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-9 text-sm font-semibold text-white tabular-nums focus:border-purpleAccent"
+              placeholder="0"
+            />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-mutedText text-xs">₽</span>
+          </div>
+          <p id="futureIncomeNote" class="text-[11px] text-mutedText mt-1.5 leading-relaxed">
+            Будущий доход не включён в текущий лимит до фактического поступления денег.
+          </p>
+        </div>
+      </div>
+
+      <!-- Прозрачный разбор формулы -->
+      <div class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-bold text-white">
+          <span class="w-2 h-2 rounded-full bg-purpleAccent" aria-hidden="true"></span>
+          <span>Разбор расчёта</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="glass-card-elevated rounded-2xl p-3">
+            <div class="text-[11px] text-mutedText truncate">Доступно сейчас</div>
+            <div id="breakdownAvailable" class="text-sm font-bold text-white tabular-nums mt-1 truncate">0 ₽</div>
+          </div>
+          <div class="glass-card-elevated rounded-2xl p-3">
+            <div class="text-[11px] text-mutedText truncate">Осталось платежей</div>
+            <div id="breakdownUnpaid" class="text-sm font-bold text-white tabular-nums mt-1 truncate">0 ₽</div>
+          </div>
+          <div class="glass-card-elevated rounded-2xl p-3">
+            <div class="text-[11px] text-mutedText truncate">В резерв</div>
+            <div id="breakdownReserve" class="text-sm font-bold text-purpleAccent tabular-nums mt-1 truncate">0 ₽</div>
+          </div>
+        </div>
+        <p id="formulaText" class="text-xs text-mutedText leading-relaxed tabular-nums"></p>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 2: ПЛАТЕЖИ ==================== -->
+    <section id="tab-payments" class="tab-panel hidden space-y-4" aria-label="Платежи и долги">
+      <!-- Сводка по обязательным платежам -->
+      <div class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Обязательные платежи</h2>
+            <p class="text-[11px] text-mutedText">Неоплаченные автоматически учитываются в лимите</p>
+          </div>
+          <button type="button" data-open-modal="payment" class="px-3.5 py-2 rounded-full bg-limeAccent hover:bg-limeHover text-[#0D0C12] text-xs font-bold transition-colors shrink-0">
+            + Платёж
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="glass-card-elevated rounded-2xl p-3">
+            <div class="text-[11px] text-mutedText">Всего</div>
+            <div id="payTotalSum" class="text-sm font-bold text-white tabular-nums mt-0.5">0 ₽</div>
+          </div>
+          <div class="glass-card-elevated rounded-2xl p-3">
+            <div class="text-[11px] text-mutedText">Оплачено</div>
+            <div id="payPaidSum" class="text-sm font-bold text-limeAccent tabular-nums mt-0.5">0 ₽</div>
+          </div>
+          <div class="glass-card-elevated rounded-2xl p-3">
+            <div class="text-[11px] text-mutedText">Осталось</div>
+            <div id="payRemainingSum" class="text-sm font-bold text-coralWarn tabular-nums mt-0.5">0 ₽</div>
+          </div>
+        </div>
+
+        <div id="paymentsList" class="space-y-2.5">
+          <!-- Рендерится JS -->
+        </div>
+      </div>
+
+      <!-- Долги и ожидания -->
+      <div class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Долги и ожидания</h2>
+            <p class="text-[11px] text-mutedText">Закрытие долга сразу обновит основной счёт</p>
+          </div>
+          <button type="button" data-open-modal="debt" class="px-3.5 py-2 rounded-full bg-purpleAccent hover:bg-purpleAccent/90 text-white text-xs font-bold transition-colors shrink-0">
+            + Запись
+          </button>
+        </div>
+
+        <!-- Сегментный переключатель -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#0D0C12]">
+          <button type="button" data-debt-tab="owedToMe" class="debt-tab-btn py-2 rounded-xl text-xs font-semibold bg-[#1D1C28] text-limeAccent transition-colors">
+            Мне должны (<span id="owedToMeCount">0</span>)
+          </button>
+          <button type="button" data-debt-tab="iOwe" class="debt-tab-btn py-2 rounded-xl text-xs font-semibold text-mutedText hover:text-white transition-colors">
+            Я должен (<span id="iOweCount">0</span>)
+          </button>
+        </div>
+
+        <div id="debtsList" class="space-y-2.5">
+          <!-- Рендерится JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 3: КАПИТАЛ ==================== -->
+    <section id="tab-capital" class="tab-panel hidden space-y-4" aria-label="Капитал и история">
+      <!-- Живая подушка / Резерв -->
+      <div class="glass-card rounded-[24px] p-5 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-purpleAccent/20 blur-3xl" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-medium text-mutedText">Подушка / Резерв</span>
+              <div id="liveReserveDisplay" class="text-3xl font-extrabold text-white tabular-nums mt-1">0 ₽</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-purpleAccent/20 border border-purpleAccent/30 text-[11px] font-semibold text-purpleAccent">
+              План: <span id="capitalPlannedReserve" class="tabular-nums">0 ₽</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-open-modal="reserve" class="py-2.5 px-4 rounded-2xl bg-limeAccent hover:bg-limeHover text-[#0D0C12] text-xs font-bold transition-colors">
+              + Пополнить резерв
+            </button>
+            <button type="button" data-open-modal="withdrawReserve" class="py-2.5 px-4 rounded-2xl glass-card-elevated hover:border-white/20 text-white text-xs font-semibold transition-colors">
+              Снять на счёт
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Финансовые цели -->
+      <div class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white">Цели</h2>
+            <p class="text-[11px] text-mutedText">Отдельные копилки с прогрессом</p>
+          </div>
+          <button type="button" data-open-modal="goal" class="px-3.5 py-2 rounded-full glass-card-elevated hover:border-limeAccent/40 text-limeAccent text-xs font-bold transition-colors">
+            + Цель
+          </button>
+        </div>
+        <div id="goalsList" class="space-y-3">
+          <!-- Рендерится JS -->
+        </div>
+      </div>
+
+      <!-- История операций -->
+      <div class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-white">История операций</h2>
+          <span id="txCountBadge" class="text-[11px] text-mutedText tabular-nums">0 записей</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Фильтр операций">
+          <button type="button" data-tx-filter="all" class="tx-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-limeAccent text-[#0D0C12] shrink-0">Все</button>
+          <button type="button" data-tx-filter="income" class="tx-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] text-mutedText hover:text-white shrink-0">Доходы</button>
+          <button type="button" data-tx-filter="expense" class="tx-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] text-mutedText hover:text-white shrink-0">Расходы</button>
+          <button type="button" data-tx-filter="payment" class="tx-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] text-mutedText hover:text-white shrink-0">Платежи</button>
+          <button type="button" data-tx-filter="reserve" class="tx-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] text-mutedText hover:text-white shrink-0">Резерв</button>
+        </div>
+
+        <div id="activityFeed" class="space-y-2">
+          <!-- Рендерится JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 4: АНАЛИТИКА ==================== -->
+    <section id="tab-analytics" class="tab-panel hidden space-y-4" aria-label="Аналитика, уведомления и копия">
+      <!-- Факт за месяц -->
+      <div class="glass-card rounded-[24px] p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Факт за месяц</h2>
+            <p class="text-[11px] text-mutedText">Считается строго по реальным записям из истории</p>
+          </div>
+          <span id="actualsMonthBadge" class="px-2.5 py-1 rounded-full bg-white/[0.06] text-[11px] font-semibold text-white"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="glass-card-elevated rounded-2xl p-3.5">
+            <div class="text-[11px] text-mutedText">Всего доходов</div>
+            <div id="actualIncome" class="text-base font-bold text-limeAccent tabular-nums mt-1">0 ₽</div>
+          </div>
+          <div class="glass-card-elevated rounded-2xl p-3.5">
+            <div class="text-[11px] text-mutedText">Оплачено обязательных</div>
+            <div id="actualPayments" class="text-base font-bold text-white tabular-nums mt-1">0 ₽</div>
+          </div>
+          <div class="glass-card-elevated rounded-2xl p-3.5">
+            <div class="text-[11px] text-mutedText">Прочие расходы</div>
+            <div id="actualExpenses" class="text-base font-bold text-coralWarn tabular-nums mt-1">0 ₽</div>
+          </div>
+          <div class="glass-card-elevated rounded-2xl p-3.5">
+            <div class="text-[11px] text-mutedText">Отложено в резерв</div>
+            <div id="actualReserve" class="text-base font-bold text-purpleAccent tabular-nums mt-1">0 ₽</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Статистика планов -->
+      <div class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Статистика планов</h2>
+            <p class="text-[11px] text-mutedText mt-0.5">Статистика планов отражает сохранённые вами расчётные срезы, а не фактические расходы.</p>
+          </div>
+          <div id="statsYearWrapper" class="hidden shrink-0">
+            <label for="statsYearFilter" class="sr-only">Год статистики</label>
+            <select id="statsYearFilter" class="rounded-full bg-[#1D1C28] border border-white/10 px-3 py-1.5 text-xs font-semibold text-white tabular-nums"></select>
+          </div>
+        </div>
+
+        <!-- Сохранение среза -->
+        <div class="glass-card-elevated rounded-2xl p-3.5 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="sliceMonthSelect" class="block text-[11px] text-mutedText mb-1">Месяц</label>
+              <select id="sliceMonthSelect" class="w-full rounded-xl bg-[#171620] border border-white/[0.08] px-3 py-2 text-xs font-semibold text-white"></select>
+            </div>
+            <div>
+              <label for="sliceYearSelect" class="block text-[11px] text-mutedText mb-1">Год</label>
+              <select id="sliceYearSelect" class="w-full rounded-xl bg-[#171620] border border-white/[0.08] px-3 py-2 text-xs font-semibold text-white tabular-nums"></select>
+            </div>
+          </div>
+          <button type="button" id="saveSliceBtn" class="w-full py-3 rounded-2xl bg-limeAccent hover:bg-limeHover text-[#0D0C12] font-bold text-xs sm:text-sm transition-colors">
+            Сохранить срез месяца
+          </button>
+        </div>
+
+        <!-- Пустое состояние статистики планов -->
+        <div id="emptyStatsState" class="py-8 px-3 text-center space-y-2">
+          <p class="text-sm font-semibold text-white">Сохранённых срезов пока нет</p>
+          <p class="text-xs text-mutedText max-w-xs mx-auto leading-relaxed">
+            Сохраните первый срез месяца — здесь появится график дневного ориентира и годовая сводка по вашим планам.
+          </p>
+        </div>
+
+        <!-- Заполненное состояние -->
+        <div id="populatedStatsState" class="hidden space-y-4">
+          <div class="grid grid-cols-3 gap-2">
+            <div class="glass-card-elevated rounded-2xl p-3">
+              <div class="text-[10px] text-mutedText truncate">Сохранено мес.</div>
+              <div id="statMonthsCount" class="text-sm sm:text-base font-bold text-white tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="glass-card-elevated rounded-2xl p-3">
+              <div class="text-[10px] text-mutedText truncate">Средн. лимит/день</div>
+              <div id="statAvgDaily" class="text-sm sm:text-base font-bold text-limeAccent tabular-nums mt-0.5 truncate">0 ₽</div>
+            </div>
+            <div class="glass-card-elevated rounded-2xl p-3">
+              <div class="text-[10px] text-mutedText truncate">Резерв за год</div>
+              <div id="statTotalReserve" class="text-sm sm:text-base font-bold text-white tabular-nums mt-0.5 truncate">0 ₽</div>
+            </div>
+          </div>
+
+          <!-- Неоновый SVG-график -->
+          <div class="glass-card-elevated rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-white">Дневной лимит по месяцам</span>
+              <span id="chartActiveBadge" class="px-2.5 py-0.5 rounded-full bg-limeAccent text-[#0D0C12] text-[11px] font-bold tabular-nums">0 ₽</span>
+            </div>
+            <div id="chartWrapper" class="w-full h-44 select-none"></div>
+            <div id="chartTooltip" class="hidden mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-mutedText">
+              <span id="tooltipMonth" class="font-semibold text-white"></span>
+              <div class="flex items-center gap-3 tabular-nums">
+                <span>Платежи: <strong id="tooltipMandatory" class="text-white">0 ₽</strong></span>
+                <span>Резерв: <strong id="tooltipReserve" class="text-purpleAccent">0 ₽</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="slicesList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Уведомления и напоминания -->
+      <div class="glass-card rounded-[24px] p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Уведомления и напоминания</h2>
+            <p class="text-[11px] text-mutedText">Локальные пуши + экспорт платежей в календарь</p>
+          </div>
+          <span id="notifPermBadge" class="px-2.5 py-1 rounded-full bg-white/[0.06] text-[10px] font-semibold text-mutedText shrink-0">Не настроено</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="requestNotifBtn" class="px-4 py-2.5 rounded-2xl bg-purpleAccent hover:bg-purpleAccent/90 text-white text-xs font-bold transition-colors">
+            Включить системные уведомления
+          </button>
+          <button type="button" id="testNotifBtn" class="px-4 py-2.5 rounded-2xl glass-card-elevated hover:border-white/20 text-white text-xs font-semibold transition-colors">
+            Проверить уведомление
+          </button>
+        </div>
+
+        <p class="text-[11px] text-mutedText leading-relaxed">
+          Локальные уведомления браузера срабатывают, когда приложение активно. Для гарантированных офлайн-напоминаний используйте кнопку «В календарь» (.ics) рядом с каждым платежом.
+        </p>
+
+        <div class="space-y-2.5 pt-2 border-t border-white/[0.06]">
+          <div class="flex items-center justify-between gap-3">
+            <label class="flex items-center gap-2.5 text-xs text-white cursor-pointer">
+              <input type="checkbox" id="notifMorningToggle" class="w-4 h-4 accent-[#C4F82A] rounded" />
+              <span>Утренний ориентир</span>
+            </label>
+            <input type="time" id="notifMorningTime" class="rounded-xl bg-[#1D1C28] border border-white/[0.08] px-2.5 py-1 text-xs text-white tabular-nums" />
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <label class="flex items-center gap-2.5 text-xs text-white cursor-pointer">
+              <input type="checkbox" id="notifEveningToggle" class="w-4 h-4 accent-[#C4F82A] rounded" />
+              <span>Вечерняя сверка баланса</span>
+            </label>
+            <input type="time" id="notifEveningTime" class="rounded-xl bg-[#1D1C28] border border-white/[0.08] px-2.5 py-1 text-xs text-white tabular-nums" />
+          </div>
+
+          <label class="flex items-center gap-2.5 text-xs text-white cursor-pointer pt-1">
+            <input type="checkbox" id="notifPaymentsToggle" class="w-4 h-4 accent-[#C4F82A] rounded" />
+            <span>Напоминать о платежах за 2 дня до срока</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Хранение и резервная копия -->
+      <div class="glass-card rounded-[24px] p-5 space-y-3.5">
+        <h2 class="text-base font-bold text-white">Хранение и резервная копия</h2>
+        <p class="text-xs text-mutedText leading-relaxed">
+          Все данные хранятся исключительно локально на вашем устройстве (<code class="text-white/80">localStorage</code>) — без регистрации, серверов и банковских паролей. Регулярно сохраняйте копию в файл, чтобы не потерять историю при смене устройства.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="exportJsonBtn" class="py-2.5 px-3 rounded-2xl glass-card-elevated hover:border-limeAccent/40 text-limeAccent text-xs font-bold transition-colors">
+            Скачать копию (JSON)
+          </button>
+          <label class="py-2.5 px-3 rounded-2xl glass-card-elevated hover:border-white/20 text-white text-xs font-semibold text-center cursor-pointer transition-colors">
+            Восстановить (JSON)
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="sr-only" />
+          </label>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-mutedText text-center px-2 pb-2">
+        Инструмент личного планирования. Не является финансовой, кредитной, инвестиционной или налоговой рекомендацией.
+      </p>
+    </section>
   </main>
 
-  <!-- Футер (дисклеймер и приватность) -->
-  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 pb-4 text-[11px] text-mutedText flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-    <p>Инструмент личного планирования. Не является финансовой, кредитной, инвестиционной или налоговой рекомендацией.</p>
-    <p class="shrink-0">Все данные остаются только на вашем устройстве.</p>
-  </footer>
-
-  <!-- Фиксированная нижняя навигация для мобильных устройств -->
-  <nav aria-label="Основная навигация" class="lg:hidden fixed bottom-0 inset-x-0 z-40 mobile-nav-blur pb-[env(safe-area-inset-bottom)]">
-    <div class="max-w-md mx-auto grid grid-cols-2 h-16">
-      <button
-        type="button"
-        id="navPlanBtn"
-        data-tab="plan"
-        aria-current="page"
-        class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-limeAccent transition-colors"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-        </svg>
-        <span class="text-[11px] font-semibold">План</span>
+  <!-- ==================== НИЖНЯЯ НАВИГАЦИЯ (4 ВКЛАДКИ) ==================== -->
+  <nav aria-label="Основная навигация" class="fixed bottom-0 inset-x-0 z-40 bottom-nav-blur pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-2xl mx-auto grid grid-cols-4 h-16">
+      <button type="button" data-switch-tab="home" aria-current="page" class="nav-tab-btn flex flex-col items-center justify-center gap-1 text-limeAccent transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+        <span class="text-[10px] font-semibold">Главная</span>
       </button>
-
-      <button
-        type="button"
-        id="navStatsBtn"
-        data-tab="stats"
-        class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-mutedText hover:text-white transition-colors"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-        </svg>
-        <span class="text-[11px] font-semibold">Статистика</span>
+      <button type="button" data-switch-tab="payments" class="nav-tab-btn flex flex-col items-center justify-center gap-1 text-mutedText hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+        <span class="text-[10px] font-semibold">Платежи</span>
+      </button>
+      <button type="button" data-switch-tab="capital" class="nav-tab-btn flex flex-col items-center justify-center gap-1 text-mutedText hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" /></svg>
+        <span class="text-[10px] font-semibold">Капитал</span>
+      </button>
+      <button type="button" data-switch-tab="analytics" class="nav-tab-btn flex flex-col items-center justify-center gap-1 text-mutedText hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+        <span class="text-[10px] font-semibold">Аналитика</span>
       </button>
     </div>
   </nav>
+
+  <!-- ==================== ЦЕНТР УВЕДОМЛЕНИЙ (DRAWER) ==================== -->
+  <div id="notifDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="notifDrawerTitle">
+    <div class="w-full max-w-sm bg-[#171620] border-l border-white/10 h-full p-5 flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-white/[0.06]">
+        <h2 id="notifDrawerTitle" class="text-base font-bold text-white">Центр уведомлений</h2>
+        <button type="button" id="closeNotifDrawerBtn" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-white flex items-center justify-center">✕</button>
+      </div>
+      <div id="notifDrawerList" class="flex-1 overflow-y-auto py-4 space-y-2.5"></div>
+      <button type="button" id="goToNotifSettingsBtn" class="w-full py-2.5 rounded-2xl glass-card-elevated text-xs font-semibold text-limeAccent hover:border-limeAccent/40 transition-colors">
+        Настройки уведомлений
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== УНИВЕРСАЛЬНОЕ МОДАЛЬНОЕ ОКНО ==================== -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-md bg-[#171620] border border-white/10 rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modalTitle" class="text-base font-bold text-white">Действие</h2>
+        <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-mutedText hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
   <script>
     (function () {
       'use strict';
 
-      // === КОНСТАНТЫ И КЛЮЧИ LOCALSTORAGE ===
-      const STORAGE_KEYS = {
-        PLAN: 'do_dohoda_current_plan_v1',
-        SLICES: 'do_dohoda_saved_slices_v1'
-      };
+      const STORAGE_KEY = 'do_dohoda_app_v2';
+      const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+      const MONTHS_SHORT = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 
-      const MONTHS_RU = [
-        'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
-        'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
-      ];
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
 
-      const MONTHS_SHORT_RU = [
-        'Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн',
-        'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'
-      ];
+      function addDaysISO(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
 
-      const DEFAULT_PLAN = {
-        availableNow: 45000,
-        expectedIncome: 85000,
-        daysUntilIncome: 14,
-        mandatoryPayments: 18000,
-        reservePercent: 15,
-        delayBuffer: 0
-      };
+      function daysBetween(fromISO, toISO) {
+        const a = new Date(fromISO + 'T00:00:00');
+        const b = new Date(toISO + 'T00:00:00');
+        return Math.round((b - a) / 86400000);
+      }
 
-      // Состояние приложения
-      const state = {
-        plan: { ...DEFAULT_PLAN },
-        slices: [],
-        selectedStatsYear: new Date().getFullYear(),
-        activeMobileTab: 'plan',
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function createDefaultState() {
+        return {
+          wallets: [
+            { id: 'w1', name: 'Основная карта', balance: 35000 },
+            { id: 'w2', name: 'Наличные', balance: 7000 },
+            { id: 'w3', name: 'Вторая карта', balance: 3000 }
+          ],
+          plan: {
+            nextIncomeDate: addDaysISO(14),
+            expectedIncome: 85000,
+            reservePercent: 15,
+            delayBuffer: 0
+          },
+          payments: [
+            { id: 'p1', name: 'Связь и интернет', amount: 1200, dueDate: addDaysISO(3), recurring: true, paid: false, paidWalletId: null },
+            { id: 'p2', name: 'Аренда / ЖКХ', amount: 18000, dueDate: addDaysISO(7), recurring: true, paid: false, paidWalletId: null }
+          ],
+          debts: [],
+          reserveBalance: 0,
+          goals: [],
+          transactions: [],
+          slices: [],
+          notifications: {
+            morningEnabled: true,
+            morningTime: '09:00',
+            eveningEnabled: true,
+            eveningTime: '21:00',
+            paymentsEnabled: true
+          }
+        };
+      }
+
+      // Состояние приложения и UI
+      let appData = createDefaultState();
+      const ui = {
+        activeTab: 'home',
         amountsMasked: false,
+        debtTab: 'owedToMe',
+        txFilter: 'all',
+        selectedStatsYear: new Date().getFullYear(),
         storageAvailable: true
       };
 
-      // === БЕЗОПАСНАЯ РАБОТА С LOCALSTORAGE ===
-      function checkStorageAvailability() {
+      // === БЕЗОПАСНОЕ ЛОКАЛЬНОЕ ХРАНИЛИЩЕ ===
+      function showStorageAlert() {
+        const el = document.getElementById('storageAlert');
+        if (el) el.classList.remove('hidden');
+      }
+
+      function loadState() {
         try {
-          const testKey = '__do_dohoda_test__';
-          window.localStorage.setItem(testKey, '1');
-          window.localStorage.removeItem(testKey);
-          return true;
+          const test = '__dd_test__';
+          localStorage.setItem(test, '1');
+          localStorage.removeItem(test);
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const def = createDefaultState();
+              appData = {
+                ...def,
+                ...parsed,
+                plan: { ...def.plan, ...(parsed.plan || {}) },
+                notifications: { ...def.notifications, ...(parsed.notifications || {}) },
+                wallets: Array.isArray(parsed.wallets) && parsed.wallets.length ? parsed.wallets : def.wallets,
+                payments: Array.isArray(parsed.payments) ? parsed.payments : [],
+                debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+                goals: Array.isArray(parsed.goals) ? parsed.goals : [],
+                transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+                slices: Array.isArray(parsed.slices) ? parsed.slices : []
+              };
+            }
+          }
         } catch (err) {
-          return false;
+          ui.storageAvailable = false;
+          showStorageAlert();
         }
       }
 
-      function showStorageWarning() {
-        const alertEl = document.getElementById('storageAlert');
-        if (alertEl) alertEl.classList.remove('hidden');
-      }
-
-      function readFromStorage(key, fallback) {
-        if (!state.storageAvailable) return fallback;
+      function saveState() {
+        if (!ui.storageAvailable) return;
         try {
-          const raw = window.localStorage.getItem(key);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          return parsed !== null && parsed !== undefined ? parsed : fallback;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
         } catch (err) {
-          state.storageAvailable = false;
-          showStorageWarning();
-          return fallback;
+          ui.storageAvailable = false;
+          showStorageAlert();
         }
       }
 
-      function writeToStorage(key, value) {
-        if (!state.storageAvailable) return false;
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-          return true;
-        } catch (err) {
-          state.storageAvailable = false;
-          showStorageWarning();
-          return false;
-        }
+      // === ФОРМАТИРОВАНИЕ ===
+      const rubFmt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+      function formatRub(val, allowMask = true) {
+        if (allowMask && ui.amountsMasked) return '•••• ₽';
+        const n = Number.isFinite(Number(val)) ? Math.round(Number(val)) : 0;
+        return `${rubFmt.format(n)} ₽`;
       }
 
-      // === ФОРМАТИРОВАНИЕ И САНИТИЗАЦИЯ ===
-      const currencyFormatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
-
-      function formatRub(amount, allowMask = false) {
-        if (allowMask && state.amountsMasked) {
-          return '•••• ₽';
-        }
-        const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
-        return `${currencyFormatter.format(safe)} ₽`;
+      function pluralDays(n) {
+        const abs = Math.abs(Math.round(n)) % 100;
+        const d1 = abs % 10;
+        if (abs > 10 && abs < 20) return `${n} дней`;
+        if (d1 > 1 && d1 < 5) return `${n} дня`;
+        if (d1 === 1) return `${n} день`;
+        return `${n} дней`;
       }
 
-      function pluralizeDays(days) {
-        const n = Math.abs(Math.round(days)) % 100;
-        const n1 = n % 10;
-        if (n > 10 && n < 20) return `${days} дней`;
-        if (n1 > 1 && n1 < 5) return `${days} дня`;
-        if (n1 === 1) return `${days} день`;
-        return `${days} дней`;
+      function formatDateShort(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${Number(parts[2])} ${MONTHS_SHORT[Number(parts[1]) - 1] || ''}`;
       }
 
-      function sanitizeNumber(value, min, max, fallback) {
-        const num = Number(value);
-        if (!Number.isFinite(num)) return fallback;
-        let clamped = Math.max(min, num);
-        if (typeof max === 'number') clamped = Math.min(max, clamped);
-        return clamped;
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      // === ТОСТ ===
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('globalToast');
+        const txt = document.getElementById('globalToastText');
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
       }
 
       // === ЯДРО РАСЧЁТОВ ===
-      function calculateMetrics(plan) {
-        const availableNow = sanitizeNumber(plan.availableNow, 0, 1e11, 0);
-        const expectedIncome = sanitizeNumber(plan.expectedIncome, 0, 1e11, 0);
-        const daysUntilIncome = Math.max(1, Math.round(sanitizeNumber(plan.daysUntilIncome, 1, 365, 1)));
-        const mandatoryPayments = sanitizeNumber(plan.mandatoryPayments, 0, 1e11, 0);
-        const reservePercent = sanitizeNumber(plan.reservePercent, 0, 90, 0);
-        const delayBuffer = [0, 3, 7].includes(Number(plan.delayBuffer)) ? Number(plan.delayBuffer) : 0;
+      function getTotalAvailable() {
+        return appData.wallets.reduce((sum, w) => sum + Math.max(0, Number(w.balance) || 0), 0);
+      }
 
-        const isDeficit = availableNow < mandatoryPayments;
-        const deficitAmount = isDeficit ? (mandatoryPayments - availableNow) : 0;
+      function getUnpaidMandatory() {
+        return appData.payments.filter(p => !p.paid).reduce((sum, p) => sum + Math.max(0, Number(p.amount) || 0), 0);
+      }
 
-        const afterMandatory = Math.max(0, availableNow - mandatoryPayments);
-        const reserveAmount = afterMandatory * (reservePercent / 100);
-        const spendableTotal = Math.max(0, afterMandatory - reserveAmount);
+      function calculateMetrics() {
+        const availableNow = getTotalAvailable();
+        const unpaidMandatory = getUnpaidMandatory();
+        const rawDays = daysBetween(todayISO(), appData.plan.nextIncomeDate || addDaysISO(14));
+        const daysUntilIncome = Math.max(1, rawDays);
+        const delayBuffer = [0, 3, 7].includes(Number(appData.plan.delayBuffer)) ? Number(appData.plan.delayBuffer) : 0;
+        const reservePercent = Math.min(90, Math.max(0, Number(appData.plan.reservePercent) || 0));
+        const expectedIncome = Math.max(0, Number(appData.plan.expectedIncome) || 0);
 
-        const totalHorizonDays = daysUntilIncome + delayBuffer;
-        const dailyLimit = spendableTotal / totalHorizonDays;
-        const weeklyDaysFactor = Math.min(7, totalHorizonDays);
-        const weeklyLimit = dailyLimit * weeklyDaysFactor;
+        const isDeficit = availableNow < unpaidMandatory;
+        const deficitAmount = isDeficit ? unpaidMandatory - availableNow : 0;
+        const afterMandatory = Math.max(0, availableNow - unpaidMandatory);
+        const plannedReserve = afterMandatory * (reservePercent / 100);
+        const spendableTotal = Math.max(0, afterMandatory - plannedReserve);
+        const totalHorizon = daysUntilIncome + delayBuffer;
+        const dailyLimit = spendableTotal / totalHorizon;
+        const weeklyFactor = Math.min(7, totalHorizon);
+        const weeklyLimit = dailyLimit * weeklyFactor;
 
         return {
-          availableNow,
-          expectedIncome,
-          daysUntilIncome,
-          mandatoryPayments,
-          reservePercent,
-          delayBuffer,
-          isDeficit,
-          deficitAmount,
-          afterMandatory,
-          reserveAmount,
-          spendableTotal,
-          totalHorizonDays,
-          dailyLimit,
-          weeklyDaysFactor,
-          weeklyLimit
+          availableNow, unpaidMandatory, daysUntilIncome, delayBuffer,
+          reservePercent, expectedIncome, isDeficit, deficitAmount,
+          afterMandatory, plannedReserve, spendableTotal, totalHorizon,
+          dailyLimit, weeklyFactor, weeklyLimit
         };
       }
 
-      // === ССЫЛКИ НА ЭЛЕМЕНТЫ DOM ===
-      const els = {
-        privacyInfoBtn: document.getElementById('privacyInfoBtn'),
-        privacyPopover: document.getElementById('privacyPopover'),
-        closePrivacyBtn: document.getElementById('closePrivacyBtn'),
-        resetPlanBtn: document.getElementById('resetPlanBtn'),
-        toggleMaskBtn: document.getElementById('toggleMaskBtn'),
-        eyeOpenIcon: document.getElementById('eyeOpenIcon'),
-        eyeClosedIcon: document.getElementById('eyeClosedIcon'),
-
-        // Поля ввода
-        availableNow: document.getElementById('availableNow'),
-        mandatoryPayments: document.getElementById('mandatoryPayments'),
-        daysUntilIncome: document.getElementById('daysUntilIncome'),
-        reservePercentRange: document.getElementById('reservePercentRange'),
-        reservePercentInput: document.getElementById('reservePercentInput'),
-        expectedIncome: document.getElementById('expectedIncome'),
-        delayRadios: document.querySelectorAll('input[name="delayBuffer"]'),
-        daysPresets: document.querySelectorAll('.days-preset'),
-        reservePresets: document.querySelectorAll('.reserve-preset'),
-
-        // Вывод Hero и расчёта
-        horizonBadge: document.getElementById('horizonBadge'),
-        dailyLimitDisplay: document.getElementById('dailyLimitDisplay'),
-        weeklyLimitDisplay: document.getElementById('weeklyLimitDisplay'),
-        weeklyLabel: document.getElementById('weeklyLabel'),
-        reserveAmountDisplay: document.getElementById('reserveAmountDisplay'),
-        metricAvailable: document.getElementById('metricAvailable'),
-        metricMandatory: document.getElementById('metricMandatory'),
-        metricAfterMandatory: document.getElementById('metricAfterMandatory'),
-        deficitBanner: document.getElementById('deficitBanner'),
-        deficitAmount: document.getElementById('deficitAmount'),
-        futureIncomeNote: document.getElementById('futureIncomeNote'),
-        formulaExplanation: document.getElementById('formulaExplanation'),
-
-        // Статистика
-        statsYearWrapper: document.getElementById('statsYearWrapper'),
-        statsYearFilter: document.getElementById('statsYearFilter'),
-        sliceMonthSelect: document.getElementById('sliceMonthSelect'),
-        sliceYearSelect: document.getElementById('sliceYearSelect'),
-        saveSliceBtn: document.getElementById('saveSliceBtn'),
-        sliceToast: document.getElementById('sliceToast'),
-        sliceToastText: document.getElementById('sliceToastText'),
-        closeToastBtn: document.getElementById('closeToastBtn'),
-        emptyStatsState: document.getElementById('emptyStatsState'),
-        populatedStatsState: document.getElementById('populatedStatsState'),
-        statMonthsCount: document.getElementById('statMonthsCount'),
-        statAvgDaily: document.getElementById('statAvgDaily'),
-        statTotalReserve: document.getElementById('statTotalReserve'),
-        chartWrapper: document.getElementById('chartWrapper'),
-        chartActiveBadge: document.getElementById('chartActiveBadge'),
-        chartTooltip: document.getElementById('chartTooltip'),
-        tooltipMonth: document.getElementById('tooltipMonth'),
-        tooltipMandatory: document.getElementById('tooltipMandatory'),
-        tooltipReserve: document.getElementById('tooltipReserve'),
-        slicesWatchlist: document.getElementById('slicesWatchlist'),
-
-        // Мобильная навигация
-        tabPlanSection: document.getElementById('tabPlanSection'),
-        tabStatsSection: document.getElementById('tabStatsSection'),
-        mobileTabBtns: document.querySelectorAll('.mobile-tab-btn')
-      };
-
-      // === СИНХРОНИЗАЦИЯ ПОЛЕЙ И ПОДСВЕТКА ПРЕСЕТОВ ===
-      function syncInputsFromState() {
-        const p = state.plan;
-        els.availableNow.value = p.availableNow;
-        els.mandatoryPayments.value = p.mandatoryPayments;
-        els.daysUntilIncome.value = p.daysUntilIncome;
-        els.reservePercentRange.value = p.reservePercent;
-        els.reservePercentInput.value = p.reservePercent;
-        els.expectedIncome.value = p.expectedIncome;
-
-        els.delayRadios.forEach((radio) => {
-          radio.checked = Number(radio.value) === Number(p.delayBuffer);
-        });
-
-        highlightActivePresets();
-      }
-
-      function highlightActivePresets() {
-        const currentDays = Number(state.plan.daysUntilIncome);
-        els.daysPresets.forEach((btn) => {
-          const active = Number(btn.dataset.days) === currentDays;
-          btn.classList.toggle('bg-limeAccent', active);
-          btn.classList.toggle('text-[#0D0C12]', active);
-          btn.classList.toggle('border-limeAccent', active);
-          btn.classList.toggle('bg-[#1D1C28]', !active);
-          btn.classList.toggle('text-mutedText', !active);
-        });
-
-        const currentReserve = Number(state.plan.reservePercent);
-        els.reservePresets.forEach((btn) => {
-          const active = Number(btn.dataset.reserve) === currentReserve;
-          btn.classList.toggle('bg-limeAccent', active);
-          btn.classList.toggle('text-[#0D0C12]', active);
-          btn.classList.toggle('border-limeAccent', active);
-          btn.classList.toggle('bg-[#1D1C28]', !active);
-          btn.classList.toggle('text-mutedText', !active);
+      function addTransaction(type, amount, title, category, walletId, note = '') {
+        appData.transactions.unshift({
+          id: uid(),
+          type, // income | expense | payment | reserve | reconcile | debt
+          amount: Math.round(Number(amount) || 0),
+          title,
+          category,
+          walletId,
+          note,
+          date: todayISO(),
+          createdAt: new Date().toISOString()
         });
       }
 
-      // === РЕНДЕР ОСНОВНОГО ЭКРАНА ===
-      function renderCalculation() {
-        const m = calculateMetrics(state.plan);
+      // === ГЕНЕРАЦИЯ .ICS ДЛЯ КАЛЕНДАРЯ ===
+      function downloadPaymentICS(payment) {
+        const dt = (payment.dueDate || todayISO()).replace(/-/g, '');
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//DoDohoda//PersonalFinance//RU',
+          'BEGIN:VEVENT',
+          `UID:${payment.id}@dodohoda.local`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${dt}`,
+          `SUMMARY:Платёж: ${payment.name} (${Math.round(payment.amount)} ₽)`,
+          'DESCRIPTION:Напоминание из приложения «До дохода».',
+          'BEGIN:VALARM',
+          'TRIGGER:-P1D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:Завтра оплата: ${payment.name}`,
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `platezh-${payment.dueDate || 'plan'}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Файл календаря (.ics) скачан');
+      }
+
+      // === АКТИВНЫЕ УВЕДОМЛЕНИЯ ===
+      function computeActiveAlerts() {
+        const alerts = [];
+        const today = todayISO();
+
+        if (appData.notifications.paymentsEnabled) {
+          appData.payments.filter(p => !p.paid).forEach(p => {
+            const diff = daysBetween(today, p.dueDate);
+            if (diff < 0) {
+              alerts.push({ level: 'coral', title: `Просрочен платёж: ${p.name}`, desc: `${formatRub(p.amount, false)} · срок был ${formatDateShort(p.dueDate)}` });
+            } else if (diff <= 2) {
+              alerts.push({ level: 'lime', title: `Скоро оплата: ${p.name}`, desc: `${formatRub(p.amount, false)} · ${diff === 0 ? 'сегодня' : `через ${pluralDays(diff)}`}` });
+            }
+          });
+        }
+
+        appData.debts.forEach(d => {
+          if (d.dueDate) {
+            const diff = daysBetween(today, d.dueDate);
+            if (diff <= 2) {
+              alerts.push({
+                level: d.type === 'iOwe' ? 'coral' : 'purple',
+                title: d.type === 'owedToMe' ? `Ожидается возврат: ${d.name}` : `Срок возврата долга: ${d.name}`,
+                desc: `${formatRub(d.amount, false)} · ${formatDateShort(d.dueDate)}`
+              });
+            }
+          }
+        });
+
+        const hour = new Date().getHours();
+        if (appData.notifications.eveningEnabled && hour >= 20) {
+          alerts.push({ level: 'purple', title: 'Вечерняя сверка баланса', desc: 'Сверьте остаток на счетах за 10 секунд, чтобы обновить лимит на завтра.' });
+        }
+
+        return alerts;
+      }
+
+      // === РЕНДЕР ВСЕХ РАЗДЕЛОВ ===
+      function renderAll() {
+        renderHome();
+        renderPaymentsTab();
+        renderCapitalTab();
+        renderAnalyticsTab();
+        renderNotificationsUI();
+      }
+
+      function renderHome() {
+        const m = calculateMetrics();
+        document.getElementById('heroDailyLimit').textContent = formatRub(m.dailyLimit);
+        document.getElementById('heroWeeklyLimit').textContent = formatRub(m.weeklyLimit);
+        document.getElementById('heroWeeklyLabel').textContent = m.totalHorizon < 7 ? `за ${pluralDays(m.totalHorizon)}` : 'на неделю';
+        document.getElementById('heroPlannedReserve').textContent = formatRub(m.plannedReserve);
+        document.getElementById('heroDaysBadge').textContent = pluralDays(m.daysUntilIncome);
+
+        const delayBadge = document.getElementById('heroDelayBadge');
+        if (m.delayBuffer > 0) {
+          delayBadge.textContent = `+${m.delayBuffer} дн. запас`;
+          delayBadge.classList.remove('hidden');
+        } else {
+          delayBadge.classList.add('hidden');
+        }
 
         // Дефицит
+        const defBanner = document.getElementById('deficitBanner');
         if (m.isDeficit) {
-          els.deficitBanner.classList.remove('hidden');
-          els.deficitAmount.textContent = formatRub(m.deficitAmount, true);
+          defBanner.classList.remove('hidden');
+          document.getElementById('deficitAmount').textContent = formatRub(m.deficitAmount);
         } else {
-          els.deficitBanner.classList.add('hidden');
+          defBanner.classList.add('hidden');
         }
 
-        // Hero-блок
-        els.horizonBadge.textContent = m.delayBuffer > 0
-          ? `${m.daysUntilIncome} + ${m.delayBuffer} дн.`
-          : pluralizeDays(m.totalHorizonDays);
-
-        els.dailyLimitDisplay.textContent = formatRub(m.dailyLimit, true);
-        els.weeklyLimitDisplay.textContent = formatRub(m.weeklyLimit, true);
-        els.weeklyLabel.textContent = m.totalHorizonDays < 7
-          ? `за ${pluralizeDays(m.totalHorizonDays)}`
-          : 'на неделю';
-        els.reserveAmountDisplay.textContent = formatRub(m.reserveAmount, true);
-
-        // 3 карточки разбора
-        els.metricAvailable.textContent = formatRub(m.availableNow, true);
-        els.metricMandatory.textContent = formatRub(m.mandatoryPayments, true);
-        els.metricAfterMandatory.textContent = formatRub(m.afterMandatory, true);
-
-        // Пояснение про будущий доход
-        if (m.expectedIncome > 0) {
-          els.futureIncomeNote.innerHTML = `Ожидаемый доход <strong class="text-white tabular-nums">${formatRub(m.expectedIncome, true)}</strong> не включён в текущий лимит до фактического поступления денег.`;
-        } else {
-          els.futureIncomeNote.textContent = 'Будущий доход не включён в текущий лимит до фактического поступления денег.';
-        }
-
-        // Объяснение формулы простым языком
-        const delayPart = m.delayBuffer > 0
-          ? ` (${m.daysUntilIncome} дн. + ${m.delayBuffer} дн. запаса)`
-          : '';
-        els.formulaExplanation.textContent =
-          `Из ${formatRub(m.availableNow, true)} вычитаем ${formatRub(m.mandatoryPayments, true)} обязательных платежей → остаётся ${formatRub(m.afterMandatory, true)}. ` +
-          `Откладываем ${m.reservePercent}% в резерв (${formatRub(m.reserveAmount, true)}), а оставшиеся ${formatRub(m.spendableTotal, true)} делим на ${pluralizeDays(m.totalHorizonDays)}${delayPart} = ${formatRub(m.dailyLimit, true)} в день.`;
-      }
-
-      function updatePlanAndRender() {
-        writeToStorage(STORAGE_KEYS.PLAN, state.plan);
-        highlightActivePresets();
-        renderCalculation();
-      }
-
-      // === СТАТИСТИКА ПЛАНОВ И SVG-ГРАФИК ===
-      function initPeriodSelectors() {
-        const now = new Date();
-        const currentMonth = now.getMonth();
-        const currentYear = now.getFullYear();
-
-        els.sliceMonthSelect.innerHTML = MONTHS_RU.map((name, idx) =>
-          `<option value="${idx}" ${idx === currentMonth ? 'selected' : ''}>${name}</option>`
-        ).join('');
-
-        const years = [];
-        for (let y = currentYear - 2; y <= currentYear + 1; y++) years.push(y);
-        els.sliceYearSelect.innerHTML = years.map((y) =>
-          `<option value="${y}" ${y === currentYear ? 'selected' : ''}>${y}</option>`
-        ).join('');
-      }
-
-      let toastTimer = null;
-      function showSliceToast(message) {
-        els.sliceToastText.textContent = message;
-        els.sliceToast.classList.remove('hidden');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          els.sliceToast.classList.add('hidden');
-        }, 4000);
-      }
-
-      function saveCurrentSlice() {
-        const month = Number(els.sliceMonthSelect.value);
-        const year = Number(els.sliceYearSelect.value);
-        const metrics = calculateMetrics(state.plan);
-        const id = `${year}-${String(month + 1).padStart(2, '0')}`;
-
-        const sliceRecord = {
-          id,
-          year,
-          month,
-          dailyLimit: Math.round(metrics.dailyLimit),
-          weeklyLimit: Math.round(metrics.weeklyLimit),
-          mandatoryPayments: Math.round(metrics.mandatoryPayments),
-          reserveAmount: Math.round(metrics.reserveAmount),
-          availableNow: Math.round(metrics.availableNow),
-          totalHorizonDays: metrics.totalHorizonDays,
-          updatedAt: new Date().toISOString()
-        };
-
-        const existingIndex = state.slices.findIndex((item) => item.id === id);
-        const isUpdate = existingIndex !== -1;
-
-        if (isUpdate) {
-          state.slices[existingIndex] = sliceRecord;
-        } else {
-          state.slices.push(sliceRecord);
-        }
-
-        state.slices.sort((a, b) => (a.year - b.year) || (a.month - b.month));
-        state.selectedStatsYear = year;
-
-        writeToStorage(STORAGE_KEYS.SLICES, state.slices);
-        renderStats();
-
-        const label = `${MONTHS_RU[month]} ${year}`;
-        showSliceToast(isUpdate
-          ? `Срез за ${label} обновлён`
-          : `Срез за ${label} сохранён`
-        );
-      }
-
-      function deleteSlice(id) {
-        const target = state.slices.find((s) => s.id === id);
-        if (!target) return;
-        state.slices = state.slices.filter((s) => s.id !== id);
-        writeToStorage(STORAGE_KEYS.SLICES, state.slices);
-        renderStats();
-        showSliceToast(`Срез за ${MONTHS_RU[target.month]} ${target.year} удалён`);
-      }
-
-      function renderStats() {
-        if (!Array.isArray(state.slices) || state.slices.length === 0) {
-          els.emptyStatsState.classList.remove('hidden');
-          els.populatedStatsState.classList.add('hidden');
-          els.statsYearWrapper.classList.add('hidden');
-          return;
-        }
-
-        els.emptyStatsState.classList.add('hidden');
-        els.populatedStatsState.classList.remove('hidden');
-        els.statsYearWrapper.classList.remove('hidden');
-
-        // Доступные годы (из реально сохранённых + текущий год)
-        const yearSet = new Set(state.slices.map((s) => s.year));
-        yearSet.add(new Date().getFullYear());
-        const availableYears = Array.from(yearSet).sort((a, b) => b - a);
-
-        if (!availableYears.includes(state.selectedStatsYear)) {
-          state.selectedStatsYear = availableYears[0];
-        }
-
-        els.statsYearFilter.innerHTML = availableYears.map((y) =>
-          `<option value="${y}" ${y === state.selectedStatsYear ? 'selected' : ''}>${y} год</option>`
-        ).join('');
-
-        const yearSlices = state.slices
-          .filter((s) => s.year === state.selectedStatsYear)
-          .sort((a, b) => a.month - b.month);
-
-        // Годовые показатели
-        const monthsCount = yearSlices.length;
-        const avgDaily = monthsCount > 0
-          ? yearSlices.reduce((acc, s) => acc + s.dailyLimit, 0) / monthsCount
-          : 0;
-        const totalReserve = yearSlices.reduce((acc, s) => acc + s.reserveAmount, 0);
-
-        els.statMonthsCount.textContent = String(monthsCount);
-        els.statAvgDaily.textContent = formatRub(avgDaily, true);
-        els.statTotalReserve.textContent = formatRub(totalReserve, true);
-
-        renderNeonSvgChart(yearSlices);
-        renderWatchlist(yearSlices);
-      }
-
-      function renderNeonSvgChart(yearSlices) {
-        if (yearSlices.length === 0) {
-          els.chartWrapper.innerHTML = `
-            <div class="h-full flex items-center justify-center text-xs text-mutedText">
-              За ${state.selectedStatsYear} год пока нет сохранённых срезов
-            </div>`;
-          els.chartActiveBadge.textContent = '0 ₽';
-          els.chartTooltip.classList.add('hidden');
-          return;
-        }
-
-        const width = 460;
-        const height = 180;
-        const padLeft = 18;
-        const padRight = 18;
-        const padTop = 22;
-        const padBottom = 28;
-        const chartW = width - padLeft - padRight;
-        const chartH = height - padTop - padBottom;
-
-        const maxVal = Math.max(...yearSlices.map((s) => s.dailyLimit), 1);
-
-        // Вычисляем координаты точек
-        const points = yearSlices.map((slice, idx) => {
-          const x = yearSlices.length === 1
-            ? padLeft + chartW / 2
-            : padLeft + (idx / (yearSlices.length - 1)) * chartW;
-          const y = padTop + chartH - (slice.dailyLimit / maxVal) * chartH;
-          return { x, y, slice };
-        });
-
-        // Строим линию и область заливки
-        let linePath = '';
-        let areaPath = '';
-        if (points.length === 1) {
-          const p = points[0];
-          linePath = `M ${padLeft} ${p.y} L ${width - padRight} ${p.y}`;
-          areaPath = `M ${padLeft} ${p.y} L ${width - padRight} ${p.y} L ${width - padRight} ${padTop + chartH} L ${padLeft} ${padTop + chartH} Z`;
-        } else {
-          linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-          const last = points[points.length - 1];
-          const first = points[0];
-          areaPath = `${linePath} L ${last.x.toFixed(1)} ${(padTop + chartH).toFixed(1)} L ${first.x.toFixed(1)} ${(padTop + chartH).toFixed(1)} Z`;
-        }
-
-        const gridLines = [0, 0.5, 1].map((ratio) => {
-          const gy = (padTop + chartH * ratio).toFixed(1);
-          return `<line x1="${padLeft}" y1="${gy}" x2="${width - padRight}" y2="${gy}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />`;
-        }).join('');
-
-        const dotsSvg = points.map((p, idx) => `
-          <g class="chart-point cursor-pointer" tabindex="0" role="button" data-idx="${idx}"
-             aria-label="${MONTHS_RU[p.slice.month]} ${p.slice.year}: ${formatRub(p.slice.dailyLimit)} в день">
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent" />
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#C4F82A" stroke="#0D0C12" stroke-width="2" />
-            <text x="${p.x.toFixed(1)}" y="${height - 6}" text-anchor="middle" fill="#9491A6" font-size="11" font-family="Inter, sans-serif">
-              ${MONTHS_SHORT_RU[p.slice.month]}
-            </text>
-          </g>
+        // Кошельки
+        document.getElementById('walletsTotalDisplay').textContent = formatRub(m.availableNow);
+        document.getElementById('walletsGrid').innerHTML = appData.wallets.map(w => `
+          <button type="button" data-open-modal="wallets" class="glass-card-elevated hover:border-white/20 rounded-2xl p-3 text-left transition-colors">
+            <div class="text-[11px] text-mutedText truncate">${escapeHtml(w.name)}</div>
+            <div class="text-xs sm:text-sm font-bold text-white tabular-nums mt-1 truncate">${formatRub(w.balance)}</div>
+          </button>
         `).join('');
 
-        els.chartWrapper.innerHTML = `
-          <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible" role="img" aria-label="График дневного ориентира по сохранённым месяцам">
-            <defs>
-              <linearGradient id="limeAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#C4F82A" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#C4F82A" stop-opacity="0.0" />
-              </linearGradient>
-            </defs>
-            ${gridLines}
-            <path d="${areaPath}" fill="url(#limeAreaGrad)" />
-            <path d="${linePath}" fill="none" stroke="#C4F82A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-            ${dotsSvg}
-          </svg>
-        `;
+        // Ближайшие неоплаченные платежи (до 3)
+        const unpaid = appData.payments
+          .filter(p => !p.paid)
+          .sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''))
+          .slice(0, 3);
 
-        // Показываем последний сохранённый месяц по умолчанию
-        const updateActivePoint = (idx) => {
-          const item = yearSlices[idx];
-          if (!item) return;
-          els.chartActiveBadge.textContent = `${MONTHS_SHORT_RU[item.month]}: ${formatRub(item.dailyLimit, true)}`;
-          els.tooltipMonth.textContent = `${MONTHS_RU[item.month]} ${item.year}`;
-          els.tooltipMandatory.textContent = formatRub(item.mandatoryPayments, true);
-          els.tooltipReserve.textContent = formatRub(item.reserveAmount, true);
-          els.chartTooltip.classList.remove('hidden');
-        };
+        const upEl = document.getElementById('homeUpcomingPayments');
+        if (unpaid.length === 0) {
+          upEl.innerHTML = `<p class="text-xs text-mutedText py-2">Все обязательные платежи на этот период закрыты.</p>`;
+        } else {
+          upEl.innerHTML = unpaid.map(p => {
+            const diff = daysBetween(todayISO(), p.dueDate);
+            const urgent = diff <= 2;
+            return `
+              <div class="glass-card-elevated rounded-2xl p-3 flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1">
+                  <input type="checkbox" data-toggle-payment="${p.id}" class="w-4 h-4 accent-[#C4F82A] rounded shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</div>
+                    <div class="text-[11px] ${urgent ? 'text-coralWarn font-semibold' : 'text-mutedText'}">до ${formatDateShort(p.dueDate)}</div>
+                  </div>
+                </label>
+                <span class="text-xs sm:text-sm font-bold text-white tabular-nums shrink-0">${formatRub(p.amount)}</span>
+              </div>
+            `;
+          }).join('');
+        }
 
-        updateActivePoint(yearSlices.length - 1);
+        // Параметры периода
+        document.getElementById('nextIncomeDate').value = appData.plan.nextIncomeDate;
+        document.getElementById('expectedIncomeInput').value = appData.plan.expectedIncome || '';
+        document.getElementById('reservePercentRange').value = m.reservePercent;
+        document.getElementById('reservePercentLabel').textContent = `${m.reservePercent}%`;
 
-        els.chartWrapper.querySelectorAll('.chart-point').forEach((pt) => {
-          const idx = Number(pt.dataset.idx);
-          pt.addEventListener('mouseenter', () => updateActivePoint(idx));
-          pt.addEventListener('focus', () => updateActivePoint(idx));
-          pt.addEventListener('click', () => updateActivePoint(idx));
+        document.querySelectorAll('input[name="delayBuffer"]').forEach(r => {
+          r.checked = Number(r.value) === m.delayBuffer;
         });
+
+        document.querySelectorAll('.reserve-preset').forEach(btn => {
+          const active = Number(btn.dataset.reserve) === m.reservePercent;
+          btn.classList.toggle('bg-limeAccent', active);
+          btn.classList.toggle('text-[#0D0C12]', active);
+          btn.classList.toggle('bg-[#1D1C28]', !active);
+          btn.classList.toggle('text-mutedText', !active);
+        });
+
+        document.getElementById('futureIncomeNote').textContent = m.expectedIncome > 0
+          ? `Ожидаемый доход ${formatRub(m.expectedIncome)} не включён в текущий лимит до фактического поступления.`
+          : 'Будущий доход не включён в текущий лимит до фактического поступления денег.';
+
+        // Разбор расчёта
+        document.getElementById('breakdownAvailable').textContent = formatRub(m.availableNow);
+        document.getElementById('breakdownUnpaid').textContent = formatRub(m.unpaidMandatory);
+        document.getElementById('breakdownReserve').textContent = formatRub(m.plannedReserve);
+        const delayTxt = m.delayBuffer > 0 ? ` (${m.daysUntilIncome} + ${m.delayBuffer} дн. запаса)` : '';
+        document.getElementById('formulaText').textContent =
+          `Из ${formatRub(m.availableNow)} вычитаем ${formatRub(m.unpaidMandatory)} оставшихся платежей → остаётся ${formatRub(m.afterMandatory)}. ` +
+          `Откладываем ${m.reservePercent}% в резерв (${formatRub(m.plannedReserve)}), а оставшиеся ${formatRub(m.spendableTotal)} делим на ${pluralDays(m.totalHorizon)}${delayTxt} = ${formatRub(m.dailyLimit)} в день.`;
       }
 
-      function renderWatchlist(yearSlices) {
-        if (yearSlices.length === 0) {
-          els.slicesWatchlist.innerHTML = '';
+      function renderPaymentsTab() {
+        const total = appData.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const paid = appData.payments.filter(p => p.paid).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const rem = Math.max(0, total - paid);
+
+        document.getElementById('payTotalSum').textContent = formatRub(total);
+        document.getElementById('payPaidSum').textContent = formatRub(paid);
+        document.getElementById('payRemainingSum').textContent = formatRub(rem);
+
+        const listEl = document.getElementById('paymentsList');
+        if (appData.payments.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-mutedText text-center py-6">Добавьте регулярные платежи (аренда, связь, кредиты), чтобы они автоматически учитывались в лимите.</p>`;
+        } else {
+          const sorted = [...appData.payments].sort((a, b) => Number(a.paid) - Number(b.paid) || (a.dueDate || '').localeCompare(b.dueDate || ''));
+          listEl.innerHTML = sorted.map(p => {
+            const diff = daysBetween(todayISO(), p.dueDate);
+            const urgent = !p.paid && diff <= 2;
+            return `
+              <div class="glass-card-elevated rounded-2xl p-3.5 flex items-center justify-between gap-2.5 ${p.paid ? 'opacity-60' : ''}">
+                <label class="flex items-start gap-2.5 min-w-0 cursor-pointer flex-1">
+                  <input type="checkbox" data-toggle-payment="${p.id}" ${p.paid ? 'checked' : ''} class="w-4 h-4 mt-0.5 accent-[#C4F82A] rounded shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white truncate ${p.paid ? 'line-through text-mutedText' : ''}">${escapeHtml(p.name)}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px]">
+                      <span class="${urgent ? 'text-coralWarn font-semibold' : 'text-mutedText'}">до ${formatDateShort(p.dueDate)}</span>
+                      ${p.recurring ? '<span class="px-1.5 py-0.5 rounded bg-white/[0.06] text-mutedText text-[10px]">Повтор</span>' : ''}
+                    </div>
+                  </div>
+                </label>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-sm font-bold text-white tabular-nums mr-1">${formatRub(p.amount)}</span>
+                  <button type="button" data-ics-payment="${p.id}" title="Добавить в календарь (.ics)" aria-label="Добавить в календарь" class="w-8 h-8 rounded-xl bg-white/[0.05] hover:bg-purpleAccent/25 text-mutedText hover:text-purpleAccent flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                  </button>
+                  <button type="button" data-delete-payment="${p.id}" title="Удалить платёж" aria-label="Удалить платёж" class="w-8 h-8 rounded-xl bg-white/[0.05] hover:bg-coralWarn/20 text-mutedText hover:text-coralWarn flex items-center justify-center transition-colors">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Долги
+        const owedToMe = appData.debts.filter(d => d.type === 'owedToMe');
+        const iOwe = appData.debts.filter(d => d.type === 'iOwe');
+        document.getElementById('owedToMeCount').textContent = owedToMe.length;
+        document.getElementById('iOweCount').textContent = iOwe.length;
+
+        document.querySelectorAll('.debt-tab-btn').forEach(btn => {
+          const active = btn.dataset.debtTab === ui.debtTab;
+          btn.classList.toggle('bg-[#1D1C28]', active);
+          btn.classList.toggle('text-limeAccent', active);
+          btn.classList.toggle('text-mutedText', !active);
+        });
+
+        const currentDebts = ui.debtTab === 'owedToMe' ? owedToMe : iOwe;
+        const debtsEl = document.getElementById('debtsList');
+        if (currentDebts.length === 0) {
+          debtsEl.innerHTML = `<p class="text-xs text-mutedText text-center py-5">${ui.debtTab === 'owedToMe' ? 'Нет ожидаемых возвратов' : 'Нет активных долгов'}</p>`;
+        } else {
+          debtsEl.innerHTML = currentDebts.map(d => `
+            <div class="glass-card-elevated rounded-2xl p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white truncate">${escapeHtml(d.name)}</div>
+                <div class="text-[11px] text-mutedText truncate">${d.dueDate ? 'до ' + formatDateShort(d.dueDate) : 'без даты'}${d.note ? ' · ' + escapeHtml(d.note) : ''}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-bold ${d.type === 'owedToMe' ? 'text-limeAccent' : 'text-coralWarn'} tabular-nums">${formatRub(d.amount)}</span>
+                <button type="button" data-settle-debt="${d.id}" class="px-3 py-1.5 rounded-xl bg-limeAccent/15 hover:bg-limeAccent text-limeAccent hover:text-[#0D0C12] text-xs font-bold transition-colors">
+                  ${d.type === 'owedToMe' ? 'Вернули' : 'Вернул'}
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderCapitalTab() {
+        const m = calculateMetrics();
+        document.getElementById('liveReserveDisplay').textContent = formatRub(appData.reserveBalance);
+        document.getElementById('capitalPlannedReserve').textContent = formatRub(m.plannedReserve);
+
+        // Цели
+        const goalsEl = document.getElementById('goalsList');
+        if (appData.goals.length === 0) {
+          goalsEl.innerHTML = `<p class="text-xs text-mutedText text-center py-4">Добавьте цель (например, «Подушка на 3 месяца» или «Отпуск»), чтобы видеть прогресс.</p>`;
+        } else {
+          goalsEl.innerHTML = appData.goals.map(g => {
+            const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
+            return `
+              <div class="glass-card-elevated rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white truncate">${escapeHtml(g.name)}</div>
+                    <div class="text-[11px] text-mutedText tabular-nums">${formatRub(g.saved)} из ${formatRub(g.target)}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs font-bold text-limeAccent tabular-nums">${pct}%</span>
+                    <button type="button" data-fund-goal="${g.id}" class="px-2.5 py-1 rounded-xl bg-limeAccent text-[#0D0C12] text-[11px] font-bold">+ Пополнить</button>
+                    <button type="button" data-delete-goal="${g.id}" class="text-mutedText hover:text-coralWarn text-xs px-1">✕</button>
+                  </div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/[0.08] overflow-hidden">
+                  <div class="h-full rounded-full bg-limeAccent transition-all" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // История операций
+        document.querySelectorAll('.tx-filter-btn').forEach(btn => {
+          const active = btn.dataset.txFilter === ui.txFilter;
+          btn.classList.toggle('bg-limeAccent', active);
+          btn.classList.toggle('text-[#0D0C12]', active);
+          btn.classList.toggle('bg-[#1D1C28]', !active);
+          btn.classList.toggle('text-mutedText', !active);
+        });
+
+        const filtered = ui.txFilter === 'all'
+          ? appData.transactions
+          : appData.transactions.filter(t => t.type === ui.txFilter);
+
+        document.getElementById('txCountBadge').textContent = `${filtered.length} записей`;
+        const feedEl = document.getElementById('activityFeed');
+        if (filtered.length === 0) {
+          feedEl.innerHTML = `<p class="text-xs text-mutedText text-center py-6">Операций пока нет. Используйте быстрые кнопки на Главной.</p>`;
+        } else {
+          feedEl.innerHTML = filtered.slice(0, 40).map(t => {
+            const isPos = t.type === 'income' || (t.type === 'reconcile' && t.amount > 0) || (t.type === 'debt' && t.amount > 0);
+            const colorClass = t.type === 'reserve' ? 'text-purpleAccent' : (isPos ? 'text-limeAccent' : 'text-coralWarn');
+            const sign = t.type === 'reserve' ? '' : (isPos ? '+' : '−');
+            return `
+              <div class="glass-card-elevated rounded-2xl p-3 flex items-center justify-between gap-2.5">
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(t.title)}</div>
+                  <div class="text-[11px] text-mutedText truncate">${formatDateShort(t.date)} · ${escapeHtml(t.category)}${t.note ? ' · ' + escapeHtml(t.note) : ''}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs sm:text-sm font-bold tabular-nums ${colorClass}">${sign}${formatRub(Math.abs(t.amount))}</span>
+                  <button type="button" data-delete-tx="${t.id}" aria-label="Удалить запись" class="text-mutedText hover:text-coralWarn text-xs px-1">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderAnalyticsTab() {
+        // Факт за текущий месяц
+        const now = new Date();
+        const curYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        document.getElementById('actualsMonthBadge').textContent = `${MONTHS_RU[now.getMonth()]} ${now.getFullYear()}`;
+
+        const monthTxs = appData.transactions.filter(t => (t.date || '').startsWith(curYM));
+        const actInc = monthTxs.filter(t => t.type === 'income').reduce((s, t) => s + Math.abs(t.amount), 0);
+        const actPay = monthTxs.filter(t => t.type === 'payment').reduce((s, t) => s + Math.abs(t.amount), 0);
+        const actExp = monthTxs.filter(t => t.type === 'expense').reduce((s, t) => s + Math.abs(t.amount), 0);
+        const actRes = monthTxs.filter(t => t.type === 'reserve' && t.amount > 0).reduce((s, t) => s + t.amount, 0);
+
+        document.getElementById('actualIncome').textContent = formatRub(actInc);
+        document.getElementById('actualPayments').textContent = formatRub(actPay);
+        document.getElementById('actualExpenses').textContent = formatRub(actExp);
+        document.getElementById('actualReserve').textContent = formatRub(actRes);
+
+        // Статистика планов
+        const emptyEl = document.getElementById('emptyStatsState');
+        const popEl = document.getElementById('populatedStatsState');
+        const yearWrap = document.getElementById('statsYearWrapper');
+
+        if (!appData.slices.length) {
+          emptyEl.classList.remove('hidden');
+          popEl.classList.add('hidden');
+          yearWrap.classList.add('hidden');
           return;
         }
 
-        els.slicesWatchlist.innerHTML = yearSlices.map((slice) => `
-          <div class="glass-card-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:border-white/15 transition-colors">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-purpleAccent/15 border border-purpleAccent/25 text-purpleAccent flex items-center justify-center font-bold text-xs shrink-0">
-                ${MONTHS_SHORT_RU[slice.month]}
-              </div>
-              <div class="min-w-0">
-                <div class="text-sm font-semibold text-white truncate">${MONTHS_RU[slice.month]} ${slice.year}</div>
-                <div class="text-[11px] text-mutedText tabular-nums truncate">
-                  Платежи: ${formatRub(slice.mandatoryPayments, true)} · Резерв: ${formatRub(slice.reserveAmount, true)}
-                </div>
-              </div>
-            </div>
+        emptyEl.classList.add('hidden');
+        popEl.classList.remove('hidden');
+        yearWrap.classList.remove('hidden');
 
-            <div class="flex items-center gap-2.5 shrink-0">
-              <div class="text-right">
-                <div class="text-sm sm:text-base font-bold text-white tabular-nums">${formatRub(slice.dailyLimit, true)}</div>
-                <div class="text-[11px] text-limeAccent tabular-nums">${pluralizeDays(slice.totalHorizonDays)}</div>
-              </div>
-              <button
-                type="button"
-                data-delete-id="${slice.id}"
-                aria-label="Удалить срез за ${MONTHS_RU[slice.month]} ${slice.year}"
-                class="delete-slice-btn w-8 h-8 rounded-xl bg-white/[0.04] hover:bg-coralWarn/20 text-mutedText hover:text-coralWarn flex items-center justify-center transition-colors"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-              </button>
+        const years = Array.from(new Set([...appData.slices.map(s => s.year), now.getFullYear()])).sort((a, b) => b - a);
+        if (!years.includes(ui.selectedStatsYear)) ui.selectedStatsYear = years[0];
+        document.getElementById('statsYearFilter').innerHTML = years.map(y =>
+          `<option value="${y}" ${y === ui.selectedStatsYear ? 'selected' : ''}>${y} год</option>`
+        ).join('');
+
+        const ySlices = appData.slices.filter(s => s.year === ui.selectedStatsYear).sort((a, b) => a.month - b.month);
+        const count = ySlices.length;
+        const avgDaily = count ? ySlices.reduce((s, x) => s + x.dailyLimit, 0) / count : 0;
+        const totalRes = ySlices.reduce((s, x) => s + x.reserveAmount, 0);
+
+        document.getElementById('statMonthsCount').textContent = String(count);
+        document.getElementById('statAvgDaily').textContent = formatRub(avgDaily);
+        document.getElementById('statTotalReserve').textContent = formatRub(totalRes);
+
+        renderSvgChart(ySlices);
+
+        document.getElementById('slicesList').innerHTML = ySlices.map(s => `
+          <div class="glass-card-elevated rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold text-white">${MONTHS_RU[s.month]} ${s.year}</div>
+              <div class="text-[11px] text-mutedText tabular-nums">Платежи: ${formatRub(s.mandatoryPayments)} · Резерв: ${formatRub(s.reserveAmount)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs sm:text-sm font-bold text-limeAccent tabular-nums">${formatRub(s.dailyLimit)}/дн</span>
+              <button type="button" data-delete-slice="${s.id}" aria-label="Удалить срез" class="text-mutedText hover:text-coralWarn text-xs px-1.5">✕</button>
             </div>
           </div>
         `).join('');
       }
 
-      // === ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК НА МОБИЛЬНЫХ ===
-      function switchMobileTab(tab) {
-        state.activeMobileTab = tab;
-        const isPlan = tab === 'plan';
+      function renderSvgChart(ySlices) {
+        const wrap = document.getElementById('chartWrapper');
+        const badge = document.getElementById('chartActiveBadge');
+        const tip = document.getElementById('chartTooltip');
 
-        els.tabPlanSection.classList.toggle('hidden', !isPlan);
-        els.tabPlanSection.classList.toggle('lg:block', true);
+        if (!ySlices.length) {
+          wrap.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-mutedText">За ${ui.selectedStatsYear} год нет срезов</div>`;
+          badge.textContent = '0 ₽';
+          tip.classList.add('hidden');
+          return;
+        }
 
-        els.tabStatsSection.classList.toggle('hidden', isPlan);
-        els.tabStatsSection.classList.toggle('lg:block', true);
+        const w = 440, h = 165, pL = 16, pR = 16, pT = 18, pB = 26;
+        const cW = w - pL - pR, cH = h - pT - pB;
+        const maxV = Math.max(...ySlices.map(s => s.dailyLimit), 1);
 
-        els.mobileTabBtns.forEach((btn) => {
-          const active = btn.dataset.tab === tab;
-          btn.classList.toggle('text-limeAccent', active);
-          btn.classList.toggle('text-mutedText', !active);
-          if (active) {
-            btn.setAttribute('aria-current', 'page');
-          } else {
-            btn.removeAttribute('aria-current');
-          }
+        const pts = ySlices.map((s, i) => ({
+          x: ySlices.length === 1 ? pL + cW / 2 : pL + (i / (ySlices.length - 1)) * cW,
+          y: pT + cH - (s.dailyLimit / maxV) * cH,
+          s
+        }));
+
+        const line = pts.length === 1
+          ? `M ${pL} ${pts[0].y} L ${w - pR} ${pts[0].y}`
+          : pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+
+        const area = pts.length === 1
+          ? `M ${pL} ${pts[0].y} L ${w - pR} ${pts[0].y} L ${w - pR} ${pT + cH} L ${pL} ${pT + cH} Z`
+          : `${line} L ${pts[pts.length - 1].x.toFixed(1)} ${(pT + cH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(pT + cH).toFixed(1)} Z`;
+
+        wrap.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible" role="img" aria-label="График дневного ориентира">
+            <defs>
+              <linearGradient id="limeGradV2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C4F82A" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#C4F82A" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <line x1="${pL}" y1="${pT}" x2="${w - pR}" y2="${pT}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+            <line x1="${pL}" y1="${pT + cH / 2}" x2="${w - pR}" y2="${pT + cH / 2}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+            <line x1="${pL}" y1="${pT + cH}" x2="${w - pR}" y2="${pT + cH}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />
+            <path d="${area}" fill="url(#limeGradV2)" />
+            <path d="${line}" fill="none" stroke="#C4F82A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            ${pts.map((p, i) => `
+              <g class="chart-pt cursor-pointer" tabindex="0" data-idx="${i}">
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent" />
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#C4F82A" stroke="#0D0C12" stroke-width="2" />
+                <text x="${p.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" fill="#9491A6" font-size="11">${MONTHS_SHORT[p.s.month]}</text>
+              </g>
+            `).join('')}
+          </svg>
+        `;
+
+        const selectPt = (idx) => {
+          const item = ySlices[idx];
+          if (!item) return;
+          badge.textContent = `${MONTHS_SHORT[item.month]}: ${formatRub(item.dailyLimit)}`;
+          document.getElementById('tooltipMonth').textContent = `${MONTHS_RU[item.month]} ${item.year}`;
+          document.getElementById('tooltipMandatory').textContent = formatRub(item.mandatoryPayments);
+          document.getElementById('tooltipReserve').textContent = formatRub(item.reserveAmount);
+          tip.classList.remove('hidden');
+        };
+        selectPt(ySlices.length - 1);
+
+        wrap.querySelectorAll('.chart-pt').forEach(el => {
+          const i = Number(el.dataset.idx);
+          el.addEventListener('mouseenter', () => selectPt(i));
+          el.addEventListener('focus', () => selectPt(i));
+          el.addEventListener('click', () => selectPt(i));
         });
       }
 
-      // === ПРИВЯЗКА СОБЫТИЙ ===
-      function bindEvents() {
-        // Поповер приватности
-        els.privacyInfoBtn.addEventListener('click', () => {
-          const isHidden = els.privacyPopover.classList.toggle('hidden');
-          els.privacyInfoBtn.setAttribute('aria-expanded', String(!isHidden));
-        });
-        els.closePrivacyBtn.addEventListener('click', () => {
-          els.privacyPopover.classList.add('hidden');
-          els.privacyInfoBtn.setAttribute('aria-expanded', 'false');
-        });
+      function renderNotificationsUI() {
+        const alerts = computeActiveAlerts();
+        const badge = document.getElementById('notifBadge');
+        if (alerts.length > 0) {
+          badge.textContent = String(alerts.length);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
 
-        // Скрытие/показ сумм
-        els.toggleMaskBtn.addEventListener('click', () => {
-          state.amountsMasked = !state.amountsMasked;
-          els.toggleMaskBtn.setAttribute('aria-pressed', String(state.amountsMasked));
-          els.eyeOpenIcon.classList.toggle('hidden', state.amountsMasked);
-          els.eyeClosedIcon.classList.toggle('hidden', !state.amountsMasked);
-          renderCalculation();
-          renderStats();
-        });
+        const listEl = document.getElementById('notifDrawerList');
+        if (!alerts.length) {
+          listEl.innerHTML = `<p class="text-xs text-mutedText text-center py-10">Активных напоминаний сейчас нет — всё под контролем.</p>`;
+        } else {
+          listEl.innerHTML = alerts.map(a => `
+            <div class="glass-card-elevated rounded-2xl p-3.5 border-l-2 ${a.level === 'coral' ? 'border-l-coralWarn' : (a.level === 'lime' ? 'border-l-limeAccent' : 'border-l-purpleAccent')}">
+              <div class="text-xs font-bold text-white">${escapeHtml(a.title)}</div>
+              <div class="text-[11px] text-mutedText mt-0.5">${escapeHtml(a.desc)}</div>
+            </div>
+          `).join('');
+        }
 
-        // Ввод параметров
-        els.availableNow.addEventListener('input', (e) => {
-          state.plan.availableNow = sanitizeNumber(e.target.value, 0, 1e11, 0);
-          updatePlanAndRender();
-        });
+        // Статус разрешения браузера
+        const permBadge = document.getElementById('notifPermBadge');
+        if (!('Notification' in window)) {
+          permBadge.textContent = 'Не поддерживается';
+        } else if (Notification.permission === 'granted') {
+          permBadge.textContent = 'Разрешено';
+          permBadge.className = 'px-2.5 py-1 rounded-full bg-limeAccent/15 text-[10px] font-bold text-limeAccent shrink-0';
+        } else if (Notification.permission === 'denied') {
+          permBadge.textContent = 'Заблокировано';
+          permBadge.className = 'px-2.5 py-1 rounded-full bg-coralWarn/15 text-[10px] font-bold text-coralWarn shrink-0';
+        } else {
+          permBadge.textContent = 'Не включено';
+        }
 
-        els.mandatoryPayments.addEventListener('input', (e) => {
-          state.plan.mandatoryPayments = sanitizeNumber(e.target.value, 0, 1e11, 0);
-          updatePlanAndRender();
-        });
+        document.getElementById('notifMorningToggle').checked = !!appData.notifications.morningEnabled;
+        document.getElementById('notifMorningTime').value = appData.notifications.morningTime || '09:00';
+        document.getElementById('notifEveningToggle').checked = !!appData.notifications.eveningEnabled;
+        document.getElementById('notifEveningTime').value = appData.notifications.eveningTime || '21:00';
+        document.getElementById('notifPaymentsToggle').checked = !!appData.notifications.paymentsEnabled;
+      }
 
-        els.daysUntilIncome.addEventListener('input', (e) => {
-          state.plan.daysUntilIncome = Math.max(1, Math.round(sanitizeNumber(e.target.value, 1, 365, 1)));
-          updatePlanAndRender();
-        });
+      // === МОДАЛЬНЫЕ ОКНА ===
+      const modalEl = document.getElementById('appModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
 
-        els.expectedIncome.addEventListener('input', (e) => {
-          state.plan.expectedIncome = sanitizeNumber(e.target.value, 0, 1e11, 0);
-          updatePlanAndRender();
-        });
+      function closeModal() {
+        modalEl.classList.add('hidden');
+      }
 
-        els.reservePercentRange.addEventListener('input', (e) => {
-          const val = Math.round(sanitizeNumber(e.target.value, 0, 90, 0));
-          state.plan.reservePercent = val;
-          els.reservePercentInput.value = val;
-          updatePlanAndRender();
-        });
+      function walletOptionsHtml() {
+        return appData.wallets.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${formatRub(w.balance, false)})</option>`).join('');
+      }
 
-        els.reservePercentInput.addEventListener('input', (e) => {
-          const val = Math.round(sanitizeNumber(e.target.value, 0, 90, 0));
-          state.plan.reservePercent = val;
-          els.reservePercentRange.value = val;
-          updatePlanAndRender();
-        });
-
-        els.delayRadios.forEach((radio) => {
-          radio.addEventListener('change', (e) => {
-            if (e.target.checked) {
-              state.plan.delayBuffer = Number(e.target.value);
-              updatePlanAndRender();
+      function openModal(type, extraId = null) {
+        if (type === 'income') {
+          modalTitle.textContent = 'Добавить поступление';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Сумма (₽)</label>
+                <input type="number" name="amount" required min="1" step="1" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-base font-bold text-white tabular-nums" placeholder="5000" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Источник</label>
+                <select name="category" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white">
+                  <option>Подработка</option><option>Заказ / комиссия</option><option>Аванс</option><option>Возврат</option><option>Другое</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Зачислить на счёт</label>
+                <select name="walletId" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white">${walletOptionsHtml()}</select>
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Комментарий (необязательно)</label>
+                <input type="text" name="note" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-2.5 text-sm text-white" placeholder="Например, предоплата от клиента" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-limeAccent text-[#0D0C12] font-bold text-sm">Добавить доход</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const amt = Math.round(Number(fd.get('amount')) || 0);
+            if (amt <= 0) return;
+            const w = appData.wallets.find(x => x.id === fd.get('walletId')) || appData.wallets[0];
+            w.balance += amt;
+            addTransaction('income', amt, fd.get('category'), w.name, w.id, fd.get('note'));
+            saveState(); renderAll(); closeModal();
+            showToast(`+${formatRub(amt, false)} добавлено на «${w.name}»`);
+          };
+        } else if (type === 'expense') {
+          modalTitle.textContent = 'Записать расход';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Сумма (₽)</label>
+                <input type="number" name="amount" required min="1" step="1" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-base font-bold text-white tabular-nums" placeholder="1200" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Категория</label>
+                <select name="category" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white">
+                  <option>Еда</option><option>Авто</option><option>Дом</option><option>Здоровье</option><option>Личное</option><option>Другое</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Списать со счёта</label>
+                <select name="walletId" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white">${walletOptionsHtml()}</select>
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Комментарий</label>
+                <input type="text" name="note" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-2.5 text-sm text-white" placeholder="Необязательно" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-purpleAccent text-white font-bold text-sm">Сохранить расход</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const amt = Math.round(Number(fd.get('amount')) || 0);
+            if (amt <= 0) return;
+            const w = appData.wallets.find(x => x.id === fd.get('walletId')) || appData.wallets[0];
+            w.balance = Math.max(0, w.balance - amt);
+            addTransaction('expense', amt, fd.get('category'), w.name, w.id, fd.get('note'));
+            saveState(); renderAll(); closeModal();
+            showToast(`Расход ${formatRub(amt, false)} учтён`);
+          };
+        } else if (type === 'reconcile') {
+          const prevTotal = getTotalAvailable();
+          modalTitle.textContent = 'Сверить реальный остаток';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <p class="text-xs text-mutedText">Введите фактический остаток по счетам. Приложение само вычислит разницу и мягко пересчитает ориентир.</p>
+              ${appData.wallets.map(w => `
+                <div>
+                  <label class="block text-xs text-mutedText mb-1">${escapeHtml(w.name)} (₽)</label>
+                  <input type="number" name="w_${w.id}" value="${w.balance}" min="0" step="1" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-2.5 text-sm font-bold text-white tabular-nums" />
+                </div>
+              `).join('')}
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-limeAccent text-[#0D0C12] font-bold text-sm">Применить сверку</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            appData.wallets.forEach(w => {
+              w.balance = Math.max(0, Math.round(Number(fd.get(`w_${w.id}`)) || 0));
+            });
+            const diff = getTotalAvailable() - prevTotal;
+            if (diff !== 0) {
+              addTransaction('reconcile', diff, 'Сверка баланса', 'Корректировка', appData.wallets[0].id, diff > 0 ? 'Остаток выше расчётного' : 'Списано по факту');
             }
-          });
-        });
-
-        els.daysPresets.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const days = Number(btn.dataset.days);
-            state.plan.daysUntilIncome = days;
-            els.daysUntilIncome.value = days;
-            updatePlanAndRender();
-          });
-        });
-
-        els.reservePresets.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const pct = Number(btn.dataset.reserve);
-            state.plan.reservePercent = pct;
-            els.reservePercentInput.value = pct;
-            els.reservePercentRange.value = pct;
-            updatePlanAndRender();
-          });
-        });
-
-        els.resetPlanBtn.addEventListener('click', () => {
-          state.plan = { ...DEFAULT_PLAN };
-          syncInputsFromState();
-          updatePlanAndRender();
-        });
-
-        // Статистика
-        els.saveSliceBtn.addEventListener('click', saveCurrentSlice);
-        els.closeToastBtn.addEventListener('click', () => els.sliceToast.classList.add('hidden'));
-        els.statsYearFilter.addEventListener('change', (e) => {
-          state.selectedStatsYear = Number(e.target.value);
-          renderStats();
-        });
-
-        document.addEventListener('click', (e) => {
-          const delBtn = e.target.closest('.delete-slice-btn');
-          if (delBtn && delBtn.dataset.deleteId) {
-            deleteSlice(delBtn.dataset.deleteId);
-          }
-        });
-
-        // Мобильная навигация
-        els.mobileTabBtns.forEach((btn) => {
-          btn.addEventListener('click', () => switchMobileTab(btn.dataset.tab));
-        });
-      }
-
-      // === ИНИЦИАЛИЗАЦИЯ ===
-      function init() {
-        state.storageAvailable = checkStorageAvailability();
-        if (!state.storageAvailable) showStorageWarning();
-
-        const savedPlan = readFromStorage(STORAGE_KEYS.PLAN, null);
-        if (savedPlan && typeof savedPlan === 'object') {
-          state.plan = {
-            availableNow: sanitizeNumber(savedPlan.availableNow, 0, 1e11, DEFAULT_PLAN.availableNow),
-            expectedIncome: sanitizeNumber(savedPlan.expectedIncome, 0, 1e11, DEFAULT_PLAN.expectedIncome),
-            daysUntilIncome: Math.max(1, Math.round(sanitizeNumber(savedPlan.daysUntilIncome, 1, 365, DEFAULT_PLAN.daysUntilIncome))),
-            mandatoryPayments: sanitizeNumber(savedPlan.mandatoryPayments, 0, 1e11, DEFAULT_PLAN.mandatoryPayments),
-            reservePercent: sanitizeNumber(savedPlan.reservePercent, 0, 90, DEFAULT_PLAN.reservePercent),
-            delayBuffer: [0, 3, 7].includes(Number(savedPlan.delayBuffer)) ? Number(savedPlan.delayBuffer) : DEFAULT_PLAN.delayBuffer
+            saveState(); renderAll(); closeModal();
+            showToast(diff >= 0 ? `Баланс сверен (+${formatRub(diff, false)})` : `Баланс сверен (${formatRub(diff, false)}), ориентир обновлён`);
+          };
+        } else if (type === 'wallets') {
+          modalTitle.textContent = 'Редактировать счета';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3">
+              ${appData.wallets.map(w => `
+                <div class="grid grid-cols-5 gap-2">
+                  <input type="text" name="name_${w.id}" value="${escapeHtml(w.name)}" required class="col-span-3 rounded-xl bg-[#1D1C28] border border-white/10 px-3 py-2.5 text-xs text-white" />
+                  <input type="number" name="bal_${w.id}" value="${w.balance}" min="0" step="1" class="col-span-2 rounded-xl bg-[#1D1C28] border border-white/10 px-3 py-2.5 text-xs font-bold text-white tabular-nums" />
+                </div>
+              `).join('')}
+              <button type="submit" class="w-full py-3 rounded-2xl bg-limeAccent text-[#0D0C12] font-bold text-sm mt-2">Сохранить счета</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            appData.wallets.forEach(w => {
+              w.name = String(fd.get(`name_${w.id}`) || w.name).trim();
+              w.balance = Math.max(0, Math.round(Number(fd.get(`bal_${w.id}`)) || 0));
+            });
+            saveState(); renderAll(); closeModal();
+            showToast('Счета обновлены');
+          };
+        } else if (type === 'reserve' || type === 'withdrawReserve') {
+          const isDeposit = type === 'reserve';
+          modalTitle.textContent = isDeposit ? 'Перевести в резерв' : 'Снять из резерва';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Сумма (₽)</label>
+                <input type="number" name="amount" required min="1" step="1" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-base font-bold text-white tabular-nums" placeholder="3000" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">${isDeposit ? 'Списать со счёта' : 'Зачислить на счёт'}</label>
+                <select name="walletId" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white">${walletOptionsHtml()}</select>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-limeAccent text-[#0D0C12] font-bold text-sm">${isDeposit ? 'Отложить в резерв' : 'Вернуть на счёт'}</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const amt = Math.round(Number(fd.get('amount')) || 0);
+            if (amt <= 0) return;
+            const w = appData.wallets.find(x => x.id === fd.get('walletId')) || appData.wallets[0];
+            if (isDeposit) {
+              w.balance = Math.max(0, w.balance - amt);
+              appData.reserveBalance += amt;
+              addTransaction('reserve', amt, 'Перевод в резерв', w.name, w.id);
+              showToast(`Отложено в резерв: ${formatRub(amt, false)}`);
+            } else {
+              const actual = Math.min(amt, appData.reserveBalance);
+              appData.reserveBalance -= actual;
+              w.balance += actual;
+              addTransaction('reserve', -actual, 'Снятие из резерва', w.name, w.id);
+              showToast(`Возвращено на счёт: ${formatRub(actual, false)}`);
+            }
+            saveState(); renderAll(); closeModal();
+          };
+        } else if (type === 'payment') {
+          modalTitle.textContent = 'Новый обязательный платёж';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Название</label>
+                <input type="text" name="name" required class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white" placeholder="Аренда, Интернет, Кредит..." />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Сумма (₽)</label>
+                <input type="number" name="amount" required min="1" step="1" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-base font-bold text-white tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Срок оплаты</label>
+                <input type="date" name="dueDate" value="${addDaysISO(5)}" required class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white" />
+              </div>
+              <label class="flex items-center gap-2.5 text-xs text-white cursor-pointer">
+                <input type="checkbox" name="recurring" class="w-4 h-4 accent-[#C4F82A] rounded" />
+                <span>Повторять каждый период</span>
+              </label>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-limeAccent text-[#0D0C12] font-bold text-sm">Добавить платёж</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            appData.payments.push({
+              id: uid(),
+              name: String(fd.get('name')).trim(),
+              amount: Math.round(Number(fd.get('amount')) || 0),
+              dueDate: fd.get('dueDate'),
+              recurring: fd.get('recurring') === 'on',
+              paid: false,
+              paidWalletId: null
+            });
+            saveState(); renderAll(); closeModal();
+            showToast('Платёж добавлен');
+          };
+        } else if (type === 'debt') {
+          modalTitle.textContent = 'Новая запись о долге';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Тип</label>
+                <select name="type" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white">
+                  <option value="owedToMe" ${ui.debtTab === 'owedToMe' ? 'selected' : ''}>Мне должны</option>
+                  <option value="iOwe" ${ui.debtTab === 'iOwe' ? 'selected' : ''}>Я должен</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Кто / Название</label>
+                <input type="text" name="name" required class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white" placeholder="Имя или клиент" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Сумма (₽)</label>
+                <input type="number" name="amount" required min="1" step="1" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-base font-bold text-white tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Ожидаемая дата</label>
+                <input type="date" name="dueDate" value="${addDaysISO(7)}" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Заметка</label>
+                <input type="text" name="note" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-2.5 text-sm text-white" placeholder="Необязательно" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-purpleAccent text-white font-bold text-sm">Сохранить</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            appData.debts.push({
+              id: uid(),
+              type: fd.get('type'),
+              name: String(fd.get('name')).trim(),
+              amount: Math.round(Number(fd.get('amount')) || 0),
+              dueDate: fd.get('dueDate'),
+              note: String(fd.get('note') || '').trim()
+            });
+            ui.debtTab = fd.get('type');
+            saveState(); renderAll(); closeModal();
+            showToast('Запись добавлена');
+          };
+        } else if (type === 'goal') {
+          modalTitle.textContent = 'Новая цель';
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Название цели</label>
+                <input type="text" name="name" required class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white" placeholder="Подушка безопасности" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Целевая сумма (₽)</label>
+                <input type="number" name="target" required min="1" step="100" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-base font-bold text-white tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Уже накоплено (₽)</label>
+                <input type="number" name="saved" value="0" min="0" step="100" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm font-bold text-white tabular-nums" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-limeAccent text-[#0D0C12] font-bold text-sm">Создать цель</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            appData.goals.push({
+              id: uid(),
+              name: String(fd.get('name')).trim(),
+              target: Math.round(Number(fd.get('target')) || 1),
+              saved: Math.round(Number(fd.get('saved')) || 0)
+            });
+            saveState(); renderAll(); closeModal();
+            showToast('Цель создана');
+          };
+        } else if (type === 'fundGoal' && extraId) {
+          const g = appData.goals.find(x => x.id === extraId);
+          if (!g) return;
+          modalTitle.textContent = `Пополнить «${g.name}»`;
+          modalBody.innerHTML = `
+            <form id="modalForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Сумма пополнения (₽)</label>
+                <input type="number" name="amount" required min="1" step="1" inputmode="numeric" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-base font-bold text-white tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs text-mutedText mb-1">Списать со счёта</label>
+                <select name="walletId" class="w-full rounded-2xl bg-[#1D1C28] border border-white/10 px-4 py-3 text-sm text-white">${walletOptionsHtml()}</select>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-limeAccent text-[#0D0C12] font-bold text-sm">Пополнить цель</button>
+            </form>`;
+          document.getElementById('modalForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const amt = Math.round(Number(fd.get('amount')) || 0);
+            if (amt <= 0) return;
+            const w = appData.wallets.find(x => x.id === fd.get('walletId')) || appData.wallets[0];
+            w.balance = Math.max(0, w.balance - amt);
+            g.saved += amt;
+            addTransaction('reserve', amt, `Цель: ${g.name}`, w.name, w.id);
+            saveState(); renderAll(); closeModal();
+            showToast(`Цель пополнена на ${formatRub(amt, false)}`);
           };
         }
 
-        const savedSlices = readFromStorage(STORAGE_KEYS.SLICES, []);
-        if (Array.isArray(savedSlices)) {
-          state.slices = savedSlices.filter((s) =>
-            s && typeof s.id === 'string' && Number.isInteger(s.year) && Number.isInteger(s.month) && s.month >= 0 && s.month <= 11
-          );
-        }
-
-        initPeriodSelectors();
-        syncInputsFromState();
-        bindEvents();
-        renderCalculation();
-        renderStats();
+        modalEl.classList.remove('hidden');
       }
 
-      init();
+      // === ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ===
+      function switchTab(tab) {
+        ui.activeTab = tab;
+        document.querySelectorAll('.tab-panel').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== `tab-${tab}`);
+        });
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const active = btn.dataset.switchTab === tab;
+          btn.classList.toggle('text-limeAccent', active);
+          btn.classList.toggle('text-mutedText', !active);
+          if (active) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // === ИНИЦИАЛИЗАЦИЯ СЕЛЕКТОРОВ ПЕРИОДА ===
+      function initPeriodSelectors() {
+        const now = new Date();
+        document.getElementById('sliceMonthSelect').innerHTML = MONTHS_RU.map((m, i) =>
+          `<option value="${i}" ${i === now.getMonth() ? 'selected' : ''}>${m}</option>`
+        ).join('');
+        const yrs = [now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1];
+        document.getElementById('sliceYearSelect').innerHTML = yrs.map(y =>
+          `<option value="${y}" ${y === now.getFullYear() ? 'selected' : ''}>${y}</option>`
+        ).join('');
+      }
+
+      // === СОБЫТИЯ ===
+      function bindEvents() {
+        // Маскировка сумм
+        document.getElementById('toggleMaskBtn').addEventListener('click', () => {
+          ui.amountsMasked = !ui.amountsMasked;
+          document.getElementById('toggleMaskBtn').setAttribute('aria-pressed', String(ui.amountsMasked));
+          document.getElementById('eyeOpenIcon').classList.toggle('hidden', ui.amountsMasked);
+          document.getElementById('eyeClosedIcon').classList.toggle('hidden', !ui.amountsMasked);
+          renderAll();
+        });
+
+        // Центр уведомлений
+        const drawer = document.getElementById('notifDrawer');
+        document.getElementById('openNotifDrawerBtn').addEventListener('click', () => drawer.classList.remove('hidden'));
+        document.getElementById('closeNotifDrawerBtn').addEventListener('click', () => drawer.classList.add('hidden'));
+        document.getElementById('goToNotifSettingsBtn').addEventListener('click', () => {
+          drawer.classList.add('hidden');
+          switchTab('analytics');
+        });
+
+        document.getElementById('closeGlobalToastBtn').addEventListener('click', () => {
+          document.getElementById('globalToast').classList.add('hidden');
+        });
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
+
+        // Параметры периода
+        document.getElementById('nextIncomeDate').addEventListener('change', (e) => {
+          if (e.target.value) {
+            appData.plan.nextIncomeDate = e.target.value;
+            saveState(); renderAll();
+          }
+        });
+        document.querySelectorAll('.date-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            appData.plan.nextIncomeDate = addDaysISO(Number(btn.dataset.addDays));
+            saveState(); renderAll();
+          });
+        });
+        document.querySelectorAll('input[name="delayBuffer"]').forEach(r => {
+          r.addEventListener('change', (e) => {
+            if (e.target.checked) {
+              appData.plan.delayBuffer = Number(e.target.value);
+              saveState(); renderAll();
+            }
+          });
+        });
+        document.getElementById('reservePercentRange').addEventListener('input', (e) => {
+          appData.plan.reservePercent = Number(e.target.value);
+          saveState(); renderAll();
+        });
+        document.querySelectorAll('.reserve-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            appData.plan.reservePercent = Number(btn.dataset.reserve);
+            saveState(); renderAll();
+          });
+        });
+        document.getElementById('expectedIncomeInput').addEventListener('input', (e) => {
+          appData.plan.expectedIncome = Math.max(0, Number(e.target.value) || 0);
+          saveState(); renderAll();
+        });
+
+        // Сохранение среза
+        document.getElementById('saveSliceBtn').addEventListener('click', () => {
+          const month = Number(document.getElementById('sliceMonthSelect').value);
+          const year = Number(document.getElementById('sliceYearSelect').value);
+          const m = calculateMetrics();
+          const id = `${year}-${String(month + 1).padStart(2, '0')}`;
+          const rec = {
+            id, year, month,
+            dailyLimit: Math.round(m.dailyLimit),
+            mandatoryPayments: Math.round(m.unpaidMandatory),
+            reserveAmount: Math.round(m.plannedReserve)
+          };
+          const idx = appData.slices.findIndex(s => s.id === id);
+          if (idx !== -1) appData.slices[idx] = rec;
+          else appData.slices.push(rec);
+          ui.selectedStatsYear = year;
+          saveState(); renderAll();
+          showToast(idx !== -1 ? `Срез за ${MONTHS_RU[month]} обновлён` : `Срез за ${MONTHS_RU[month]} сохранён`);
+        });
+
+        document.getElementById('statsYearFilter').addEventListener('change', (e) => {
+          ui.selectedStatsYear = Number(e.target.value);
+          renderAnalyticsTab();
+        });
+
+        // Уведомления
+        document.getElementById('requestNotifBtn').addEventListener('click', async () => {
+          if (!('Notification' in window)) {
+            showToast('Браузер не поддерживает системные уведомления');
+            return;
+          }
+          try {
+            const res = await Notification.requestPermission();
+            renderNotificationsUI();
+            showToast(res === 'granted' ? 'Уведомления включены' : 'Разрешение не выдано');
+          } catch (err) {
+            showToast('Не удалось запросить разрешение');
+          }
+        });
+
+        document.getElementById('testNotifBtn').addEventListener('click', () => {
+          const m = calculateMetrics();
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('До дохода', {
+              body: `Сегодня ориентир: ${formatRub(m.dailyLimit, false)}. До дохода ${pluralDays(m.daysUntilIncome)}.`
+            });
+          } else {
+            showToast(`Тест: ориентир ${formatRub(m.dailyLimit, false)} / день`);
+          }
+        });
+
+        ['notifMorningToggle', 'notifEveningToggle', 'notifPaymentsToggle', 'notifMorningTime', 'notifEveningTime'].forEach(id => {
+          document.getElementById(id).addEventListener('change', () => {
+            appData.notifications.morningEnabled = document.getElementById('notifMorningToggle').checked;
+            appData.notifications.morningTime = document.getElementById('notifMorningTime').value;
+            appData.notifications.eveningEnabled = document.getElementById('notifEveningToggle').checked;
+            appData.notifications.eveningTime = document.getElementById('notifEveningTime').value;
+            appData.notifications.paymentsEnabled = document.getElementById('notifPaymentsToggle').checked;
+            saveState(); renderNotificationsUI();
+          });
+        });
+
+        // Бэкап JSON
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `do-dohoda-backup-${todayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Резервная копия скачана');
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.wallets)) {
+                showToast('Неверный формат файла резервной копии');
+                return;
+              }
+              appData = { ...createDefaultState(), ...parsed };
+              saveState(); renderAll();
+              showToast('Данные успешно восстановлены');
+            } catch (err) {
+              showToast('Ошибка чтения JSON-файла');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Делегирование кликов
+        document.addEventListener('click', (e) => {
+          const tabBtn = e.target.closest('[data-switch-tab]');
+          if (tabBtn) { switchTab(tabBtn.dataset.switchTab); return; }
+
+          const modalBtn = e.target.closest('[data-open-modal]');
+          if (modalBtn) { openModal(modalBtn.dataset.openModal); return; }
+
+          const debtTabBtn = e.target.closest('[data-debt-tab]');
+          if (debtTabBtn) { ui.debtTab = debtTabBtn.dataset.debtTab; renderPaymentsTab(); return; }
+
+          const txFilterBtn = e.target.closest('[data-tx-filter]');
+          if (txFilterBtn) { ui.txFilter = txFilterBtn.dataset.txFilter; renderCapitalTab(); return; }
+
+          const icsBtn = e.target.closest('[data-ics-payment]');
+          if (icsBtn) {
+            const p = appData.payments.find(x => x.id === icsBtn.dataset.icsPayment);
+            if (p) downloadPaymentICS(p);
+            return;
+          }
+
+          const delPay = e.target.closest('[data-delete-payment]');
+          if (delPay) {
+            appData.payments = appData.payments.filter(x => x.id !== delPay.dataset.deletePayment);
+            saveState(); renderAll(); showToast('Платёж удалён'); return;
+          }
+
+          const settleDebt = e.target.closest('[data-settle-debt]');
+          if (settleDebt) {
+            const d = appData.debts.find(x => x.id === settleDebt.dataset.settleDebt);
+            if (d) {
+              const w = appData.wallets[0];
+              if (d.type === 'owedToMe') {
+                w.balance += d.amount;
+                addTransaction('debt', d.amount, `Возврат долга: ${d.name}`, w.name, w.id);
+              } else {
+                w.balance = Math.max(0, w.balance - d.amount);
+                addTransaction('debt', -d.amount, `Выплата долга: ${d.name}`, w.name, w.id);
+              }
+              appData.debts = appData.debts.filter(x => x.id !== d.id);
+              saveState(); renderAll();
+              showToast('Долг закрыт, баланс обновлён');
+            }
+            return;
+          }
+
+          const fundGoal = e.target.closest('[data-fund-goal]');
+          if (fundGoal) { openModal('fundGoal', fundGoal.dataset.fundGoal); return; }
+
+          const delGoal = e.target.closest('[data-delete-goal]');
+          if (delGoal) {
+            appData.goals = appData.goals.filter(x => x.id !== delGoal.dataset.deleteGoal);
+            saveState(); renderAll(); showToast('Цель удалена'); return;
+          }
+
+          const delTx = e.target.closest('[data-delete-tx]');
+          if (delTx) {
+            appData.transactions = appData.transactions.filter(x => x.id !== delTx.dataset.deleteTx);
+            saveState(); renderAll(); return;
+          }
+
+          const delSlice = e.target.closest('[data-delete-slice]');
+          if (delSlice) {
+            appData.slices = appData.slices.filter(x => x.id !== delSlice.dataset.deleteSlice);
+            saveState(); renderAll(); showToast('Срез удалён'); return;
+          }
+        });
+
+        // Чекбоксы оплаты обязательных платежей
+        document.addEventListener('change', (e) => {
+          const cb = e.target.closest('[data-toggle-payment]');
+          if (!cb) return;
+          const p = appData.payments.find(x => x.id === cb.dataset.togglePayment);
+          if (!p) return;
+          const w = appData.wallets[0];
+          if (cb.checked && !p.paid) {
+            p.paid = true;
+            p.paidWalletId = w.id;
+            w.balance = Math.max(0, w.balance - p.amount);
+            addTransaction('payment', p.amount, `Оплачено: ${p.name}`, w.name, w.id);
+            showToast(`Платёж «${p.name}» отмечен оплаченным`);
+          } else if (!cb.checked && p.paid) {
+            p.paid = false;
+            const prevW = appData.wallets.find(x => x.id === p.paidWalletId) || w;
+            prevW.balance += p.amount;
+            p.paidWalletId = null;
+            showToast(`Оплата «${p.name}» отменена`);
+          }
+          saveState(); renderAll();
+        });
+      }
+
+      // Запуск
+      loadState();
+      initPeriodSelectors();
+      bindEvents();
+      renderAll();
     })();
   </script>
 </body>
