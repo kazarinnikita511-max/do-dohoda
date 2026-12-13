@@ -1,1863 +1,1375 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>До дохода — спокойный ориентир трат</title>
-  <meta name="description" content="Простой финансовый помощник для людей с нерегулярным доходом. Помогает понять, сколько можно спокойно тратить в день и в неделю до следующего поступления." />
-  <meta name="theme-color" content="#1D5A47" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="До дохода" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-
+  <title>До дохода — спокойный ориентир расходов</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключение шрифта Inter с поддержкой кириллицы -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Onest:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            bg: '#0D0C12',
+            surface: '#171620',
+            surfaceElevated: '#1D1C28',
+            limeAccent: '#C4F82A',
+            limeHover: '#B8F227',
+            purpleAccent: '#7B4DFF',
+            coralWarn: '#FF5A5F',
+            mutedText: '#9491A6',
+          }
+        }
+      }
+    };
+  </script>
 
   <style>
-    :root {
-      --bg: #F6F5F0;
-      --surface: #FFFFFF;
-      --surface-soft: #FAF9F6;
-      --border: #E7E4DC;
-      --border-strong: #D6D1C6;
-
-      --text-primary: #1C211F;
-      --text-secondary: #565F5B;
-      --text-muted: #767E7A;
-
-      --accent: #1D5A47;
-      --accent-hover: #164738;
-      --accent-soft: #EBF3F0;
-      --accent-border: #C4DDD4;
-
-      --reserve: #4B6B7C;
-      --reserve-soft: #EDF3F6;
-
-      --bills: #7A7267;
-      --bills-soft: #F2F0EB;
-
-      --warn: #B85832;
-      --warn-soft: #FBF1EC;
-      --warn-border: #E9C6B7;
-
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --radius-pill: 999px;
-
-      --shadow-card: 0 1px 2px rgba(28, 33, 31, 0.04), 0 8px 24px rgba(28, 33, 31, 0.045);
-      --shadow-hero: 0 2px 6px rgba(29, 90, 71, 0.06), 0 14px 32px rgba(28, 33, 31, 0.06);
-
-      --font-display: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --dur: 220ms;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
-
+    /* Глубокий тёмный фон с мягким верхним фиолетовым свечением */
     body {
-      margin: 0;
-      font-family: var(--font-body);
-      color: var(--text-primary);
-      background-color: var(--bg);
-      background-image: radial-gradient(ellipse 80% 420px at 50% -80px, rgba(29, 90, 71, 0.075), transparent 70%);
-      background-repeat: no-repeat;
-      line-height: 1.5;
-      min-height: 100vh;
-      padding-bottom: env(safe-area-inset-bottom, 24px);
+      background-color: #0D0C12;
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(123, 77, 255, 0.14), transparent 70%);
+      background-attachment: fixed;
+      color: #FFFFFF;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
     }
 
-    :focus-visible {
-      outline: 2px solid var(--accent);
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Тонкие полупрозрачные границы карточек */
+    .glass-card {
+      background-color: #171620;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card-elevated {
+      background-color: #1D1C28;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Чёткий видимый фокус для управления с клавиатуры */
+    *:focus-visible {
+      outline: 2px solid #C4F82A;
       outline-offset: 2px;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #F6F5F0;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(29, 90, 71, 0.22);
-    }
-
-    .brand-title {
+    /* Убираем стандартные стрелки у числовых инпутов для чистого вида */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
       margin: 0;
-      font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
     }
 
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Buttons */
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 500;
-      min-height: 44px;
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 120ms var(--ease), box-shadow var(--dur) var(--ease);
-    }
-
-    .btn:hover {
-      background: var(--surface-soft);
-      border-color: #C2BCB0;
-    }
-
-    .btn:active {
-      transform: scale(0.985);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-soft {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .btn-soft:hover {
-      background: #E0ECE7;
-      border-color: #B0D2C6;
-    }
-
-    .btn-ghost-danger {
-      background: transparent;
-      border-color: var(--warn-border);
-      color: var(--warn);
-    }
-
-    .btn-ghost-danger:hover {
-      background: var(--warn-soft);
-    }
-
-    /* Layout */
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .result-col {
-      order: -1;
-    }
-
-    .inputs-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    @media (min-width: 960px) {
-      .container {
-        padding: 28px 24px 64px;
-      }
-
-      .layout {
-        grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
-        gap: 24px;
-      }
-
-      .result-col {
-        order: 0;
-        position: sticky;
-        top: 24px;
-      }
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .card-hero {
-      box-shadow: var(--shadow-hero);
-      border-color: #DFDCD2;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .step-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .card-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-    }
-
-    .card-desc {
-      margin: 3px 0 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Form Controls */
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 560px) {
-      .field-row {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    label {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="date"] {
-      width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
-      font-family: var(--font-body);
-      font-size: 16px;
-      color: var(--text-primary);
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-    }
-
-    input[type="text"]:hover,
-    input[type="number"]:hover,
-    input[type="date"]:hover {
-      border-color: var(--border-strong);
-    }
-
-    input[type="text"]:focus,
-    input[type="number"]:focus,
-    input[type="date"]:focus {
-      outline: none;
-      background: var(--surface);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 90, 71, 0.12);
-    }
-
-    .input-lg {
-      font-family: var(--font-display) !important;
-      font-size: 24px !important;
-      font-weight: 600 !important;
-      letter-spacing: -0.02em;
-      padding-right: 42px !important;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .input-currency {
-      padding-right: 36px !important;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .currency-suffix {
-      position: absolute;
-      right: 14px;
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .hint {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin: 4px 0 0;
-    }
-
-    /* Chips */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .chip {
-      appearance: none;
-      min-height: 38px;
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-secondary);
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--dur) var(--ease);
-    }
-
-    .chip:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* Segmented control */
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 5px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      margin-top: 14px;
-    }
-
-    .seg-btn {
-      appearance: none;
-      min-height: 44px;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-body);
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--dur) var(--ease);
-    }
-
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--text-primary);
-      box-shadow: 0 2px 8px rgba(28, 33, 31, 0.08);
-    }
-
-    /* Bills list */
-    .bill-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    @media (min-width: 560px) {
-      .bill-form {
-        grid-template-columns: 1.3fr 1fr auto;
-      }
-    }
-
-    .bills-list {
-      list-style: none;
-      margin: 14px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .bill-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      animation: fadeSlide 220ms var(--ease);
-    }
-
-    .bill-name {
-      font-size: 14.5px;
-      font-weight: 500;
-      word-break: break-word;
-    }
-
-    .bill-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .bill-amount {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--text-primary);
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: all 160ms var(--ease);
-    }
-
-    .icon-btn:hover {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-
-    .bills-summary {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .bills-summary strong {
-      font-family: var(--font-display);
-      font-size: 16px;
-      color: var(--text-primary);
-    }
-
-    /* Slider */
-    .slider-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-    }
-
-    .slider-pct {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--reserve);
-      letter-spacing: -0.02em;
-    }
-
-    .slider-rub {
-      font-size: 14px;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
+    /* Кастомный ползунок доли в резерв в неоново-лаймовом стиле */
     input[type="range"] {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: #E2DFD7;
+      -webkit-appearance: none;
       appearance: none;
+      background: transparent;
       cursor: pointer;
-      accent-color: var(--reserve);
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
     }
 
     input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: var(--reserve);
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 8px rgba(75, 107, 124, 0.35);
-      cursor: pointer;
+      background: #C4F82A;
+      border: 3px solid #0D0C12;
+      box-shadow: 0 0 12px rgba(196, 248, 42, 0.45);
+      margin-top: -8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    /* Result Panel */
-    .period-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 14px;
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 16px rgba(196, 248, 42, 0.65);
     }
 
-    .period-pill.warn {
-      background: var(--warn-soft);
-      color: var(--warn);
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
     }
 
-    .period-pill.buffer {
-      background: var(--reserve-soft);
-      color: var(--reserve);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 440px) {
-      .hero-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .metric-box {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-    }
-
-    .metric-box.secondary {
-      background: var(--surface-soft);
-      border-color: var(--border);
-    }
-
-    .metric-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .metric-value {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      color: var(--accent);
-    }
-
-    .metric-box.secondary .metric-value {
-      color: var(--text-primary);
-    }
-
-    .metric-note {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .soft-note {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin: 0 0 18px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    /* Distribution Bar */
-    .dist-wrap {
-      margin-bottom: 18px;
-    }
-
-    .dist-bar {
-      height: 12px;
-      border-radius: var(--radius-pill);
-      background: var(--bg);
-      overflow: hidden;
-      display: flex;
-      gap: 2px;
-      margin-bottom: 12px;
-    }
-
-    .dist-seg {
-      height: 100%;
-      transition: width 360ms var(--ease);
-    }
-
-    .dist-seg.bills { background: var(--bills); }
-    .dist-seg.reserve { background: var(--reserve); }
-    .dist-seg.free { background: var(--accent); }
-
-    .dist-legend {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .legend-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13.5px;
-    }
-
-    .legend-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-secondary);
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      flex-shrink: 0;
+      background: #C4F82A;
+      border: 3px solid #0D0C12;
+      box-shadow: 0 0 12px rgba(196, 248, 42, 0.45);
+      transition: transform 0.15s ease;
     }
 
-    .legend-val {
-      font-family: var(--font-display);
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Assumption / Buffer Box */
-    .buffer-box {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: var(--reserve-soft);
-      border: 1px solid #D3E0E7;
-      margin-bottom: 16px;
-    }
-
-    .buffer-title {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 600;
-      color: #2E4754;
-      margin: 0 0 4px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .buffer-text {
-      font-size: 13px;
-      color: #425B69;
-      margin: 0 0 10px;
-    }
-
-    .buffer-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .buffer-chip {
-      appearance: none;
-      min-height: 36px;
-      padding: 6px 11px;
-      border-radius: var(--radius-pill);
-      border: 1px solid #C0D3DD;
-      background: #FFFFFF;
-      color: #2E4754;
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--dur) var(--ease);
-    }
-
-    .buffer-chip.active {
-      background: var(--reserve);
-      border-color: var(--reserve);
+    /* Кастомный select для тёмной темы */
+    select option {
+      background-color: #171620;
       color: #FFFFFF;
     }
 
-    /* Deficit state */
-    .deficit-box {
-      padding: 18px;
-      border-radius: var(--radius-md);
-      background: var(--warn-soft);
-      border: 1px solid var(--warn-border);
-      margin-bottom: 16px;
+    /* Матовая нижняя панель навигации на мобильных */
+    .mobile-nav-blur {
+      background-color: rgba(13, 12, 18, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .deficit-title {
-      margin: 0 0 8px;
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      color: #8F3F20;
-      letter-spacing: -0.015em;
-    }
-
-    .deficit-amount {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--warn);
-      margin: 6px 0 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .deficit-text {
-      margin: 0 0 12px;
-      font-size: 14px;
-      color: #6E3A25;
-    }
-
-    .deficit-tips {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: #6E3A25;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    /* Empty state */
-    .empty-state {
-      text-align: center;
-      padding: 26px 12px;
-    }
-
-    .empty-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      margin: 0 auto 14px;
-    }
-
-    .empty-title {
-      margin: 0 0 8px;
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 600;
-    }
-
-    .empty-desc {
-      margin: 0 auto 18px;
-      max-width: 340px;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    /* Accordion */
-    .accordion {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      margin-top: 4px;
-    }
-
-    .accordion-trigger {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 4px;
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-    }
-
-    .accordion-chevron {
-      transition: transform var(--dur) var(--ease);
-      color: var(--text-muted);
-    }
-
-    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
-      transform: rotate(180deg);
-    }
-
-    .accordion-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 260ms var(--ease);
-    }
-
-    .accordion-panel.open {
-      grid-template-rows: 1fr;
-    }
-
-    .accordion-inner {
-      overflow: hidden;
-    }
-
-    .formula-steps {
-      list-style: none;
-      padding: 8px 0 6px;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    .formula-steps li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .formula-steps li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .formula-steps strong {
-      font-family: var(--font-display);
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-
-    .assumptions-note {
-      margin: 10px 0 4px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-soft);
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* Footer */
-    .footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 33, 31, 0.42);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: 0 24px 48px rgba(28, 33, 31, 0.18);
-      animation: fadeSlide 220ms var(--ease);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    .modal-body {
-      font-size: 14px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
+    /* Уважение системной настройки уменьшения движения */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
     }
-
-    .hidden {
-      display: none !important;
-    }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="header">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="4"></rect>
-            <line x1="7" y1="9" x2="13" y2="9"></line>
-            <line x1="7" y1="13" x2="17" y2="13"></line>
-            <line x1="7" y1="17" x2="15" y2="17"></line>
+<body class="min-h-screen flex flex-col pb-24 lg:pb-10">
+
+  <!-- Верхняя панель -->
+  <header class="sticky top-0 z-30 bg-[#0D0C12]/80 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-purpleAccent/20 border border-purpleAccent/30 text-limeAccent flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <div>
-          <h1 class="brand-title">До дохода</h1>
-          <p class="brand-sub">Спокойный ориентир трат до следующего поступления</p>
+        <div class="truncate">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">До дохода</h1>
+          <p class="text-xs text-mutedText truncate">Спокойный ориентир трат без учёта чеков</p>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-soft" id="btnExample">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-          Попробовать на примере
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Круглая кнопка-индикатор локального хранения -->
+        <button
+          type="button"
+          id="privacyInfoBtn"
+          aria-expanded="false"
+          aria-controls="privacyPopover"
+          title="Данные хранятся локально на устройстве"
+          class="relative w-10 h-10 rounded-full glass-card-elevated hover:border-purpleAccent/50 flex items-center justify-center text-white transition-colors"
+        >
+          <svg class="w-4 h-4 text-purpleAccent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-limeAccent" aria-hidden="true"></span>
+          <span class="sr-only">Данные на устройстве</span>
         </button>
-        <button type="button" class="btn" id="btnPrivacy">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          Приватность
-        </button>
-      </div>
-    </header>
 
-    <main class="layout">
-      <!-- Left Column: Inputs -->
-      <section class="inputs-col" aria-label="Данные для расчёта">
-        <!-- Step 1 -->
-        <article class="card">
-          <div class="card-header">
-            <div class="step-badge">1</div>
-            <div>
-              <h2 class="card-title">Сколько денег доступно сейчас</h2>
-              <p class="card-desc">Только то, что уже на руках или на счетах — без учёта будущих оплат</p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="balanceInput">Доступная сумма</label>
-            <div class="input-wrap">
-              <input type="number" id="balanceInput" class="input-lg" inputmode="numeric" min="0" step="100" placeholder="0" />
-              <span class="currency-suffix" aria-hidden="true">₽</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Step 2 -->
-        <article class="card">
-          <div class="card-header">
-            <div class="step-badge">2</div>
-            <div>
-              <h2 class="card-title">Следующий ожидаемый доход</h2>
-              <p class="card-desc">Дата нужна, чтобы разделить свободные деньги по дням</p>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="nextDateInput">Когда ожидаете поступление</label>
-              <input type="date" id="nextDateInput" />
-            </div>
-            <div class="field">
-              <label for="expectedIncomeInput">Ожидаемая сумма (необязательно)</label>
-              <div class="input-wrap">
-                <input type="number" id="expectedIncomeInput" class="input-currency" inputmode="numeric" min="0" step="500" placeholder="Например, 45 000" />
-                <span class="currency-suffix" aria-hidden="true">₽</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="chips" aria-label="Быстрый выбор даты">
-            <button type="button" class="chip" data-days="7">+7 дней</button>
-            <button type="button" class="chip" data-days="14">+14 дней</button>
-            <button type="button" class="chip" data-days="30">+30 дней</button>
-            <button type="button" class="chip" data-days="eom">Конец месяца</button>
-          </div>
-
-          <div class="segmented" role="group" aria-label="Уверенность в доходе">
-            <button type="button" class="seg-btn" id="btnUncertain" aria-pressed="true">Может задержаться</button>
-            <button type="button" class="seg-btn" id="btnGuaranteed" aria-pressed="false">Доход гарантирован</button>
-          </div>
-          <p class="hint">Ожидаемую сумму мы не тратим заранее — она служит только ориентиром для вашего планирования.</p>
-        </article>
-
-        <!-- Step 3 -->
-        <article class="card">
-          <div class="card-header">
-            <div class="step-badge">3</div>
-            <div>
-              <h2 class="card-title">Обязательные платежи до этой даты</h2>
-              <p class="card-desc">Аренда, налоги, коммуналка, связь и всё, что точно нужно оплатить</p>
-            </div>
-          </div>
-
-          <div class="chips" id="billTags" aria-label="Быстрые категории платежей">
-            <button type="button" class="chip" data-tag="Аренда">Аренда</button>
-            <button type="button" class="chip" data-tag="ЖКХ">ЖКХ</button>
-            <button type="button" class="chip" data-tag="Налог НПД">Налог НПД</button>
-            <button type="button" class="chip" data-tag="Связь и интернет">Связь и интернет</button>
-            <button type="button" class="chip" data-tag="Подписки">Подписки</button>
-            <button type="button" class="chip" data-tag="Обязательный платёж">Платёж по долгу</button>
-          </div>
-
-          <form class="bill-form" id="billForm">
-            <input type="text" id="billNameInput" placeholder="Название платежа" aria-label="Название платежа" maxlength="50" />
-            <div class="input-wrap">
-              <input type="number" id="billAmountInput" class="input-currency" inputmode="numeric" min="1" step="100" placeholder="Сумма" aria-label="Сумма платежа" />
-              <span class="currency-suffix" aria-hidden="true">₽</span>
-            </div>
-            <button type="submit" class="btn btn-primary">Добавить</button>
-          </form>
-
-          <ul class="bills-list" id="billsList"></ul>
-
-          <div class="bills-summary" id="billsSummary">
-            <span>Всего обязательных платежей</span>
-            <strong class="tabular" id="billsTotalVal">0 ₽</strong>
-          </div>
-        </article>
-
-        <!-- Step 4 -->
-        <article class="card">
-          <div class="card-header">
-            <div class="step-badge">4</div>
-            <div>
-              <h2 class="card-title">Доля остатка в резерв</h2>
-              <p class="card-desc">Сколько процентов от суммы после обязательных платежей отложить «про запас»</p>
-            </div>
-          </div>
-
-          <div class="slider-header">
-            <span class="slider-pct tabular" id="reservePctLabel">15%</span>
-            <span class="slider-rub tabular" id="reserveRubPreview">0 ₽ в резерв</span>
-          </div>
-
-          <input type="range" id="reserveSlider" min="0" max="50" step="5" value="15" aria-label="Доля остатка в резерв в процентах" />
-
-          <div class="chips" id="reserveChips">
-            <button type="button" class="chip" data-pct="0">0%</button>
-            <button type="button" class="chip" data-pct="10">10%</button>
-            <button type="button" class="chip active" data-pct="15">15%</button>
-            <button type="button" class="chip" data-pct="20">20%</button>
-            <button type="button" class="chip" data-pct="30">30%</button>
-          </div>
-        </article>
-      </section>
-
-      <!-- Right Column: Sticky Result -->
-      <aside class="result-col" aria-live="polite">
-        <div class="card card-hero">
-          <!-- Empty State -->
-          <div id="emptyState" class="empty-state">
-            <div class="empty-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 6v6l4 2"></path>
-              </svg>
-            </div>
-            <h2 class="empty-title">Введите текущий остаток</h2>
-            <p class="empty-desc">Мы разделим свободные деньги на дни до следующего поступления и покажем спокойный ориентир на день и неделю.</p>
-            <button type="button" class="btn btn-primary" id="btnEmptyExample">Заполнить примером</button>
-          </div>
-
-          <!-- Active Calculation State -->
-          <div id="resultContent" class="hidden">
-            <div id="periodPill" class="period-pill">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              <span id="periodText">На 14 дней</span>
-            </div>
-
-            <!-- Deficit State -->
-            <div id="deficitBlock" class="deficit-box hidden">
-              <h2 class="deficit-title">Обязательные платежи превышают остаток</h2>
-              <div class="deficit-amount tabular" id="deficitAmount">−0 ₽</div>
-              <p class="deficit-text" id="deficitDesc">Сейчас доступных денег не хватает, чтобы закрыть все запланированные обязательные платежи до этой даты. Это повод спокойно пересмотреть план, а не винить себя.</p>
-              <ul class="deficit-tips">
-                <li>Проверьте, какие платежи реально выпадают после даты следующего поступления — их можно убрать из текущего периода.</li>
-                <li>Посмотрите, можно ли разбить крупный платёж на части или договориться о переносе срока.</li>
-                <li>На этот период резерв автоматически установлен в 0 ₽, чтобы не создавать лишнего давления.</li>
-              </ul>
-            </div>
-
-            <!-- Normal Hero Metrics -->
-            <div id="normalBlock">
-              <div class="hero-grid">
-                <div class="metric-box">
-                  <div class="metric-label">Ориентир на день</div>
-                  <div class="metric-value tabular" id="dailyVal">0 ₽</div>
-                  <div class="metric-note" id="dailyNote">Свободные деньги ÷ дни</div>
-                </div>
-                <div class="metric-box secondary">
-                  <div class="metric-label">Ориентир на неделю</div>
-                  <div class="metric-value tabular" id="weeklyVal">0 ₽</div>
-                  <div class="metric-note" id="weeklyNote">На 7 дней вперёд</div>
-                </div>
-              </div>
-
-              <p class="soft-note">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;color:var(--accent);" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                <span>Это мягкий ориентир, а не строгий запрет. Если в один день потратили больше, в другой можно просто немного сбавить темп.</span>
-              </p>
-
-              <!-- Distribution Bar -->
-              <div class="dist-wrap">
-                <div class="dist-bar" role="img" aria-label="Распределение текущего остатка">
-                  <div class="dist-seg bills" id="barBills" style="width: 0%"></div>
-                  <div class="dist-seg reserve" id="barReserve" style="width: 0%"></div>
-                  <div class="dist-seg free" id="barFree" style="width: 0%"></div>
-                </div>
-
-                <div class="dist-legend">
-                  <div class="legend-row">
-                    <span class="legend-left"><span class="dot" style="background:var(--bills)"></span>Обязательные платежи</span>
-                    <span class="legend-val tabular" id="legBills">0 ₽</span>
-                  </div>
-                  <div class="legend-row">
-                    <span class="legend-left"><span class="dot" style="background:var(--reserve)"></span>В резерв</span>
-                    <span class="legend-val tabular" id="legReserve">0 ₽</span>
-                  </div>
-                  <div class="legend-row">
-                    <span class="legend-left"><span class="dot" style="background:var(--accent)"></span>Свободно на период</span>
-                    <span class="legend-val tabular" id="legFree">0 ₽</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Uncertainty / Conservative Mode -->
-            <div id="bufferBox" class="buffer-box">
-              <p class="buffer-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                Допущение: доход может задержаться
-              </p>
-              <p class="buffer-text">Попробуйте режим без опоры на будущий доход — он добавит запас дней, чтобы чувствовать себя спокойнее при задержке оплаты.</p>
-              <div class="buffer-chips" id="bufferChips">
-                <button type="button" class="buffer-chip active" data-mode="0">До выбранной даты</button>
-                <button type="button" class="buffer-chip" data-mode="plus7">+7 дней запаса</button>
-                <button type="button" class="buffer-chip" data-mode="plus14">+14 дней запаса</button>
-                <button type="button" class="buffer-chip" data-mode="fixed30">На 30 дней</button>
-              </div>
-            </div>
-
-            <!-- Accordion: Transparency -->
-            <div class="accordion">
-              <button type="button" class="accordion-trigger" id="accTrigger" aria-expanded="false" aria-controls="accPanel">
-                <span>Как мы это посчитали</span>
-                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              <div class="accordion-panel" id="accPanel">
-                <div class="accordion-inner">
-                  <ul class="formula-steps" id="formulaSteps"></ul>
-                  <div class="assumptions-note">
-                    <strong>Допущения:</strong> расчёт опирается только на уже доступные деньги и не тратит будущий доход заранее. Инструмент носит информационный характер, не является финансовой или налоговой рекомендацией и не гарантирует финансовую безопасность.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </main>
-
-    <footer class="footer">
-      <span>Данные сохраняются только в браузере вашего устройства (localStorage).</span>
-      <span>Без регистрации и подключения банков.</span>
-    </footer>
-  </div>
-
-  <!-- Privacy Modal -->
-  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 class="modal-title" id="modalTitle">Ваши данные остаются у вас</h2>
-        <button type="button" class="icon-btn" id="btnCloseModal" aria-label="Закрыть окно">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button
+          type="button"
+          id="resetPlanBtn"
+          class="px-3.5 py-2 rounded-full glass-card-elevated hover:bg-white/10 text-xs font-medium text-mutedText hover:text-white transition-colors"
+        >
+          Сбросить
         </button>
       </div>
-      <div class="modal-body">
-        <p style="margin:0;"><strong>«До дохода»</strong> не просит регистрацию, логины банков, данные карт или персональные сведения.</p>
-        <p style="margin:0;">Все введённые суммы, даты и список платежей сохраняются исключительно локально в памяти вашего браузера (<code>localStorage</code>) — чтобы при следующем открытии не пришлось вводить всё заново.</p>
-        <p style="margin:0;">Никакие цифры не отправляются на сервер. Вы можете стереть их в любой момент кнопкой ниже.</p>
+    </div>
+
+    <!-- Выпадающее пояснение о приватности -->
+    <div id="privacyPopover" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pb-3">
+      <div class="rounded-2xl bg-[#1D1C28] border border-purpleAccent/30 px-4 py-3 text-xs text-mutedText flex items-center justify-between gap-3">
+        <p>
+          <strong class="text-white">Данные на устройстве:</strong> текущий план и сохранённые срезы хранятся только в локальном хранилище вашего браузера. Регистрация, карты и пароли не требуются.
+        </p>
+        <button type="button" id="closePrivacyBtn" class="text-limeAccent font-medium shrink-0 px-2 py-1 rounded-lg hover:bg-white/5">Понятно</button>
       </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-ghost-danger" id="btnClearData">Очистить все данные</button>
-        <button type="button" class="btn btn-primary" id="btnModalOk">Понятно</button>
+    </div>
+  </header>
+
+  <!-- Системное предупреждение при недоступности localStorage -->
+  <div id="storageAlert" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4" role="alert">
+    <div class="rounded-2xl bg-coralWarn/10 border border-coralWarn/30 px-4 py-3 text-xs sm:text-sm text-white flex items-start gap-3">
+      <svg class="w-5 h-5 text-coralWarn shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <div>
+        <p class="font-semibold text-coralWarn">Локальное хранилище браузера недоступно</p>
+        <p class="text-mutedText mt-0.5">Калькулятор и статистика продолжают работать в этой вкладке, но после закрытия страницы данные не сохранятся.</p>
       </div>
     </div>
   </div>
 
+  <!-- Основной контейнер: 2 колонки на десктопе, переключение вкладок на мобильном -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ==================== КОЛОНКА 1: ПЛАН (КАЛЬКУЛЯТОР) ==================== -->
+      <section id="tabPlanSection" aria-labelledby="plan-heading" class="lg:col-span-6 space-y-5">
+        <h2 id="plan-heading" class="sr-only">Расчёт ориентира расходов</h2>
+
+        <!-- HERO-БЛОК: Главный ориентир на день, неделю и резерв -->
+        <div class="glass-card rounded-[24px] p-5 sm:p-6 relative overflow-hidden">
+          <!-- Декоративное мягкое свечение внутри карточки -->
+          <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-purpleAccent/15 blur-3xl" aria-hidden="true"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-medium text-mutedText">Ориентир расходов на день</span>
+                <!-- Кнопка скрытия/показа сумм (иконка глаза) -->
+                <button
+                  type="button"
+                  id="toggleMaskBtn"
+                  aria-pressed="false"
+                  aria-label="Скрыть или показать суммы"
+                  class="w-7 h-7 rounded-full hover:bg-white/10 text-mutedText hover:text-white flex items-center justify-center transition-colors"
+                >
+                  <svg id="eyeOpenIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <svg id="eyeClosedIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                  </svg>
+                </button>
+              </div>
+              <span id="horizonBadge" class="px-2.5 py-1 rounded-full bg-white/[0.06] text-[11px] font-medium text-mutedText tabular-nums">
+                14 дней
+              </span>
+            </div>
+
+            <!-- Крупная цифра дневного ориентира -->
+            <div id="dailyLimitDisplay" class="text-4xl sm:text-[42px] font-bold tracking-tight text-white tabular-nums mt-2 leading-none" aria-live="polite">
+              0 ₽
+            </div>
+
+            <!-- Строка с недельным ориентиром и резервом -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 text-sm">
+              <div class="flex items-center gap-1.5">
+                <span class="text-limeAccent font-semibold tabular-nums" id="weeklyLimitDisplay">0 ₽</span>
+                <span class="text-mutedText text-xs" id="weeklyLabel">на неделю</span>
+              </div>
+              <span class="text-white/20" aria-hidden="true">•</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-purpleAccent font-semibold tabular-nums" id="reserveAmountDisplay">0 ₽</span>
+                <span class="text-mutedText text-xs">в резерв</span>
+              </div>
+            </div>
+
+            <!-- 3 компактные тёмные карточки-метрики в ряд (разбор расчёта) -->
+            <div class="grid grid-cols-3 gap-2.5 mt-5">
+              <div class="glass-card-elevated rounded-2xl p-3">
+                <div class="text-[11px] text-mutedText truncate">Доступно сейчас</div>
+                <div id="metricAvailable" class="text-sm sm:text-base font-semibold text-white tabular-nums mt-1 truncate">0 ₽</div>
+              </div>
+              <div class="glass-card-elevated rounded-2xl p-3">
+                <div class="text-[11px] text-mutedText truncate">Обязательные</div>
+                <div id="metricMandatory" class="text-sm sm:text-base font-semibold text-white tabular-nums mt-1 truncate">0 ₽</div>
+              </div>
+              <div class="glass-card-elevated rounded-2xl p-3">
+                <div class="text-[11px] text-mutedText truncate">Остаток</div>
+                <div id="metricAfterMandatory" class="text-sm sm:text-base font-semibold text-limeAccent tabular-nums mt-1 truncate">0 ₽</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Предупреждение о дефиците на обязательные платежи -->
+        <div id="deficitBanner" class="hidden rounded-[20px] bg-coralWarn/10 border border-coralWarn/35 p-4 flex items-start gap-3" role="alert">
+          <div class="w-8 h-8 rounded-xl bg-coralWarn/20 text-coralWarn flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div class="text-xs sm:text-sm leading-relaxed">
+            <p class="font-semibold text-coralWarn">
+              Не хватает <span id="deficitAmount" class="tabular-nums">0 ₽</span> на обязательные платежи
+            </p>
+            <p class="text-mutedText mt-0.5">
+              Доступная сумма сейчас меньше обязательных платежей. Ориентир на повседневные траты и резерв временно обнулён.
+            </p>
+          </div>
+        </div>
+
+        <!-- Карточка ввода параметров -->
+        <div class="glass-card rounded-[24px] p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-white">Параметры периода</h3>
+            <span class="text-xs text-mutedText">Мягкий ориентир, не запрет</span>
+          </div>
+
+          <!-- Поля сумм: Доступно сейчас и Обязательные платежи -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="availableNow" class="block text-xs font-medium text-mutedText mb-1.5">
+                Доступная сумма сейчас
+              </label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="availableNow"
+                  inputmode="numeric"
+                  min="0"
+                  step="100"
+                  class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-9 text-base font-semibold text-white tabular-nums focus:border-limeAccent transition-colors"
+                  placeholder="0"
+                />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-mutedText text-sm font-medium select-none" aria-hidden="true">₽</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="mandatoryPayments" class="block text-xs font-medium text-mutedText mb-1.5">
+                Обязательные платежи
+              </label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="mandatoryPayments"
+                  inputmode="numeric"
+                  min="0"
+                  step="100"
+                  class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-9 text-base font-semibold text-white tabular-nums focus:border-limeAccent transition-colors"
+                  placeholder="0"
+                />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-mutedText text-sm font-medium select-none" aria-hidden="true">₽</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Дни до поступления + быстрые чипы -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="daysUntilIncome" class="text-xs font-medium text-mutedText">
+                Дней до следующего дохода
+              </label>
+              <div class="flex items-center gap-1.5" role="group" aria-label="Быстрый выбор количества дней">
+                <button type="button" data-days="7" class="days-preset px-2.5 py-1 rounded-full text-xs font-medium bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">7 дн.</button>
+                <button type="button" data-days="14" class="days-preset px-2.5 py-1 rounded-full text-xs font-medium bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">14 дн.</button>
+                <button type="button" data-days="30" class="days-preset px-2.5 py-1 rounded-full text-xs font-medium bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">30 дн.</button>
+              </div>
+            </div>
+            <div class="relative">
+              <input
+                type="number"
+                id="daysUntilIncome"
+                inputmode="numeric"
+                min="1"
+                max="365"
+                step="1"
+                class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-14 text-base font-semibold text-white tabular-nums focus:border-limeAccent transition-colors"
+                placeholder="14"
+              />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-mutedText text-xs select-none" aria-hidden="true">дней</span>
+            </div>
+          </div>
+
+          <!-- Запас на случай задержки дохода (пилюли-переключатели) -->
+          <fieldset>
+            <legend class="text-xs font-medium text-mutedText mb-2">
+              Запас на случай задержки дохода
+            </legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="delayBuffer" value="0" class="sr-only peer" />
+                <div class="text-center py-2.5 px-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">
+                  В срок
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="delayBuffer" value="3" class="sr-only peer" />
+                <div class="text-center py-2.5 px-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">
+                  +3 дня
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="delayBuffer" value="7" class="sr-only peer" />
+                <div class="text-center py-2.5 px-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText peer-checked:bg-limeAccent peer-checked:text-[#0D0C12] peer-checked:border-limeAccent transition-all">
+                  +7 дней
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Доля остатка в резерв (0-90%) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="reservePercentRange" class="text-xs font-medium text-mutedText">
+                Отложить в резерв из остатка
+              </label>
+              <div class="flex items-center gap-1">
+                <input
+                  type="number"
+                  id="reservePercentInput"
+                  aria-label="Процент в резерв"
+                  min="0"
+                  max="90"
+                  step="1"
+                  class="w-14 rounded-xl bg-[#1D1C28] border border-white/[0.08] px-2 py-1 text-right text-sm font-semibold text-limeAccent tabular-nums focus:border-limeAccent"
+                />
+                <span class="text-xs font-medium text-mutedText">%</span>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              id="reservePercentRange"
+              min="0"
+              max="90"
+              step="1"
+              class="w-full"
+            />
+
+            <div class="grid grid-cols-4 gap-2" role="group" aria-label="Быстрые пресеты доли резерва">
+              <button type="button" data-reserve="0" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">0%</button>
+              <button type="button" data-reserve="10" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">10%</button>
+              <button type="button" data-reserve="20" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">20%</button>
+              <button type="button" data-reserve="30" class="reserve-preset py-1.5 rounded-full text-xs font-semibold bg-[#1D1C28] border border-white/[0.07] text-mutedText hover:text-white transition-colors">30%</button>
+            </div>
+          </div>
+
+          <!-- Следующий ожидаемый доход -->
+          <div class="pt-4 border-t border-white/[0.07]">
+            <label for="expectedIncome" class="block text-xs font-medium text-mutedText mb-1.5">
+              Следующий ожидаемый доход
+            </label>
+            <div class="relative">
+              <input
+                type="number"
+                id="expectedIncome"
+                inputmode="numeric"
+                min="0"
+                step="500"
+                class="w-full rounded-2xl bg-[#1D1C28] border border-white/[0.08] px-4 py-3 pr-9 text-base font-semibold text-white tabular-nums focus:border-purpleAccent transition-colors"
+                placeholder="0"
+              />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-mutedText text-sm font-medium select-none" aria-hidden="true">₽</span>
+            </div>
+            <p id="futureIncomeNote" class="text-xs text-mutedText mt-2 leading-relaxed">
+              Будущий доход не включён в текущий лимит до фактического поступления денег.
+            </p>
+          </div>
+        </div>
+
+        <!-- Пояснение формулы простым языком -->
+        <div class="glass-card rounded-[22px] p-4 sm:p-5 space-y-2">
+          <div class="flex items-center gap-2 text-xs font-semibold text-white">
+            <span class="w-2 h-2 rounded-full bg-purpleAccent" aria-hidden="true"></span>
+            <span>Как считается ориентир</span>
+          </div>
+          <p id="formulaExplanation" class="text-xs text-mutedText leading-relaxed tabular-nums">
+            Берём доступную сумму, вычитаем обязательные платежи и долю в резерв, а остаток делим на число дней до дохода.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== КОЛОНКА 2: СТАТИСТИКА ПЛАНОВ ==================== -->
+      <section id="tabStatsSection" aria-labelledby="stats-heading" class="hidden lg:block lg:col-span-6 space-y-5">
+        <div class="glass-card rounded-[24px] p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 id="stats-heading" class="text-lg font-bold text-white">Статистика планов</h2>
+              <p class="text-xs text-mutedText mt-0.5">
+                Отражает сохранённые планы, а не фактические расходы
+              </p>
+            </div>
+            <div id="statsYearWrapper" class="hidden">
+              <label for="statsYearFilter" class="sr-only">Выбор года статистики</label>
+              <select
+                id="statsYearFilter"
+                class="rounded-full bg-[#1D1C28] border border-white/[0.1] px-3.5 py-1.5 text-xs font-semibold text-white tabular-nums focus:border-limeAccent"
+              ></select>
+            </div>
+          </div>
+
+          <!-- Выбор месяца/года и полноширинная лаймовая кнопка сохранения -->
+          <div class="glass-card-elevated rounded-2xl p-3.5 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="sliceMonthSelect" class="block text-[11px] text-mutedText mb-1">Месяц среза</label>
+                <select
+                  id="sliceMonthSelect"
+                  class="w-full rounded-xl bg-[#171620] border border-white/[0.08] px-3 py-2 text-xs sm:text-sm font-medium text-white focus:border-limeAccent"
+                ></select>
+              </div>
+              <div>
+                <label for="sliceYearSelect" class="block text-[11px] text-mutedText mb-1">Год</label>
+                <select
+                  id="sliceYearSelect"
+                  class="w-full rounded-xl bg-[#171620] border border-white/[0.08] px-3 py-2 text-xs sm:text-sm font-medium text-white tabular-nums focus:border-limeAccent"
+                ></select>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="saveSliceBtn"
+              class="w-full py-3.5 px-4 rounded-2xl bg-limeAccent hover:bg-limeHover active:scale-[0.99] text-[#0D0C12] font-bold text-sm transition-all shadow-[0_0_24px_rgba(196,248,42,0.18)]"
+            >
+              Сохранить срез месяца
+            </button>
+          </div>
+
+          <!-- Уведомление о сохранении / обновлении среза -->
+          <div id="sliceToast" class="hidden rounded-2xl bg-limeAccent/10 border border-limeAccent/30 px-4 py-3 text-xs text-limeAccent flex items-center justify-between gap-2" role="status" aria-live="polite">
+            <span id="sliceToastText" class="font-medium">Срез сохранён</span>
+            <button type="button" id="closeToastBtn" class="text-white/70 hover:text-white px-1.5 py-0.5 rounded">✕</button>
+          </div>
+
+          <!-- Пустое состояние (когда срезов ещё нет) -->
+          <div id="emptyStatsState" class="py-10 px-4 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-purpleAccent/15 border border-purpleAccent/25 text-purpleAccent flex items-center justify-center mx-auto" aria-hidden="true">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-white">Сохранённых срезов пока нет</h3>
+            <p class="text-xs sm:text-sm text-mutedText max-w-sm mx-auto leading-relaxed">
+              Сохраните первый срез месяца — здесь появится неоновый график дневного ориентира и годовая сводка по вашим планам.
+            </p>
+          </div>
+
+          <!-- Заполненное состояние статистики -->
+          <div id="populatedStatsState" class="hidden space-y-5">
+            <!-- 3 годовые метрики в ряд -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="glass-card-elevated rounded-2xl p-3">
+                <div class="text-[11px] text-mutedText truncate">Сохранено мес.</div>
+                <div id="statMonthsCount" class="text-base sm:text-lg font-bold text-white tabular-nums mt-1">0</div>
+              </div>
+              <div class="glass-card-elevated rounded-2xl p-3">
+                <div class="text-[11px] text-mutedText truncate">Средн. лимит/день</div>
+                <div id="statAvgDaily" class="text-base sm:text-lg font-bold text-limeAccent tabular-nums mt-1 truncate">0 ₽</div>
+              </div>
+              <div class="glass-card-elevated rounded-2xl p-3">
+                <div class="text-[11px] text-mutedText truncate">Резерв за год</div>
+                <div id="statTotalReserve" class="text-base sm:text-lg font-bold text-white tabular-nums mt-1 truncate">0 ₽</div>
+              </div>
+            </div>
+
+            <!-- Неоново-лаймовый SVG-график -->
+            <div class="glass-card-elevated rounded-2xl p-4 relative">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-white">Дневной ориентир по месяцам</span>
+                <span id="chartActiveBadge" class="px-2.5 py-0.5 rounded-full bg-limeAccent text-[#0D0C12] text-[11px] font-bold tabular-nums">
+                  0 ₽
+                </span>
+              </div>
+
+              <div id="chartWrapper" class="relative w-full h-48 select-none">
+                <!-- SVG рендерится динамически -->
+              </div>
+
+              <!-- Всплывающая подсказка по точке графика -->
+              <div id="chartTooltip" class="hidden mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs text-mutedText">
+                <span id="tooltipMonth" class="font-medium text-white">Месяц</span>
+                <div class="flex items-center gap-3 tabular-nums">
+                  <span>Платежи: <strong id="tooltipMandatory" class="text-white">0 ₽</strong></span>
+                  <span>Резерв: <strong id="tooltipReserve" class="text-purpleAccent">0 ₽</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Список сохранённых месяцев в стиле Watchlist -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-semibold text-white">Сохранённые месяцы</h3>
+                <span class="text-[11px] text-mutedText">Дневной лимит</span>
+              </div>
+              <div id="slicesWatchlist" class="space-y-2.5">
+                <!-- Строки рендерятся через JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Футер (дисклеймер и приватность) -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 pb-4 text-[11px] text-mutedText flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <p>Инструмент личного планирования. Не является финансовой, кредитной, инвестиционной или налоговой рекомендацией.</p>
+    <p class="shrink-0">Все данные остаются только на вашем устройстве.</p>
+  </footer>
+
+  <!-- Фиксированная нижняя навигация для мобильных устройств -->
+  <nav aria-label="Основная навигация" class="lg:hidden fixed bottom-0 inset-x-0 z-40 mobile-nav-blur pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-md mx-auto grid grid-cols-2 h-16">
+      <button
+        type="button"
+        id="navPlanBtn"
+        data-tab="plan"
+        aria-current="page"
+        class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-limeAccent transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="text-[11px] font-semibold">План</span>
+      </button>
+
+      <button
+        type="button"
+        id="navStatsBtn"
+        data-tab="stats"
+        class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-mutedText hover:text-white transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+        </svg>
+        <span class="text-[11px] font-semibold">Статистика</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
-    (() => {
-      const STORAGE_KEY = 'do_dohoda_state_v2';
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function () {
+      'use strict';
 
-      function formatDateISO(date) {
-        const y = date.getFullYear();
-        const m = String(date.getMonth() + 1).padStart(2, '0');
-        const d = String(date.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-
-      function addDays(baseDate, days) {
-        const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
-        d.setDate(d.getDate() + days);
-        return d;
-      }
-
-      function getDefaultDate() {
-        return formatDateISO(addDays(new Date(), 14));
-      }
-
-      const defaultState = {
-        balance: '',
-        nextDate: getDefaultDate(),
-        expectedIncome: '',
-        guaranteed: false,
-        reservePct: 15,
-        bufferMode: '0',
-        bills: []
+      // === КОНСТАНТЫ И КЛЮЧИ LOCALSTORAGE ===
+      const STORAGE_KEYS = {
+        PLAN: 'do_dohoda_current_plan_v1',
+        SLICES: 'do_dohoda_saved_slices_v1'
       };
 
-      let state = loadState();
-      const animatedValues = { daily: 0, weekly: 0 };
-      const rafHandles = { daily: null, weekly: null };
+      const MONTHS_RU = [
+        'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+        'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+      ];
 
-      // Elements
-      const els = {
-        balanceInput: document.getElementById('balanceInput'),
-        nextDateInput: document.getElementById('nextDateInput'),
-        expectedIncomeInput: document.getElementById('expectedIncomeInput'),
-        btnUncertain: document.getElementById('btnUncertain'),
-        btnGuaranteed: document.getElementById('btnGuaranteed'),
-        billForm: document.getElementById('billForm'),
-        billNameInput: document.getElementById('billNameInput'),
-        billAmountInput: document.getElementById('billAmountInput'),
-        billsList: document.getElementById('billsList'),
-        billsTotalVal: document.getElementById('billsTotalVal'),
-        reserveSlider: document.getElementById('reserveSlider'),
-        reservePctLabel: document.getElementById('reservePctLabel'),
-        reserveRubPreview: document.getElementById('reserveRubPreview'),
-        reserveChips: document.getElementById('reserveChips'),
+      const MONTHS_SHORT_RU = [
+        'Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн',
+        'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'
+      ];
 
-        emptyState: document.getElementById('emptyState'),
-        resultContent: document.getElementById('resultContent'),
-        periodPill: document.getElementById('periodPill'),
-        periodText: document.getElementById('periodText'),
-        deficitBlock: document.getElementById('deficitBlock'),
-        deficitAmount: document.getElementById('deficitAmount'),
-        normalBlock: document.getElementById('normalBlock'),
-        dailyVal: document.getElementById('dailyVal'),
-        weeklyVal: document.getElementById('weeklyVal'),
-        dailyNote: document.getElementById('dailyNote'),
-        weeklyNote: document.getElementById('weeklyNote'),
-
-        barBills: document.getElementById('barBills'),
-        barReserve: document.getElementById('barReserve'),
-        barFree: document.getElementById('barFree'),
-        legBills: document.getElementById('legBills'),
-        legReserve: document.getElementById('legReserve'),
-        legFree: document.getElementById('legFree'),
-
-        bufferBox: document.getElementById('bufferBox'),
-        bufferChips: document.getElementById('bufferChips'),
-        accTrigger: document.getElementById('accTrigger'),
-        accPanel: document.getElementById('accPanel'),
-        formulaSteps: document.getElementById('formulaSteps'),
-
-        btnExample: document.getElementById('btnExample'),
-        btnEmptyExample: document.getElementById('btnEmptyExample'),
-        btnPrivacy: document.getElementById('btnPrivacy'),
-        privacyModal: document.getElementById('privacyModal'),
-        btnCloseModal: document.getElementById('btnCloseModal'),
-        btnModalOk: document.getElementById('btnModalOk'),
-        btnClearData: document.getElementById('btnClearData')
+      const DEFAULT_PLAN = {
+        availableNow: 45000,
+        expectedIncome: 85000,
+        daysUntilIncome: 14,
+        mandatoryPayments: 18000,
+        reservePercent: 15,
+        delayBuffer: 0
       };
 
-      function loadState() {
+      // Состояние приложения
+      const state = {
+        plan: { ...DEFAULT_PLAN },
+        slices: [],
+        selectedStatsYear: new Date().getFullYear(),
+        activeMobileTab: 'plan',
+        amountsMasked: false,
+        storageAvailable: true
+      };
+
+      // === БЕЗОПАСНАЯ РАБОТА С LOCALSTORAGE ===
+      function checkStorageAvailability() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { ...defaultState, bills: [] };
+          const testKey = '__do_dohoda_test__';
+          window.localStorage.setItem(testKey, '1');
+          window.localStorage.removeItem(testKey);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function showStorageWarning() {
+        const alertEl = document.getElementById('storageAlert');
+        if (alertEl) alertEl.classList.remove('hidden');
+      }
+
+      function readFromStorage(key, fallback) {
+        if (!state.storageAvailable) return fallback;
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
           const parsed = JSON.parse(raw);
-          return {
-            ...defaultState,
-            ...parsed,
-            bills: Array.isArray(parsed.bills) ? parsed.bills : []
-          };
-        } catch {
-          return { ...defaultState, bills: [] };
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (err) {
+          state.storageAvailable = false;
+          showStorageWarning();
+          return fallback;
         }
       }
 
-      function saveState() {
+      function writeToStorage(key, value) {
+        if (!state.storageAvailable) return false;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          // Ignore storage quota / private mode errors
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          state.storageAvailable = false;
+          showStorageWarning();
+          return false;
         }
       }
 
-      function formatRub(num) {
-        const rounded = Math.round(num);
-        return rounded.toLocaleString('ru-RU') + ' ₽';
-      }
+      // === ФОРМАТИРОВАНИЕ И САНИТИЗАЦИЯ ===
+      const currencyFormatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 
-      function pluralDays(n) {
-        const mod10 = n % 10;
-        const mod100 = n % 100;
-        if (mod10 === 1 && mod100 !== 11) return `${n} день`;
-        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} дня`;
-        return `${n} дней`;
-      }
-
-      function formatShortDate(iso) {
-        if (!iso) return '';
-        const parts = iso.split('-').map(Number);
-        if (parts.length !== 3) return '';
-        const d = new Date(parts[0], parts[1] - 1, parts[2]);
-        return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-      }
-
-      function animateNumber(key, el, target) {
-        target = Math.max(0, Math.round(target));
-        if (prefersReducedMotion) {
-          animatedValues[key] = target;
-          el.textContent = formatRub(target);
-          return;
+      function formatRub(amount, allowMask = false) {
+        if (allowMask && state.amountsMasked) {
+          return '•••• ₽';
         }
-        if (rafHandles[key]) cancelAnimationFrame(rafHandles[key]);
-        const startVal = animatedValues[key];
-        if (startVal === target) {
-          el.textContent = formatRub(target);
-          return;
-        }
-        const duration = 280;
-        const startTime = performance.now();
-
-        function step(now) {
-          const t = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          const current = Math.round(startVal + (target - startVal) * eased);
-          animatedValues[key] = current;
-          el.textContent = formatRub(current);
-          if (t < 1) {
-            rafHandles[key] = requestAnimationFrame(step);
-          } else {
-            animatedValues[key] = target;
-            el.textContent = formatRub(target);
-            rafHandles[key] = null;
-          }
-        }
-        rafHandles[key] = requestAnimationFrame(step);
+        const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
+        return `${currencyFormatter.format(safe)} ₽`;
       }
 
-      function getBaseDays() {
-        const today = new Date();
-        const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-        if (!state.nextDate) return { days: 14, isPastOrToday: false };
-        const [y, m, d] = state.nextDate.split('-').map(Number);
-        const target = new Date(y, m - 1, d);
-        const diff = Math.round((target - todayStart) / 86400000);
-        if (diff <= 0) return { days: 1, isPastOrToday: true };
-        return { days: diff, isPastOrToday: false };
+      function pluralizeDays(days) {
+        const n = Math.abs(Math.round(days)) % 100;
+        const n1 = n % 10;
+        if (n > 10 && n < 20) return `${days} дней`;
+        if (n1 > 1 && n1 < 5) return `${days} дня`;
+        if (n1 === 1) return `${days} день`;
+        return `${days} дней`;
       }
 
-      function renderInputs() {
-        els.balanceInput.value = state.balance;
-        els.nextDateInput.value = state.nextDate;
-        els.expectedIncomeInput.value = state.expectedIncome;
-
-        els.btnUncertain.classList.toggle('active', !state.guaranteed);
-        els.btnUncertain.setAttribute('aria-pressed', String(!state.guaranteed));
-        els.btnGuaranteed.classList.toggle('active', state.guaranteed);
-        els.btnGuaranteed.setAttribute('aria-pressed', String(state.guaranteed));
-
-        els.reserveSlider.value = state.reservePct;
-        els.reservePctLabel.textContent = `${state.reservePct}%`;
-        els.reserveChips.querySelectorAll('.chip').forEach((c) => {
-          c.classList.toggle('active', Number(c.dataset.pct) === Number(state.reservePct));
-        });
-
-        els.bufferChips.querySelectorAll('.buffer-chip').forEach((c) => {
-          c.classList.toggle('active', c.dataset.mode === state.bufferMode);
-        });
-
-        renderBillsList();
+      function sanitizeNumber(value, min, max, fallback) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return fallback;
+        let clamped = Math.max(min, num);
+        if (typeof max === 'number') clamped = Math.min(max, clamped);
+        return clamped;
       }
 
-      function renderBillsList() {
-        els.billsList.innerHTML = '';
-        let total = 0;
-        state.bills.forEach((bill) => {
-          total += Number(bill.amount) || 0;
-          const li = document.createElement('li');
-          li.className = 'bill-item';
+      // === ЯДРО РАСЧЁТОВ ===
+      function calculateMetrics(plan) {
+        const availableNow = sanitizeNumber(plan.availableNow, 0, 1e11, 0);
+        const expectedIncome = sanitizeNumber(plan.expectedIncome, 0, 1e11, 0);
+        const daysUntilIncome = Math.max(1, Math.round(sanitizeNumber(plan.daysUntilIncome, 1, 365, 1)));
+        const mandatoryPayments = sanitizeNumber(plan.mandatoryPayments, 0, 1e11, 0);
+        const reservePercent = sanitizeNumber(plan.reservePercent, 0, 90, 0);
+        const delayBuffer = [0, 3, 7].includes(Number(plan.delayBuffer)) ? Number(plan.delayBuffer) : 0;
 
-          const nameSpan = document.createElement('span');
-          nameSpan.className = 'bill-name';
-          nameSpan.textContent = bill.name;
+        const isDeficit = availableNow < mandatoryPayments;
+        const deficitAmount = isDeficit ? (mandatoryPayments - availableNow) : 0;
 
-          const right = document.createElement('div');
-          right.className = 'bill-right';
+        const afterMandatory = Math.max(0, availableNow - mandatoryPayments);
+        const reserveAmount = afterMandatory * (reservePercent / 100);
+        const spendableTotal = Math.max(0, afterMandatory - reserveAmount);
 
-          const amtSpan = document.createElement('span');
-          amtSpan.className = 'bill-amount tabular';
-          amtSpan.textContent = formatRub(bill.amount);
+        const totalHorizonDays = daysUntilIncome + delayBuffer;
+        const dailyLimit = spendableTotal / totalHorizonDays;
+        const weeklyDaysFactor = Math.min(7, totalHorizonDays);
+        const weeklyLimit = dailyLimit * weeklyDaysFactor;
 
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'icon-btn';
-          delBtn.setAttribute('aria-label', `Удалить платёж ${bill.name}`);
-          delBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
-          delBtn.addEventListener('click', () => {
-            state.bills = state.bills.filter((b) => b.id !== bill.id);
-            saveState();
-            renderBillsList();
-            calculateAndRender();
-          });
-
-          right.append(amtSpan, delBtn);
-          li.append(nameSpan, right);
-          els.billsList.appendChild(li);
-        });
-
-        els.billsTotalVal.textContent = formatRub(total);
-      }
-
-      function calculateAndRender() {
-        const balance = Math.max(0, Number(state.balance) || 0);
-        const billsTotal = state.bills.reduce((acc, b) => acc + (Number(b.amount) || 0), 0);
-        const afterBills = balance - billsTotal;
-
-        const reservePct = Number(state.reservePct) || 0;
-        const reserveRub = afterBills > 0 ? Math.round((afterBills * reservePct) / 100) : 0;
-        els.reserveRubPreview.textContent = `${formatRub(reserveRub)} в резерв`;
-
-        if (!balance && billsTotal === 0) {
-          els.emptyState.classList.remove('hidden');
-          els.resultContent.classList.add('hidden');
-          return;
-        }
-
-        els.emptyState.classList.add('hidden');
-        els.resultContent.classList.remove('hidden');
-
-        // Days calculation with conservative buffer mode
-        const { days: baseDays, isPastOrToday } = getBaseDays();
-        let effectiveDays = baseDays;
-        let bufferLabel = '';
-
-        if (!state.guaranteed) {
-          if (state.bufferMode === 'plus7') {
-            effectiveDays = baseDays + 7;
-            bufferLabel = 'с запасом +7 дн.';
-          } else if (state.bufferMode === 'plus14') {
-            effectiveDays = baseDays + 14;
-            bufferLabel = 'с запасом +14 дн.';
-          } else if (state.bufferMode === 'fixed30') {
-            effectiveDays = 30;
-            bufferLabel = 'режим на 30 дней';
-          }
-        }
-
-        els.bufferBox.classList.toggle('hidden', state.guaranteed);
-
-        // Deficit check
-        if (afterBills < 0) {
-          const shortage = Math.abs(afterBills);
-          els.periodPill.className = 'period-pill warn';
-          els.periodText.textContent = `Напряжённый период • ${pluralDays(effectiveDays)}`;
-          els.deficitBlock.classList.remove('hidden');
-          els.normalBlock.classList.add('hidden');
-          els.deficitAmount.textContent = `Не хватает ${formatRub(shortage)}`;
-
-          renderFormula([
-            ['Доступно сейчас', formatRub(balance)],
-            ['Обязательные платежи', `− ${formatRub(billsTotal)}`],
-            ['Разница (нехватка)', `− ${formatRub(shortage)}`]
-          ]);
-          return;
-        }
-
-        // Normal state
-        els.deficitBlock.classList.add('hidden');
-        els.normalBlock.classList.remove('hidden');
-
-        if (bufferLabel) {
-          els.periodPill.className = 'period-pill buffer';
-          els.periodText.textContent = `На ${pluralDays(effectiveDays)} (${bufferLabel})`;
-        } else {
-          els.periodPill.className = 'period-pill';
-          const dateNice = formatShortDate(state.nextDate);
-          els.periodText.textContent = isPastOrToday
-            ? 'Дата сегодня или в прошлом — считаем на 1 день'
-            : `На ${pluralDays(effectiveDays)}${dateNice ? ' • до ' + dateNice : ''}`;
-        }
-
-        const freeTotal = Math.max(0, afterBills - reserveRub);
-        const daily = effectiveDays > 0 ? freeTotal / effectiveDays : 0;
-        const weekMultiplier = Math.min(7, effectiveDays);
-        const weekly = daily * weekMultiplier;
-
-        animateNumber('daily', els.dailyVal, daily);
-        animateNumber('weekly', els.weeklyVal, weekly);
-
-        els.dailyNote.textContent = `${formatRub(freeTotal)} ÷ ${pluralDays(effectiveDays)}`;
-        els.weeklyNote.textContent = effectiveDays < 7
-          ? `На оставшиеся ${pluralDays(effectiveDays)}`
-          : 'На 7 дней вперёд';
-
-        // Distribution bar
-        const denom = balance > 0 ? balance : 1;
-        const pBills = (billsTotal / denom) * 100;
-        const pReserve = (reserveRub / denom) * 100;
-        const pFree = Math.max(0, 100 - pBills - pReserve);
-
-        els.barBills.style.width = `${pBills.toFixed(1)}%`;
-        els.barReserve.style.width = `${pReserve.toFixed(1)}%`;
-        els.barFree.style.width = `${pFree.toFixed(1)}%`;
-
-        els.legBills.textContent = `${formatRub(billsTotal)} (${Math.round(pBills)}%)`;
-        els.legReserve.textContent = `${formatRub(reserveRub)} (${Math.round(pReserve)}%)`;
-        els.legFree.textContent = `${formatRub(freeTotal)} (${Math.round(pFree)}%)`;
-
-        const steps = [
-          ['Доступно сейчас', formatRub(balance)],
-          ['Минус обязательные платежи', `− ${formatRub(billsTotal)}`],
-          ['Остаток после платежей', formatRub(afterBills)],
-          [`В резерв (${reservePct}% от остатка)`, `− ${formatRub(reserveRub)}`],
-          ['Свободно на период', formatRub(freeTotal)],
-          [`Ориентир на день (÷ ${effectiveDays})`, formatRub(daily)],
-          [`Ориентир на неделю (× ${weekMultiplier})`, formatRub(weekly)]
-        ];
-        renderFormula(steps);
-      }
-
-      function renderFormula(rows) {
-        els.formulaSteps.innerHTML = '';
-        rows.forEach(([label, val]) => {
-          const li = document.createElement('li');
-          const s = document.createElement('span');
-          s.textContent = label;
-          const b = document.createElement('strong');
-          b.className = 'tabular';
-          b.textContent = val;
-          li.append(s, b);
-          els.formulaSteps.appendChild(li);
-        });
-      }
-
-      function loadExample() {
-        state = {
-          balance: 68000,
-          nextDate: formatDateISO(addDays(new Date(), 16)),
-          expectedIncome: 55000,
-          guaranteed: false,
-          reservePct: 15,
-          bufferMode: '0',
-          bills: [
-            { id: 'ex1', name: 'Аренда', amount: 24000 },
-            { id: 'ex2', name: 'ЖКХ и интернет', amount: 4200 },
-            { id: 'ex3', name: 'Налог НПД', amount: 3100 }
-          ]
+        return {
+          availableNow,
+          expectedIncome,
+          daysUntilIncome,
+          mandatoryPayments,
+          reservePercent,
+          delayBuffer,
+          isDeficit,
+          deficitAmount,
+          afterMandatory,
+          reserveAmount,
+          spendableTotal,
+          totalHorizonDays,
+          dailyLimit,
+          weeklyDaysFactor,
+          weeklyLimit
         };
-        saveState();
-        renderInputs();
-        calculateAndRender();
       }
 
-      // Event Listeners
-      els.balanceInput.addEventListener('input', (e) => {
-        state.balance = e.target.value;
-        saveState();
-        calculateAndRender();
-      });
+      // === ССЫЛКИ НА ЭЛЕМЕНТЫ DOM ===
+      const els = {
+        privacyInfoBtn: document.getElementById('privacyInfoBtn'),
+        privacyPopover: document.getElementById('privacyPopover'),
+        closePrivacyBtn: document.getElementById('closePrivacyBtn'),
+        resetPlanBtn: document.getElementById('resetPlanBtn'),
+        toggleMaskBtn: document.getElementById('toggleMaskBtn'),
+        eyeOpenIcon: document.getElementById('eyeOpenIcon'),
+        eyeClosedIcon: document.getElementById('eyeClosedIcon'),
 
-      els.nextDateInput.addEventListener('change', (e) => {
-        state.nextDate = e.target.value;
-        saveState();
-        calculateAndRender();
-      });
+        // Поля ввода
+        availableNow: document.getElementById('availableNow'),
+        mandatoryPayments: document.getElementById('mandatoryPayments'),
+        daysUntilIncome: document.getElementById('daysUntilIncome'),
+        reservePercentRange: document.getElementById('reservePercentRange'),
+        reservePercentInput: document.getElementById('reservePercentInput'),
+        expectedIncome: document.getElementById('expectedIncome'),
+        delayRadios: document.querySelectorAll('input[name="delayBuffer"]'),
+        daysPresets: document.querySelectorAll('.days-preset'),
+        reservePresets: document.querySelectorAll('.reserve-preset'),
 
-      els.expectedIncomeInput.addEventListener('input', (e) => {
-        state.expectedIncome = e.target.value;
-        saveState();
-      });
+        // Вывод Hero и расчёта
+        horizonBadge: document.getElementById('horizonBadge'),
+        dailyLimitDisplay: document.getElementById('dailyLimitDisplay'),
+        weeklyLimitDisplay: document.getElementById('weeklyLimitDisplay'),
+        weeklyLabel: document.getElementById('weeklyLabel'),
+        reserveAmountDisplay: document.getElementById('reserveAmountDisplay'),
+        metricAvailable: document.getElementById('metricAvailable'),
+        metricMandatory: document.getElementById('metricMandatory'),
+        metricAfterMandatory: document.getElementById('metricAfterMandatory'),
+        deficitBanner: document.getElementById('deficitBanner'),
+        deficitAmount: document.getElementById('deficitAmount'),
+        futureIncomeNote: document.getElementById('futureIncomeNote'),
+        formulaExplanation: document.getElementById('formulaExplanation'),
 
-      document.querySelectorAll('[data-days]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const val = btn.dataset.days;
-          const now = new Date();
-          let target;
-          if (val === 'eom') {
-            target = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-            if (target <= now) target = new Date(now.getFullYear(), now.getMonth() + 2, 0);
-          } else {
-            target = addDays(now, Number(val));
-          }
-          state.nextDate = formatDateISO(target);
-          els.nextDateInput.value = state.nextDate;
-          saveState();
-          calculateAndRender();
+        // Статистика
+        statsYearWrapper: document.getElementById('statsYearWrapper'),
+        statsYearFilter: document.getElementById('statsYearFilter'),
+        sliceMonthSelect: document.getElementById('sliceMonthSelect'),
+        sliceYearSelect: document.getElementById('sliceYearSelect'),
+        saveSliceBtn: document.getElementById('saveSliceBtn'),
+        sliceToast: document.getElementById('sliceToast'),
+        sliceToastText: document.getElementById('sliceToastText'),
+        closeToastBtn: document.getElementById('closeToastBtn'),
+        emptyStatsState: document.getElementById('emptyStatsState'),
+        populatedStatsState: document.getElementById('populatedStatsState'),
+        statMonthsCount: document.getElementById('statMonthsCount'),
+        statAvgDaily: document.getElementById('statAvgDaily'),
+        statTotalReserve: document.getElementById('statTotalReserve'),
+        chartWrapper: document.getElementById('chartWrapper'),
+        chartActiveBadge: document.getElementById('chartActiveBadge'),
+        chartTooltip: document.getElementById('chartTooltip'),
+        tooltipMonth: document.getElementById('tooltipMonth'),
+        tooltipMandatory: document.getElementById('tooltipMandatory'),
+        tooltipReserve: document.getElementById('tooltipReserve'),
+        slicesWatchlist: document.getElementById('slicesWatchlist'),
+
+        // Мобильная навигация
+        tabPlanSection: document.getElementById('tabPlanSection'),
+        tabStatsSection: document.getElementById('tabStatsSection'),
+        mobileTabBtns: document.querySelectorAll('.mobile-tab-btn')
+      };
+
+      // === СИНХРОНИЗАЦИЯ ПОЛЕЙ И ПОДСВЕТКА ПРЕСЕТОВ ===
+      function syncInputsFromState() {
+        const p = state.plan;
+        els.availableNow.value = p.availableNow;
+        els.mandatoryPayments.value = p.mandatoryPayments;
+        els.daysUntilIncome.value = p.daysUntilIncome;
+        els.reservePercentRange.value = p.reservePercent;
+        els.reservePercentInput.value = p.reservePercent;
+        els.expectedIncome.value = p.expectedIncome;
+
+        els.delayRadios.forEach((radio) => {
+          radio.checked = Number(radio.value) === Number(p.delayBuffer);
         });
-      });
 
-      els.btnUncertain.addEventListener('click', () => {
-        state.guaranteed = false;
-        saveState();
-        renderInputs();
-        calculateAndRender();
-      });
+        highlightActivePresets();
+      }
 
-      els.btnGuaranteed.addEventListener('click', () => {
-        state.guaranteed = true;
-        state.bufferMode = '0';
-        saveState();
-        renderInputs();
-        calculateAndRender();
-      });
-
-      document.querySelectorAll('[data-tag]').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          els.billNameInput.value = chip.dataset.tag;
-          els.billAmountInput.focus();
+      function highlightActivePresets() {
+        const currentDays = Number(state.plan.daysUntilIncome);
+        els.daysPresets.forEach((btn) => {
+          const active = Number(btn.dataset.days) === currentDays;
+          btn.classList.toggle('bg-limeAccent', active);
+          btn.classList.toggle('text-[#0D0C12]', active);
+          btn.classList.toggle('border-limeAccent', active);
+          btn.classList.toggle('bg-[#1D1C28]', !active);
+          btn.classList.toggle('text-mutedText', !active);
         });
-      });
 
-      els.billForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = els.billNameInput.value.trim() || 'Обязательный платёж';
-        const amount = Number(els.billAmountInput.value);
-        if (!amount || amount <= 0) {
-          els.billAmountInput.focus();
+        const currentReserve = Number(state.plan.reservePercent);
+        els.reservePresets.forEach((btn) => {
+          const active = Number(btn.dataset.reserve) === currentReserve;
+          btn.classList.toggle('bg-limeAccent', active);
+          btn.classList.toggle('text-[#0D0C12]', active);
+          btn.classList.toggle('border-limeAccent', active);
+          btn.classList.toggle('bg-[#1D1C28]', !active);
+          btn.classList.toggle('text-mutedText', !active);
+        });
+      }
+
+      // === РЕНДЕР ОСНОВНОГО ЭКРАНА ===
+      function renderCalculation() {
+        const m = calculateMetrics(state.plan);
+
+        // Дефицит
+        if (m.isDeficit) {
+          els.deficitBanner.classList.remove('hidden');
+          els.deficitAmount.textContent = formatRub(m.deficitAmount, true);
+        } else {
+          els.deficitBanner.classList.add('hidden');
+        }
+
+        // Hero-блок
+        els.horizonBadge.textContent = m.delayBuffer > 0
+          ? `${m.daysUntilIncome} + ${m.delayBuffer} дн.`
+          : pluralizeDays(m.totalHorizonDays);
+
+        els.dailyLimitDisplay.textContent = formatRub(m.dailyLimit, true);
+        els.weeklyLimitDisplay.textContent = formatRub(m.weeklyLimit, true);
+        els.weeklyLabel.textContent = m.totalHorizonDays < 7
+          ? `за ${pluralizeDays(m.totalHorizonDays)}`
+          : 'на неделю';
+        els.reserveAmountDisplay.textContent = formatRub(m.reserveAmount, true);
+
+        // 3 карточки разбора
+        els.metricAvailable.textContent = formatRub(m.availableNow, true);
+        els.metricMandatory.textContent = formatRub(m.mandatoryPayments, true);
+        els.metricAfterMandatory.textContent = formatRub(m.afterMandatory, true);
+
+        // Пояснение про будущий доход
+        if (m.expectedIncome > 0) {
+          els.futureIncomeNote.innerHTML = `Ожидаемый доход <strong class="text-white tabular-nums">${formatRub(m.expectedIncome, true)}</strong> не включён в текущий лимит до фактического поступления денег.`;
+        } else {
+          els.futureIncomeNote.textContent = 'Будущий доход не включён в текущий лимит до фактического поступления денег.';
+        }
+
+        // Объяснение формулы простым языком
+        const delayPart = m.delayBuffer > 0
+          ? ` (${m.daysUntilIncome} дн. + ${m.delayBuffer} дн. запаса)`
+          : '';
+        els.formulaExplanation.textContent =
+          `Из ${formatRub(m.availableNow, true)} вычитаем ${formatRub(m.mandatoryPayments, true)} обязательных платежей → остаётся ${formatRub(m.afterMandatory, true)}. ` +
+          `Откладываем ${m.reservePercent}% в резерв (${formatRub(m.reserveAmount, true)}), а оставшиеся ${formatRub(m.spendableTotal, true)} делим на ${pluralizeDays(m.totalHorizonDays)}${delayPart} = ${formatRub(m.dailyLimit, true)} в день.`;
+      }
+
+      function updatePlanAndRender() {
+        writeToStorage(STORAGE_KEYS.PLAN, state.plan);
+        highlightActivePresets();
+        renderCalculation();
+      }
+
+      // === СТАТИСТИКА ПЛАНОВ И SVG-ГРАФИК ===
+      function initPeriodSelectors() {
+        const now = new Date();
+        const currentMonth = now.getMonth();
+        const currentYear = now.getFullYear();
+
+        els.sliceMonthSelect.innerHTML = MONTHS_RU.map((name, idx) =>
+          `<option value="${idx}" ${idx === currentMonth ? 'selected' : ''}>${name}</option>`
+        ).join('');
+
+        const years = [];
+        for (let y = currentYear - 2; y <= currentYear + 1; y++) years.push(y);
+        els.sliceYearSelect.innerHTML = years.map((y) =>
+          `<option value="${y}" ${y === currentYear ? 'selected' : ''}>${y}</option>`
+        ).join('');
+      }
+
+      let toastTimer = null;
+      function showSliceToast(message) {
+        els.sliceToastText.textContent = message;
+        els.sliceToast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.sliceToast.classList.add('hidden');
+        }, 4000);
+      }
+
+      function saveCurrentSlice() {
+        const month = Number(els.sliceMonthSelect.value);
+        const year = Number(els.sliceYearSelect.value);
+        const metrics = calculateMetrics(state.plan);
+        const id = `${year}-${String(month + 1).padStart(2, '0')}`;
+
+        const sliceRecord = {
+          id,
+          year,
+          month,
+          dailyLimit: Math.round(metrics.dailyLimit),
+          weeklyLimit: Math.round(metrics.weeklyLimit),
+          mandatoryPayments: Math.round(metrics.mandatoryPayments),
+          reserveAmount: Math.round(metrics.reserveAmount),
+          availableNow: Math.round(metrics.availableNow),
+          totalHorizonDays: metrics.totalHorizonDays,
+          updatedAt: new Date().toISOString()
+        };
+
+        const existingIndex = state.slices.findIndex((item) => item.id === id);
+        const isUpdate = existingIndex !== -1;
+
+        if (isUpdate) {
+          state.slices[existingIndex] = sliceRecord;
+        } else {
+          state.slices.push(sliceRecord);
+        }
+
+        state.slices.sort((a, b) => (a.year - b.year) || (a.month - b.month));
+        state.selectedStatsYear = year;
+
+        writeToStorage(STORAGE_KEYS.SLICES, state.slices);
+        renderStats();
+
+        const label = `${MONTHS_RU[month]} ${year}`;
+        showSliceToast(isUpdate
+          ? `Срез за ${label} обновлён`
+          : `Срез за ${label} сохранён`
+        );
+      }
+
+      function deleteSlice(id) {
+        const target = state.slices.find((s) => s.id === id);
+        if (!target) return;
+        state.slices = state.slices.filter((s) => s.id !== id);
+        writeToStorage(STORAGE_KEYS.SLICES, state.slices);
+        renderStats();
+        showSliceToast(`Срез за ${MONTHS_RU[target.month]} ${target.year} удалён`);
+      }
+
+      function renderStats() {
+        if (!Array.isArray(state.slices) || state.slices.length === 0) {
+          els.emptyStatsState.classList.remove('hidden');
+          els.populatedStatsState.classList.add('hidden');
+          els.statsYearWrapper.classList.add('hidden');
           return;
         }
-        state.bills.push({
-          id: String(Date.now()) + Math.random().toString(16).slice(2),
-          name,
-          amount: Math.round(amount)
-        });
-        els.billNameInput.value = '';
-        els.billAmountInput.value = '';
-        saveState();
-        renderBillsList();
-        calculateAndRender();
-      });
 
-      els.reserveSlider.addEventListener('input', (e) => {
-        state.reservePct = Number(e.target.value);
-        saveState();
-        renderInputs();
-        calculateAndRender();
-      });
+        els.emptyStatsState.classList.add('hidden');
+        els.populatedStatsState.classList.remove('hidden');
+        els.statsYearWrapper.classList.remove('hidden');
 
-      els.reserveChips.querySelectorAll('.chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          state.reservePct = Number(chip.dataset.pct);
-          saveState();
-          renderInputs();
-          calculateAndRender();
-        });
-      });
+        // Доступные годы (из реально сохранённых + текущий год)
+        const yearSet = new Set(state.slices.map((s) => s.year));
+        yearSet.add(new Date().getFullYear());
+        const availableYears = Array.from(yearSet).sort((a, b) => b - a);
 
-      els.bufferChips.querySelectorAll('.buffer-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          state.bufferMode = chip.dataset.mode;
-          saveState();
-          renderInputs();
-          calculateAndRender();
-        });
-      });
-
-      els.accTrigger.addEventListener('click', () => {
-        const isOpen = els.accPanel.classList.toggle('open');
-        els.accTrigger.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      els.btnExample.addEventListener('click', loadExample);
-      els.btnEmptyExample.addEventListener('click', loadExample);
-
-      // Privacy Modal
-      function openModal() {
-        els.privacyModal.classList.add('open');
-        els.btnModalOk.focus();
-      }
-      function closeModal() {
-        els.privacyModal.classList.remove('open');
-        els.btnPrivacy.focus();
-      }
-
-      els.btnPrivacy.addEventListener('click', openModal);
-      els.btnCloseModal.addEventListener('click', closeModal);
-      els.btnModalOk.addEventListener('click', closeModal);
-      els.privacyModal.addEventListener('click', (e) => {
-        if (e.target === els.privacyModal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && els.privacyModal.classList.contains('open')) {
-          closeModal();
+        if (!availableYears.includes(state.selectedStatsYear)) {
+          state.selectedStatsYear = availableYears[0];
         }
-      });
 
-      els.btnClearData.addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY);
-        state = { ...defaultState, nextDate: getDefaultDate(), bills: [] };
-        renderInputs();
-        calculateAndRender();
-        closeModal();
-      });
+        els.statsYearFilter.innerHTML = availableYears.map((y) =>
+          `<option value="${y}" ${y === state.selectedStatsYear ? 'selected' : ''}>${y} год</option>`
+        ).join('');
 
-      // Init
-      renderInputs();
-      calculateAndRender();
+        const yearSlices = state.slices
+          .filter((s) => s.year === state.selectedStatsYear)
+          .sort((a, b) => a.month - b.month);
 
-      // Register Service Worker when hosted over HTTP(S)
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        // Годовые показатели
+        const monthsCount = yearSlices.length;
+        const avgDaily = monthsCount > 0
+          ? yearSlices.reduce((acc, s) => acc + s.dailyLimit, 0) / monthsCount
+          : 0;
+        const totalReserve = yearSlices.reduce((acc, s) => acc + s.reserveAmount, 0);
+
+        els.statMonthsCount.textContent = String(monthsCount);
+        els.statAvgDaily.textContent = formatRub(avgDaily, true);
+        els.statTotalReserve.textContent = formatRub(totalReserve, true);
+
+        renderNeonSvgChart(yearSlices);
+        renderWatchlist(yearSlices);
+      }
+
+      function renderNeonSvgChart(yearSlices) {
+        if (yearSlices.length === 0) {
+          els.chartWrapper.innerHTML = `
+            <div class="h-full flex items-center justify-center text-xs text-mutedText">
+              За ${state.selectedStatsYear} год пока нет сохранённых срезов
+            </div>`;
+          els.chartActiveBadge.textContent = '0 ₽';
+          els.chartTooltip.classList.add('hidden');
+          return;
+        }
+
+        const width = 460;
+        const height = 180;
+        const padLeft = 18;
+        const padRight = 18;
+        const padTop = 22;
+        const padBottom = 28;
+        const chartW = width - padLeft - padRight;
+        const chartH = height - padTop - padBottom;
+
+        const maxVal = Math.max(...yearSlices.map((s) => s.dailyLimit), 1);
+
+        // Вычисляем координаты точек
+        const points = yearSlices.map((slice, idx) => {
+          const x = yearSlices.length === 1
+            ? padLeft + chartW / 2
+            : padLeft + (idx / (yearSlices.length - 1)) * chartW;
+          const y = padTop + chartH - (slice.dailyLimit / maxVal) * chartH;
+          return { x, y, slice };
+        });
+
+        // Строим линию и область заливки
+        let linePath = '';
+        let areaPath = '';
+        if (points.length === 1) {
+          const p = points[0];
+          linePath = `M ${padLeft} ${p.y} L ${width - padRight} ${p.y}`;
+          areaPath = `M ${padLeft} ${p.y} L ${width - padRight} ${p.y} L ${width - padRight} ${padTop + chartH} L ${padLeft} ${padTop + chartH} Z`;
+        } else {
+          linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+          const last = points[points.length - 1];
+          const first = points[0];
+          areaPath = `${linePath} L ${last.x.toFixed(1)} ${(padTop + chartH).toFixed(1)} L ${first.x.toFixed(1)} ${(padTop + chartH).toFixed(1)} Z`;
+        }
+
+        const gridLines = [0, 0.5, 1].map((ratio) => {
+          const gy = (padTop + chartH * ratio).toFixed(1);
+          return `<line x1="${padLeft}" y1="${gy}" x2="${width - padRight}" y2="${gy}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4" />`;
+        }).join('');
+
+        const dotsSvg = points.map((p, idx) => `
+          <g class="chart-point cursor-pointer" tabindex="0" role="button" data-idx="${idx}"
+             aria-label="${MONTHS_RU[p.slice.month]} ${p.slice.year}: ${formatRub(p.slice.dailyLimit)} в день">
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent" />
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#C4F82A" stroke="#0D0C12" stroke-width="2" />
+            <text x="${p.x.toFixed(1)}" y="${height - 6}" text-anchor="middle" fill="#9491A6" font-size="11" font-family="Inter, sans-serif">
+              ${MONTHS_SHORT_RU[p.slice.month]}
+            </text>
+          </g>
+        `).join('');
+
+        els.chartWrapper.innerHTML = `
+          <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible" role="img" aria-label="График дневного ориентира по сохранённым месяцам">
+            <defs>
+              <linearGradient id="limeAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C4F82A" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#C4F82A" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            <path d="${areaPath}" fill="url(#limeAreaGrad)" />
+            <path d="${linePath}" fill="none" stroke="#C4F82A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            ${dotsSvg}
+          </svg>
+        `;
+
+        // Показываем последний сохранённый месяц по умолчанию
+        const updateActivePoint = (idx) => {
+          const item = yearSlices[idx];
+          if (!item) return;
+          els.chartActiveBadge.textContent = `${MONTHS_SHORT_RU[item.month]}: ${formatRub(item.dailyLimit, true)}`;
+          els.tooltipMonth.textContent = `${MONTHS_RU[item.month]} ${item.year}`;
+          els.tooltipMandatory.textContent = formatRub(item.mandatoryPayments, true);
+          els.tooltipReserve.textContent = formatRub(item.reserveAmount, true);
+          els.chartTooltip.classList.remove('hidden');
+        };
+
+        updateActivePoint(yearSlices.length - 1);
+
+        els.chartWrapper.querySelectorAll('.chart-point').forEach((pt) => {
+          const idx = Number(pt.dataset.idx);
+          pt.addEventListener('mouseenter', () => updateActivePoint(idx));
+          pt.addEventListener('focus', () => updateActivePoint(idx));
+          pt.addEventListener('click', () => updateActivePoint(idx));
         });
       }
+
+      function renderWatchlist(yearSlices) {
+        if (yearSlices.length === 0) {
+          els.slicesWatchlist.innerHTML = '';
+          return;
+        }
+
+        els.slicesWatchlist.innerHTML = yearSlices.map((slice) => `
+          <div class="glass-card-elevated rounded-2xl p-3.5 flex items-center justify-between gap-3 hover:border-white/15 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-purpleAccent/15 border border-purpleAccent/25 text-purpleAccent flex items-center justify-center font-bold text-xs shrink-0">
+                ${MONTHS_SHORT_RU[slice.month]}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white truncate">${MONTHS_RU[slice.month]} ${slice.year}</div>
+                <div class="text-[11px] text-mutedText tabular-nums truncate">
+                  Платежи: ${formatRub(slice.mandatoryPayments, true)} · Резерв: ${formatRub(slice.reserveAmount, true)}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="text-right">
+                <div class="text-sm sm:text-base font-bold text-white tabular-nums">${formatRub(slice.dailyLimit, true)}</div>
+                <div class="text-[11px] text-limeAccent tabular-nums">${pluralizeDays(slice.totalHorizonDays)}</div>
+              </div>
+              <button
+                type="button"
+                data-delete-id="${slice.id}"
+                aria-label="Удалить срез за ${MONTHS_RU[slice.month]} ${slice.year}"
+                class="delete-slice-btn w-8 h-8 rounded-xl bg-white/[0.04] hover:bg-coralWarn/20 text-mutedText hover:text-coralWarn flex items-center justify-center transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // === ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК НА МОБИЛЬНЫХ ===
+      function switchMobileTab(tab) {
+        state.activeMobileTab = tab;
+        const isPlan = tab === 'plan';
+
+        els.tabPlanSection.classList.toggle('hidden', !isPlan);
+        els.tabPlanSection.classList.toggle('lg:block', true);
+
+        els.tabStatsSection.classList.toggle('hidden', isPlan);
+        els.tabStatsSection.classList.toggle('lg:block', true);
+
+        els.mobileTabBtns.forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('text-limeAccent', active);
+          btn.classList.toggle('text-mutedText', !active);
+          if (active) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      // === ПРИВЯЗКА СОБЫТИЙ ===
+      function bindEvents() {
+        // Поповер приватности
+        els.privacyInfoBtn.addEventListener('click', () => {
+          const isHidden = els.privacyPopover.classList.toggle('hidden');
+          els.privacyInfoBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        els.closePrivacyBtn.addEventListener('click', () => {
+          els.privacyPopover.classList.add('hidden');
+          els.privacyInfoBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Скрытие/показ сумм
+        els.toggleMaskBtn.addEventListener('click', () => {
+          state.amountsMasked = !state.amountsMasked;
+          els.toggleMaskBtn.setAttribute('aria-pressed', String(state.amountsMasked));
+          els.eyeOpenIcon.classList.toggle('hidden', state.amountsMasked);
+          els.eyeClosedIcon.classList.toggle('hidden', !state.amountsMasked);
+          renderCalculation();
+          renderStats();
+        });
+
+        // Ввод параметров
+        els.availableNow.addEventListener('input', (e) => {
+          state.plan.availableNow = sanitizeNumber(e.target.value, 0, 1e11, 0);
+          updatePlanAndRender();
+        });
+
+        els.mandatoryPayments.addEventListener('input', (e) => {
+          state.plan.mandatoryPayments = sanitizeNumber(e.target.value, 0, 1e11, 0);
+          updatePlanAndRender();
+        });
+
+        els.daysUntilIncome.addEventListener('input', (e) => {
+          state.plan.daysUntilIncome = Math.max(1, Math.round(sanitizeNumber(e.target.value, 1, 365, 1)));
+          updatePlanAndRender();
+        });
+
+        els.expectedIncome.addEventListener('input', (e) => {
+          state.plan.expectedIncome = sanitizeNumber(e.target.value, 0, 1e11, 0);
+          updatePlanAndRender();
+        });
+
+        els.reservePercentRange.addEventListener('input', (e) => {
+          const val = Math.round(sanitizeNumber(e.target.value, 0, 90, 0));
+          state.plan.reservePercent = val;
+          els.reservePercentInput.value = val;
+          updatePlanAndRender();
+        });
+
+        els.reservePercentInput.addEventListener('input', (e) => {
+          const val = Math.round(sanitizeNumber(e.target.value, 0, 90, 0));
+          state.plan.reservePercent = val;
+          els.reservePercentRange.value = val;
+          updatePlanAndRender();
+        });
+
+        els.delayRadios.forEach((radio) => {
+          radio.addEventListener('change', (e) => {
+            if (e.target.checked) {
+              state.plan.delayBuffer = Number(e.target.value);
+              updatePlanAndRender();
+            }
+          });
+        });
+
+        els.daysPresets.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const days = Number(btn.dataset.days);
+            state.plan.daysUntilIncome = days;
+            els.daysUntilIncome.value = days;
+            updatePlanAndRender();
+          });
+        });
+
+        els.reservePresets.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pct = Number(btn.dataset.reserve);
+            state.plan.reservePercent = pct;
+            els.reservePercentInput.value = pct;
+            els.reservePercentRange.value = pct;
+            updatePlanAndRender();
+          });
+        });
+
+        els.resetPlanBtn.addEventListener('click', () => {
+          state.plan = { ...DEFAULT_PLAN };
+          syncInputsFromState();
+          updatePlanAndRender();
+        });
+
+        // Статистика
+        els.saveSliceBtn.addEventListener('click', saveCurrentSlice);
+        els.closeToastBtn.addEventListener('click', () => els.sliceToast.classList.add('hidden'));
+        els.statsYearFilter.addEventListener('change', (e) => {
+          state.selectedStatsYear = Number(e.target.value);
+          renderStats();
+        });
+
+        document.addEventListener('click', (e) => {
+          const delBtn = e.target.closest('.delete-slice-btn');
+          if (delBtn && delBtn.dataset.deleteId) {
+            deleteSlice(delBtn.dataset.deleteId);
+          }
+        });
+
+        // Мобильная навигация
+        els.mobileTabBtns.forEach((btn) => {
+          btn.addEventListener('click', () => switchMobileTab(btn.dataset.tab));
+        });
+      }
+
+      // === ИНИЦИАЛИЗАЦИЯ ===
+      function init() {
+        state.storageAvailable = checkStorageAvailability();
+        if (!state.storageAvailable) showStorageWarning();
+
+        const savedPlan = readFromStorage(STORAGE_KEYS.PLAN, null);
+        if (savedPlan && typeof savedPlan === 'object') {
+          state.plan = {
+            availableNow: sanitizeNumber(savedPlan.availableNow, 0, 1e11, DEFAULT_PLAN.availableNow),
+            expectedIncome: sanitizeNumber(savedPlan.expectedIncome, 0, 1e11, DEFAULT_PLAN.expectedIncome),
+            daysUntilIncome: Math.max(1, Math.round(sanitizeNumber(savedPlan.daysUntilIncome, 1, 365, DEFAULT_PLAN.daysUntilIncome))),
+            mandatoryPayments: sanitizeNumber(savedPlan.mandatoryPayments, 0, 1e11, DEFAULT_PLAN.mandatoryPayments),
+            reservePercent: sanitizeNumber(savedPlan.reservePercent, 0, 90, DEFAULT_PLAN.reservePercent),
+            delayBuffer: [0, 3, 7].includes(Number(savedPlan.delayBuffer)) ? Number(savedPlan.delayBuffer) : DEFAULT_PLAN.delayBuffer
+          };
+        }
+
+        const savedSlices = readFromStorage(STORAGE_KEYS.SLICES, []);
+        if (Array.isArray(savedSlices)) {
+          state.slices = savedSlices.filter((s) =>
+            s && typeof s.id === 'string' && Number.isInteger(s.year) && Number.isInteger(s.month) && s.month >= 0 && s.month <= 11
+          );
+        }
+
+        initPeriodSelectors();
+        syncInputsFromState();
+        bindEvents();
+        renderCalculation();
+        renderStats();
+      }
+
+      init();
     })();
   </script>
 </body>
