@@ -1,4 +1,4 @@
-const CACHE_NAME = 'do-dohoda-v2';
+const CACHE_NAME = 'do-dohoda-v3';
 const ASSETS = [
   './',
   './index.html',
