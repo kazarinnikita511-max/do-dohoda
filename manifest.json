@@ -1,10 +1,13 @@
 {
   "name": "КэшПлан — личный финансовый помощник",
   "short_name": "КэшПлан",
+  "description": "Финансовый помощник при нерегулярном доходе: безопасный лимит до выплаты, резерв, платежи, цели, вклады и локальное хранение данных.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0D0C12",
   "theme_color": "#0D0C12",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "icon-192.png",
